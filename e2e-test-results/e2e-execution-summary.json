@@ -1,0 +1,130 @@
+{
+  "generatedAt": "2026-12-03T15:56:41.668Z",
+  "environment": {
+    "database": "PostgreSQL 18 (127.0.0.1:55432/expense_tracker_test)",
+    "backendRestartVerified": true,
+    "openAiMocked": true,
+    "physicalDeviceExecution": "Service-level E2E automated via Node; APK install & cold launch verified on M2004J19C (07207d030406); interactive UI scenarios marked for manual confirmation"
+  },
+  "totalExecuted": 13,
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "coverage": {
+    "totalLineCount": 5357,
+    "totalBranchCount": 624,
+    "totalFunctionCount": 363,
+    "coveredLineCount": 3943,
+    "coveredBranchCount": 407,
+    "coveredFunctionCount": 264,
+    "coveredLinePercent": 73.60462945678552,
+    "coveredBranchPercent": 65.22435897435898,
+    "coveredFunctionPercent": 72.72727272727273
+  },
+  "scenarios": [
+    {
+      "name": "E2E-001: Complete authentication flow (register, persist session, logout, invalid login, valid login, protected 401)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1059.396767,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-002: Expense creation updates list & dashboard and survives true backend OS process restart",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 3108.784174,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-003: Income creation classification, income totals, and net balance calculation",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 492.810555,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-004: Edit and delete transaction updates PostgreSQL and recalculates dashboard totals",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 447.202139,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-005: Filtering by type & date range and multi-page pagination consistency",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 470.518184,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-006: Insights analytics category percentages, time series, period comparison & empty state",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 481.373258,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-007: Offline queue -> restart persistence -> reconnect auto-sync -> idempotency",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2714.995425,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-008: Automatic SMS detection filters OTP, classifies credit card debit as EXPENSE, dedupes & persists",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 505.70708,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-009: Voice recognition transcript parsing (including day before yesterday fix) & PostgreSQL persistence",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 458.299605,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-010: CSV export (Downloads save, Share sheet bridge, special character escaping & FileProvider config)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 405.517788,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-011: AI Assistant with mocked OpenAI + deterministic DB grounding + graceful outage fallback",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1381.533496,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-012: Dark mode persistence across app reload & complete component theme audit (BUG-IT-004)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 9.655589,
+      "nesting": 1
+    },
+    {
+      "name": "E2E-013: Cross-user isolation and Android release manifest/FileProvider/SMS configuration checks",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 901.673572,
+      "nesting": 1
+    }
+  ]
+}

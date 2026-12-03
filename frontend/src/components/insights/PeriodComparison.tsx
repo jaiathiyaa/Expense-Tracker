@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Rect, Text as SvgText } from 'react-native-svg';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { InsightsCategoryItem } from '../../services/insightsService';
 import { getCategoryDefinition } from '../../utils/categories';
@@ -22,6 +23,10 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
   prevTotalSpending,
   periodLabel,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+  const prevBarColor = isDark ? '#475569' : '#CBD5E1';
+
   // Build a unified view merging current + previous category data
   const rows = useMemo(() => {
     const allKeys = new Set<string>([
@@ -53,11 +58,11 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
   if (isNoData) {
     return (
       <View style={styles.container}>
-        <View style={[styles.card, theme.shadows.soft]}>
-          <Text style={styles.title}>vs Previous Period</Text>
+        <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>vs Previous Period</Text>
           <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>No comparison data</Text>
-            <Text style={styles.emptySubtitle}>
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No comparison data</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               No expenses in this or the previous period.
             </Text>
           </View>
@@ -80,14 +85,14 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
-        <Text style={styles.title}>vs Previous Period</Text>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.title, { color: colors.textPrimary }]}>vs Previous Period</Text>
 
         {/* Overall comparison header */}
-        <View style={styles.overallRow}>
+        <View style={[styles.overallRow, { backgroundColor: colors.surfaceSubtle }]}>
           <View style={styles.overallBlock}>
-            <Text style={styles.overallLabel}>Current</Text>
-            <Text style={styles.overallAmount}>{formatINR(totalSpending)}</Text>
+            <Text style={[styles.overallLabel, { color: colors.textMuted }]}>Current</Text>
+            <Text style={[styles.overallAmount, { color: colors.textPrimary }]}>{formatINR(totalSpending)}</Text>
           </View>
           <View style={styles.overallArrow}>
             {overallChange !== null ? (
@@ -95,7 +100,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                 <Text
                   style={[
                     styles.arrowText,
-                    { color: overallChange.value > 0 ? theme.colors.error : theme.colors.success },
+                    { color: overallChange.value > 0 ? colors.error : colors.success },
                   ]}
                 >
                   {overallChange.isNew
@@ -104,7 +109,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                     ? `▲ ${Math.abs(overallChange.value).toFixed(1)}%`
                     : `▼ ${Math.abs(overallChange.value).toFixed(1)}%`}
                 </Text>
-                <Text style={styles.arrowSubLabel}>
+                <Text style={[styles.arrowSubLabel, { color: colors.textSecondary }]}>
                   {overallChange.isNew
                     ? 'No previous data'
                     : overallChange.value > 0
@@ -113,12 +118,12 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                 </Text>
               </>
             ) : (
-              <Text style={styles.arrowSubLabel}>No change</Text>
+              <Text style={[styles.arrowSubLabel, { color: colors.textSecondary }]}>No change</Text>
             )}
           </View>
           <View style={[styles.overallBlock, { alignItems: 'flex-end' }]}>
-            <Text style={styles.overallLabel}>Previous</Text>
-            <Text style={styles.overallAmount}>
+            <Text style={[styles.overallLabel, { color: colors.textMuted }]}>Previous</Text>
+            <Text style={[styles.overallAmount, { color: colors.textPrimary }]}>
               {prevTotalSpending > 0 ? formatINR(prevTotalSpending) : '—'}
             </Text>
           </View>
@@ -129,12 +134,12 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
           <View style={styles.chartWrapper}>
             <View style={styles.chartLegend}>
               <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: theme.colors.primary }]} />
-                <Text style={styles.legendText}>Current</Text>
+                <View style={[styles.legendDot, { backgroundColor: colors.primary }]} />
+                <Text style={[styles.legendText, { color: colors.textSecondary }]}>Current</Text>
               </View>
               <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#CBD5E1' }]} />
-                <Text style={styles.legendText}>Previous</Text>
+                <View style={[styles.legendDot, { backgroundColor: prevBarColor }]} />
+                <Text style={[styles.legendText, { color: colors.textSecondary }]}>Previous</Text>
               </View>
             </View>
             <Svg
@@ -157,7 +162,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                       y={BAR_H - 10 - prevH}
                       width={barW}
                       height={prevH}
-                      fill="#CBD5E1"
+                      fill={prevBarColor}
                       rx={2}
                     />
                     {/* Current bar */}
@@ -175,7 +180,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                       y={BAR_H + 12}
                       textAnchor="middle"
                       fontSize="7.5"
-                      fill={theme.colors.textSecondary}
+                      fill={colors.textSecondary}
                     >
                       {shortName}
                     </SvgText>
@@ -187,7 +192,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
         )}
 
         {/* Category comparison rows */}
-        <View style={styles.rowList}>
+        <View style={[styles.rowList, { borderTopColor: colors.border }]}>
           {rows.map((row, idx) => (
             <View key={idx} style={styles.compRow}>
               <View style={[styles.compIconBox, { backgroundColor: row.def.bgColor }]}>
@@ -195,23 +200,23 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                 <View style={[styles.dot, { backgroundColor: row.def.color }]} />
               </View>
               <View style={styles.compInfo}>
-                <Text style={styles.compName} numberOfLines={1}>{row.category}</Text>
-                <Text style={styles.compSub}>
+                <Text style={[styles.compName, { color: colors.textPrimary }]} numberOfLines={1}>{row.category}</Text>
+                <Text style={[styles.compSub, { color: colors.textMuted }]}>
                   Prev: {row.prev > 0 ? formatINR(row.prev) : '—'}
                 </Text>
               </View>
               <View style={styles.compRight}>
-                <Text style={styles.compCurr}>{row.curr > 0 ? formatINR(row.curr) : '—'}</Text>
+                <Text style={[styles.compCurr, { color: colors.textPrimary }]}>{row.curr > 0 ? formatINR(row.curr) : '—'}</Text>
                 {row.change !== null ? (
                   <Text
                     style={[
                       styles.compChange,
                       {
                         color: row.change.isNew
-                          ? theme.colors.textSecondary
+                          ? colors.textSecondary
                           : row.change.value > 0
-                          ? theme.colors.error
-                          : theme.colors.success,
+                          ? colors.error
+                          : colors.success,
                       },
                     ]}
                   >
@@ -222,7 +227,7 @@ export const PeriodComparison: React.FC<PeriodComparisonProps> = ({
                       : `▼${Math.abs(row.change.value).toFixed(0)}%`}
                   </Text>
                 ) : (
-                  <Text style={[styles.compChange, { color: theme.colors.textMuted }]}>—</Text>
+                  <Text style={[styles.compChange, { color: colors.textMuted }]}>—</Text>
                 )}
               </View>
             </View>

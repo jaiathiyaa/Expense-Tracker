@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 
 interface QuickActionsProps {
   onAddExpense: () => void;
@@ -16,6 +17,8 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
   onScanSMS,
   onVoiceEntry,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const handleScanSMS = () => {
     if (onScanSMS) {
       onScanSMS();
@@ -77,12 +80,12 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.sectionTitle}>Quick Actions</Text>
+      <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Quick Actions</Text>
       <View style={styles.row}>
         {actions.map((action) => (
           <TouchableOpacity
             key={action.id}
-            style={[styles.actionCard, theme.shadows.soft]}
+            style={[styles.actionCard, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}
             onPress={action.onPress}
             activeOpacity={0.7}
             accessibilityRole="button"
@@ -91,7 +94,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
             <View style={[styles.iconContainer, { backgroundColor: action.bgColor }]}>
               <Ionicons name={action.icon} size={22} color={action.color} />
             </View>
-            <Text style={styles.actionLabel} numberOfLines={1}>
+            <Text style={[styles.actionLabel, { color: colors.textPrimary }]} numberOfLines={1}>
               {action.label}
             </Text>
           </TouchableOpacity>

@@ -1,0 +1,19 @@
+{
+  "engine": "PostgreSQL 18 (isolated test instance on 127.0.0.1:55432)",
+  "database": "expense_tracker_test",
+  "migrationsApplied": [
+    "20260920070752_init",
+    "20260920084936_update_schema",
+    "20260926041930_add_user_to_transaction",
+    "20261024164500_add_client_tx_id"
+  ],
+  "testsExecuted": 7,
+  "passed": 7,
+  "constraintsVerified": [
+    "User.email UNIQUE",
+    "Transaction.(userId, clientTxId) UNIQUE",
+    "Transaction.userId -> User.id FOREIGN KEY ON DELETE CASCADE",
+    "Server restart persistence verified",
+    "Graceful 503 degradation on DB failure"
+  ]
+}

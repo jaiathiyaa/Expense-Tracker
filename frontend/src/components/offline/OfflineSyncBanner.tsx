@@ -7,10 +7,13 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { syncService, SyncState } from '../../services/syncService';
 
 export const OfflineSyncBanner: React.FC = () => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const [syncState, setSyncState] = useState<SyncState>(syncService.getStateSync());
 
   useEffect(() => {
@@ -31,9 +34,9 @@ export const OfflineSyncBanner: React.FC = () => {
   // 1. Syncing in progress
   if (syncState.isSyncing) {
     return (
-      <View style={[styles.container, styles.syncingContainer]}>
-        <ActivityIndicator size="small" color={theme.colors.primary} style={styles.icon} />
-        <Text style={[styles.text, styles.syncingText]}>
+      <View style={[styles.container, styles.syncingContainer, isDark && { backgroundColor: colors.primaryLight, borderColor: colors.primary }]}>
+        <ActivityIndicator size="small" color={colors.primary} style={styles.icon} />
+        <Text style={[styles.text, styles.syncingText, { color: colors.primary }]}>
           Syncing {syncState.pendingCount > 0 ? `${syncState.pendingCount} transaction(s)...` : 'changes...'}
         </Text>
       </View>
@@ -43,15 +46,15 @@ export const OfflineSyncBanner: React.FC = () => {
   // 2. Failed sync attempts
   if (syncState.failedCount > 0 || (syncState.syncError && syncState.isOnline)) {
     return (
-      <View style={[styles.container, styles.failedContainer]}>
+      <View style={[styles.container, styles.failedContainer, isDark && { backgroundColor: '#2A1F0A', borderColor: '#78350F' }]}>
         <View style={styles.leftContent}>
           <Ionicons name="alert-circle" size={18} color="#D97706" style={styles.icon} />
-          <Text style={[styles.text, styles.failedText]} numberOfLines={1}>
+          <Text style={[styles.text, styles.failedText, isDark && { color: '#FDE68A' }]} numberOfLines={1}>
             {syncState.syncError || `${syncState.failedCount} pending sync failed`}
           </Text>
         </View>
         <TouchableOpacity
-          style={styles.retryButton}
+          style={[styles.retryButton, { backgroundColor: colors.primary }]}
           onPress={handleRetry}
           accessibilityRole="button"
           accessibilityLabel="Retry syncing failed transactions"
@@ -65,9 +68,9 @@ export const OfflineSyncBanner: React.FC = () => {
   // 3. Offline Mode
   if (!syncState.isOnline) {
     return (
-      <View style={[styles.container, styles.offlineContainer]}>
-        <Ionicons name="cloud-offline" size={18} color="#4B5563" style={styles.icon} />
-        <Text style={[styles.text, styles.offlineText]}>
+      <View style={[styles.container, styles.offlineContainer, isDark && { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+        <Ionicons name="cloud-offline" size={18} color={colors.textSecondary} style={styles.icon} />
+        <Text style={[styles.text, styles.offlineText, { color: colors.textSecondary }]}>
           Offline Mode
           {syncState.pendingCount > 0 ? ` • ${syncState.pendingCount} pending sync` : ' • Viewing cached data'}
         </Text>
@@ -78,13 +81,13 @@ export const OfflineSyncBanner: React.FC = () => {
   // 4. Online with pending queue awaiting sync
   if (syncState.pendingCount > 0) {
     return (
-      <View style={[styles.container, styles.pendingContainer]}>
-        <Ionicons name="time-outline" size={18} color={theme.colors.primary} style={styles.icon} />
-        <Text style={[styles.text, styles.pendingText]}>
+      <View style={[styles.container, styles.pendingContainer, isDark && { backgroundColor: colors.primaryLight, borderColor: colors.primary }]}>
+        <Ionicons name="time-outline" size={18} color={colors.primary} style={styles.icon} />
+        <Text style={[styles.text, styles.pendingText, { color: colors.primary }]}>
           {syncState.pendingCount} transaction(s) pending sync
         </Text>
         <TouchableOpacity
-          style={styles.retryButton}
+          style={[styles.retryButton, { backgroundColor: colors.primary }]}
           onPress={() => syncService.syncPendingTransactions()}
           accessibilityRole="button"
           accessibilityLabel="Sync pending transactions now"

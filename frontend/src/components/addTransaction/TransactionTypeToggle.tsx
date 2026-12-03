@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 
 interface TransactionTypeToggleProps {
   type: 'EXPENSE' | 'INCOME';
@@ -14,15 +15,16 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
   onChangeType,
   disabled = false,
 }) => {
+  const { isDark } = useSettings();
   const isExpense = type === 'EXPENSE';
   const isIncome = type === 'INCOME';
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isDark && styles.containerDark]}>
       <TouchableOpacity
         style={[
           styles.tab,
-          isExpense && styles.tabExpenseActive,
+          isExpense && (isDark ? styles.tabExpenseActiveDark : styles.tabExpenseActive),
           disabled && styles.tabDisabled,
         ]}
         onPress={() => onChangeType('EXPENSE')}
@@ -41,12 +43,13 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
           <Ionicons
             name="arrow-up"
             size={16}
-            color={isExpense ? '#FFFFFF' : theme.colors.textSecondary}
+            color={isExpense ? '#FFFFFF' : isDark ? '#94A3B8' : theme.colors.textSecondary}
           />
         </View>
         <Text
           style={[
             styles.tabText,
+            isDark && styles.tabTextDark,
             isExpense && styles.tabTextExpenseActive,
           ]}
         >
@@ -57,7 +60,7 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
       <TouchableOpacity
         style={[
           styles.tab,
-          isIncome && styles.tabIncomeActive,
+          isIncome && (isDark ? styles.tabIncomeActiveDark : styles.tabIncomeActive),
           disabled && styles.tabDisabled,
         ]}
         onPress={() => onChangeType('INCOME')}
@@ -76,12 +79,13 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
           <Ionicons
             name="arrow-down"
             size={16}
-            color={isIncome ? '#FFFFFF' : theme.colors.textSecondary}
+            color={isIncome ? '#FFFFFF' : isDark ? '#94A3B8' : theme.colors.textSecondary}
           />
         </View>
         <Text
           style={[
             styles.tabText,
+            isDark && styles.tabTextDark,
             isIncome && styles.tabTextIncomeActive,
           ]}
         >
@@ -95,10 +99,13 @@ export const TransactionTypeToggle: React.FC<TransactionTypeToggleProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: '#EEF2F6',
+    backgroundColor: '#F1F5F9',
     borderRadius: theme.borderRadius.lg,
     padding: 5,
     marginVertical: theme.spacing.md,
+  },
+  containerDark: {
+    backgroundColor: '#1E293B',
   },
   tab: {
     flex: 1,
@@ -111,15 +118,23 @@ const styles = StyleSheet.create({
   },
   tabExpenseActive: {
     backgroundColor: '#FFFFFF',
-    ...theme.shadows.soft,
     borderWidth: 1,
     borderColor: '#FECACA',
   },
+  tabExpenseActiveDark: {
+    backgroundColor: '#151C2C',
+    borderWidth: 1,
+    borderColor: '#7F1D1D',
+  },
   tabIncomeActive: {
     backgroundColor: '#FFFFFF',
-    ...theme.shadows.soft,
     borderWidth: 1,
     borderColor: '#A7F3D0',
+  },
+  tabIncomeActiveDark: {
+    backgroundColor: '#151C2C',
+    borderWidth: 1,
+    borderColor: '#064E3B',
   },
   tabDisabled: {
     opacity: 0.6,
@@ -145,6 +160,9 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     color: theme.colors.textSecondary,
+  },
+  tabTextDark: {
+    color: '#94A3B8',
   },
   tabTextExpenseActive: {
     color: theme.colors.error,

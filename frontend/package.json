@@ -31,7 +31,7 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "npx tsx test-voice-parser.ts && npx tsx test-sms-parser.ts && npx tsx test-voice-recognition.ts"
+    "test": "npx tsx test-voice-parser.ts && npx tsx test-sms-parser.ts && npx tsx test-voice-recognition.ts && npx tsx test-phase14-fixes.ts"
   },
   "private": true
 }

@@ -233,3 +233,39 @@ export const applyThemeMode = (mode: 'light' | 'dark') => {
     }
   }
 };
+
+const defaultNavigationFonts = {
+  regular: { fontFamily: 'System', fontWeight: '400' as const },
+  medium: { fontFamily: 'System', fontWeight: '500' as const },
+  bold: { fontFamily: 'System', fontWeight: '700' as const },
+  heavy: { fontFamily: 'System', fontWeight: '900' as const },
+};
+
+export const getThemeColors = (isDark: boolean) => (isDark ? darkColors : lightColors);
+
+export const NavigationLightTheme = {
+  dark: false,
+  colors: {
+    primary: lightColors.primary,
+    background: lightColors.background,
+    card: lightColors.surface,
+    text: lightColors.textPrimary,
+    border: lightColors.border,
+    notification: lightColors.primary,
+  },
+  fonts: defaultNavigationFonts,
+};
+
+export const NavigationDarkTheme = {
+  dark: true,
+  colors: {
+    primary: darkColors.primary,
+    background: darkColors.background,
+    card: darkColors.surface,
+    text: darkColors.textPrimary,
+    border: darkColors.border,
+    notification: darkColors.primary,
+  },
+  fonts: defaultNavigationFonts,
+};
+

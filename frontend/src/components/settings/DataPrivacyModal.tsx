@@ -8,7 +8,8 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { PrimaryButton } from '../PrimaryButton';
 
 interface DataPrivacyModalProps {
@@ -20,6 +21,9 @@ export const DataPrivacyModal: React.FC<DataPrivacyModalProps> = ({
   visible,
   onClose,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   return (
     <Modal
       visible={visible}
@@ -34,34 +38,34 @@ export const DataPrivacyModal: React.FC<DataPrivacyModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={[styles.dialogCard, theme.shadows.medium]}>
+        <View style={[styles.dialogCard, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Header */}
           <View style={styles.header}>
-            <View style={styles.iconCircle}>
-              <Ionicons name="shield-checkmark" size={24} color={theme.colors.primary} />
+            <View style={[styles.iconCircle, { backgroundColor: colors.primaryLight }]}>
+              <Ionicons name="shield-checkmark" size={24} color={colors.primary} />
             </View>
             <View style={styles.headerText}>
-              <Text style={styles.title}>Data & Privacy</Text>
-              <Text style={styles.subtitle}>How your financial data is protected</Text>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>Data & Privacy</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>How your financial data is protected</Text>
             </View>
             <TouchableOpacity
               onPress={onClose}
-              style={styles.closeButton}
+              style={[styles.closeButton, { backgroundColor: colors.surfaceSubtle }]}
               accessibilityRole="button"
               accessibilityLabel="Close privacy dialog"
             >
-              <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           <ScrollView style={styles.body} showsVerticalScrollIndicator={false}>
             {/* Principle 1 */}
-            <View style={styles.item}>
+            <View style={[styles.item, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
               <View style={styles.itemHeader}>
-                <Ionicons name="lock-closed-outline" size={18} color={theme.colors.primary} />
-                <Text style={styles.itemTitle}>End-to-End User Isolation</Text>
+                <Ionicons name="lock-closed-outline" size={18} color={colors.primary} />
+                <Text style={[styles.itemTitle, { color: colors.textPrimary }]}>End-to-End User Isolation</Text>
               </View>
-              <Text style={styles.itemDescription}>
+              <Text style={[styles.itemDescription, { color: colors.textSecondary }]}>
                 Every query, summary, category breakdown, and export is strictly scoped to your
                 authenticated session ID. No user can ever query or view another user's financial
                 records.
@@ -69,34 +73,34 @@ export const DataPrivacyModal: React.FC<DataPrivacyModalProps> = ({
             </View>
 
             {/* Principle 2 */}
-            <View style={styles.item}>
+            <View style={[styles.item, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
               <View style={styles.itemHeader}>
-                <Ionicons name="key-outline" size={18} color={theme.colors.primary} />
-                <Text style={styles.itemTitle}>Cryptographic Password Hashing</Text>
+                <Ionicons name="key-outline" size={18} color={colors.primary} />
+                <Text style={[styles.itemTitle, { color: colors.textPrimary }]}>Cryptographic Password Hashing</Text>
               </View>
-              <Text style={styles.itemDescription}>
+              <Text style={[styles.itemDescription, { color: colors.textSecondary }]}>
                 Your passwords are never stored in plaintext and never logged. They are salted and
                 hashed using bcrypt (12 work rounds) before touching the database.
               </Text>
             </View>
 
             {/* Principle 3 */}
-            <View style={styles.item}>
+            <View style={[styles.item, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
               <View style={styles.itemHeader}>
-                <Ionicons name="hardware-chip-outline" size={18} color={theme.colors.primary} />
-                <Text style={styles.itemTitle}>Secure Local Keyring</Text>
+                <Ionicons name="hardware-chip-outline" size={18} color={colors.primary} />
+                <Text style={[styles.itemTitle, { color: colors.textPrimary }]}>Secure Local Keyring</Text>
               </View>
-              <Text style={styles.itemDescription}>
+              <Text style={[styles.itemDescription, { color: colors.textSecondary }]}>
                 Authentication tokens are stored using Expo SecureStore, backed by hardware-backed
                 keystores (iOS Keychain / Android Keystore) to resist device extraction.
               </Text>
             </View>
 
             {/* Principle 4 */}
-            <View style={styles.item}>
+            <View style={[styles.item, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
               <View style={styles.itemHeader}>
-                <Ionicons name="download-outline" size={18} color={theme.colors.primary} />
-                <Text style={styles.itemTitle}>Data Portability & Erasure</Text>
+                <Ionicons name="download-outline" size={18} color={colors.primary} />
+                <Text style={[styles.itemTitle, { color: colors.textPrimary }]}>Data Portability & Erasure</Text>
               </View>
               <Text style={styles.itemDescription}>
                 You retain complete ownership of your records. You can export all transactions to

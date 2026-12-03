@@ -1,0 +1,513 @@
+{
+  "generatedAt": "2026-12-03T14:52:54.356Z",
+  "summary": {
+    "tests": 62,
+    "failed": 0,
+    "passed": 62,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 4,
+    "suites": 22,
+    "duration_ms": 10739.052723
+  },
+  "coverage": null,
+  "tests": [
+    {
+      "name": "UT-AI-001: stores, retrieves, and clears user context, ignoring GREETING and UNKNOWN",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 67,
+      "status": "passed",
+      "duration_ms": 1.152381,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-002: expires stale context after TTL",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 85,
+      "status": "passed",
+      "duration_ms": 0.708555,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-003: roundToCents and sumAmounts eliminate IEEE 754 floating-point drift",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 94,
+      "status": "passed",
+      "duration_ms": 0.8376,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-004: resolveDateRange deterministically resolves all presets",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 100,
+      "status": "passed",
+      "duration_ms": 19.718986,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-005: resolveSpecificMonth handles full/abbreviated months and rejects invalid names",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 119,
+      "status": "passed",
+      "duration_ms": 1.250972,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-006: getTotalExpenses, getTotalIncome, getTopCategories, and comparisons compute deterministic values from mocked Prisma",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 128,
+      "status": "passed",
+      "duration_ms": 2.782557,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-007: validateStructuredIntent normalizes valid payloads and rejects unsupported intents",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 161,
+      "status": "passed",
+      "duration_ms": 0.959251,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-008: verifyGroundedPhrasing accepts verified figures and rejects hallucinated or missing numbers",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 178,
+      "status": "passed",
+      "duration_ms": 4.439023,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-009: extractIntent and phraseGroundedAnswer use mocked OpenAI client and fall back safely on error",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 186,
+      "status": "passed",
+      "duration_ms": 0.92893,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-010: classifyIntent maps greetings, expenses, income, comparisons, and unknown queries",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 243,
+      "status": "passed",
+      "duration_ms": 3.418691,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-011: classifyIntent resolves follow-up queries using active conversation context",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 257,
+      "status": "passed",
+      "duration_ms": 0.64645,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-012: processQuery executes deterministic totals in regex fallback mode without network",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 272,
+      "status": "passed",
+      "duration_ms": 1.353824,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-015: executeIntent formats deterministic responses for INCOME, CATEGORY, TOP_CATEGORIES, LARGEST, COMPARISONS, AVERAGE_DAILY, GREETING & UNKNOWN",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 284,
+      "status": "passed",
+      "duration_ms": 1.952076,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-016: assistantQueryService covers getCategorySpending, getLargestExpenses, getWeeklyComparison, getAverageDailySpending & this_week/last_week presets",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 352,
+      "status": "passed",
+      "duration_ms": 1.198834,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-013: chatWithAssistant validates auth, message type, empty string, and 500-char limit",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 374,
+      "status": "passed",
+      "duration_ms": 504.570112,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AI-014: resetAssistantContext requires auth and returns success on authenticated call",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/assistant.test.ts",
+      "line": 393,
+      "status": "passed",
+      "duration_ms": 0.870958,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-001: rejects registration when name is empty or whitespace",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 70,
+      "status": "passed",
+      "duration_ms": 1.132266,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-002: rejects registration when email is missing or non-string",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 77,
+      "status": "passed",
+      "duration_ms": 0.454185,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-003: rejects registration when password is shorter than 8 characters",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 83,
+      "status": "passed",
+      "duration_ms": 0.776654,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-004: rejects registration with 409 when normalized email already exists",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 90,
+      "status": "passed",
+      "duration_ms": 0.539387,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-005: creates user with normalized email and hashed password on valid input",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 101,
+      "status": "passed",
+      "duration_ms": 0.633872,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-006: rejects login with empty email or password",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 124,
+      "status": "passed",
+      "duration_ms": 0.401438,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-007: rejects login with 401 when user does not exist",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 130,
+      "status": "passed",
+      "duration_ms": 0.185596,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-008: rejects login with 401 when password comparison returns false",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 138,
+      "status": "passed",
+      "duration_ms": 0.250624,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-009: issues signed JWT token and user payload on valid login",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 151,
+      "status": "passed",
+      "duration_ms": 6.122215,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-010: returns 500 if JWT_SECRET is not configured during login",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 168,
+      "status": "passed",
+      "duration_ms": 0.818472,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-011: getMe returns 401 when unauthenticated, 404 when missing, 200 when found",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 184,
+      "status": "passed",
+      "duration_ms": 0.612328,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-012: updateProfile validates name, email format, uniqueness and updates cleanly",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 198,
+      "status": "passed",
+      "duration_ms": 0.819712,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-013: changePassword validates length, difference, current password, and updates hash",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 217,
+      "status": "passed",
+      "duration_ms": 0.753995,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-014: deleteAccount requires password confirmation and deletes user on match",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 241,
+      "status": "passed",
+      "duration_ms": 0.618415,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-015: rejects missing or malformed Authorization header with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 263,
+      "status": "passed",
+      "duration_ms": 0.775252,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-016: rejects invalid or tampered JWT token with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 272,
+      "status": "passed",
+      "duration_ms": 0.689711,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-017: rejects JWT token missing userId claim with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 281,
+      "status": "passed",
+      "duration_ms": 1.158124,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-018: populates req.user and calls next() for valid JWT token",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 291,
+      "status": "passed",
+      "duration_ms": 1.175196,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-019: getUserById enforces ownership (403) and returns user on match (200)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 304,
+      "status": "passed",
+      "duration_ms": 0.485209,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-020: updateUserById enforces ownership and trims/lowercases fields",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 314,
+      "status": "passed",
+      "duration_ms": 0.415939,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-021: rateLimiter blocks requests exceeding max and clears on reset",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 322,
+      "status": "passed",
+      "duration_ms": 0.541673,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-022: health controller returns 200 healthy on DB ok and 503 unhealthy on DB error",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/auth.test.ts",
+      "line": 339,
+      "status": "passed",
+      "duration_ms": 1.674788,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-001: returns 401 when user is unauthenticated",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 55,
+      "status": "passed",
+      "duration_ms": 1.092436,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-002: calculates totalIncome, totalExpenses, and balance accurately",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 60,
+      "status": "passed",
+      "duration_ms": 13.750117,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-003: handles empty dataset by returning zero totals and balance",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 75,
+      "status": "passed",
+      "duration_ms": 0.657611,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-004: aggregates expenses by category and converts amounts to numbers",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 88,
+      "status": "passed",
+      "duration_ms": 0.507444,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-005: returns 6-month zero-padded summary with monthly income, expenses, and balance",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 103,
+      "status": "passed",
+      "duration_ms": 1.188108,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-006: rejects missing, malformed, or inverted date ranges with 400",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 124,
+      "status": "passed",
+      "duration_ms": 0.678395,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-007: computes daily analytics, category aggregation, topMerchants, and excludes INCOME from spending",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 137,
+      "status": "passed",
+      "duration_ms": 0.611857,
+      "nesting": 2
+    },
+    {
+      "name": "UT-DASHBOARD-008: selects weekly granularity for 32-93 day ranges and monthly for >93 day ranges",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/dashboard.test.ts",
+      "line": 171,
+      "status": "passed",
+      "duration_ms": 0.441956,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-001: rejects unauthenticated create request with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 55,
+      "status": "passed",
+      "duration_ms": 3.377448,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-002: rejects missing title, amount, or type with 400",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 60,
+      "status": "passed",
+      "duration_ms": 1.455797,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-003: rejects invalid transaction type with 400",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 65,
+      "status": "passed",
+      "duration_ms": 1.212738,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-004: rejects zero, negative, and NaN amounts with 400",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 71,
+      "status": "passed",
+      "duration_ms": 1.214415,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-005: returns existing transaction (200) on idempotent clientTxId match",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 79,
+      "status": "passed",
+      "duration_ms": 1.319917,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-006: handles P2002 race condition by returning existing record",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 94,
+      "status": "passed",
+      "duration_ms": 1.160474,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-007: creates transaction with trimmed fields and decimal precision (201)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 114,
+      "status": "passed",
+      "duration_ms": 0.922036,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-008: validates page, limit, order, sortBy, type, and date range bounds",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 140,
+      "status": "passed",
+      "duration_ms": 1.601959,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-009: returns paginated metadata accurately",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 157,
+      "status": "passed",
+      "duration_ms": 3.526695,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-010: getTransactionById returns 404 when missing and 200 when owned",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 173,
+      "status": "passed",
+      "duration_ms": 0.957037,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-011: updateTransactionById returns 404 if not owned/found and 200 when updated",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 186,
+      "status": "passed",
+      "duration_ms": 0.953305,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-012: deleteTransactionById returns 404 when missing and 200 on deletion",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 206,
+      "status": "passed",
+      "duration_ms": 0.876872,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-013: deleteTransactionByRange validates date order and returns deletedCount",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 216,
+      "status": "passed",
+      "duration_ms": 0.7799,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-014: getTransactionsByDateRange and getTransactionsByType validate and return results",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 226,
+      "status": "passed",
+      "duration_ms": 0.996745,
+      "nesting": 2
+    },
+    {
+      "name": "UT-EXPORT-001: exports headers, escapes quotes/commas/newlines, and blocks formula injection",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 238,
+      "status": "passed",
+      "duration_ms": 4.3698,
+      "nesting": 2
+    },
+    {
+      "name": "UT-EXPORT-002: empty transaction list exports header row only",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/transactions.test.ts",
+      "line": 273,
+      "status": "passed",
+      "duration_ms": 0.873957,
+      "nesting": 2
+    }
+  ]
+}

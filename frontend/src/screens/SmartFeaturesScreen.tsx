@@ -31,21 +31,36 @@ interface SmartFeatureCard {
 
 export const SmartFeaturesScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { isDark } = useSettings();
+  const { isDark, unconfirmedSmsCount, autoSmsDetectionEnabled } = useSettings();
 
   const features: SmartFeatureCard[] = [
     {
       id: 'sms_import',
-      title: 'SMS Transaction Import',
-      description:
-        'Detect, parse, and review transaction alerts from HDFC, SBI, ICICI, Axis, Paytm, and UPI without manual typing.',
+      title: 'SMS Transaction Import & Auto-Detect',
+      description: autoSmsDetectionEnabled
+        ? 'Auto-detecting incoming bank SMS on arrival with 100% on-device privacy. Tap to review transactions.'
+        : 'Detect, parse, and review transaction alerts from HDFC, SBI, ICICI, Axis, Paytm, and UPI without manual typing.',
       icon: 'chatbubble-ellipses-outline',
       iconColor: theme.colors.primary,
       iconBg: isDark ? '#1E1B4B' : theme.colors.primaryLight,
-      statusBadge: 'Ready to Use',
-      statusColor: '#10B981',
-      statusBg: isDark ? 'rgba(16, 185, 129, 0.15)' : '#D1FAE5',
-      actionLabel: 'Launch SMS Import',
+      statusBadge:
+        unconfirmedSmsCount > 0
+          ? `${unconfirmedSmsCount} to Review`
+          : autoSmsDetectionEnabled
+          ? 'Auto-Detect Active'
+          : 'Ready to Use',
+      statusColor: unconfirmedSmsCount > 0 ? '#F59E0B' : '#10B981',
+      statusBg: isDark
+        ? unconfirmedSmsCount > 0
+          ? 'rgba(245, 158, 11, 0.2)'
+          : 'rgba(16, 185, 129, 0.15)'
+        : unconfirmedSmsCount > 0
+        ? '#FEF3C7'
+        : '#D1FAE5',
+      actionLabel:
+        unconfirmedSmsCount > 0
+          ? `Review ${unconfirmedSmsCount} Transactions`
+          : 'Launch SMS Import',
       onPress: () => navigation.navigate('SmsImport'),
     },
     {

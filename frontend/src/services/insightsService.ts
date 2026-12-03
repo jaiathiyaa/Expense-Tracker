@@ -105,10 +105,11 @@ export const insightsService = {
   async getAnalytics(
     token: string,
     startDate: string,
-    endDate: string
+    endDate: string,
+    tzOffset: number = new Date().getTimezoneOffset()
   ): Promise<AnalyticsResponse> {
     return authenticatedFetch<AnalyticsResponse>(
-      `/dashboard/analytics?startDate=${startDate}&endDate=${endDate}`,
+      `/dashboard/analytics?startDate=${startDate}&endDate=${endDate}&tzOffset=${tzOffset}`,
       token
     );
   },

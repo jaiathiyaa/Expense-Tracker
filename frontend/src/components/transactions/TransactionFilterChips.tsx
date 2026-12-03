@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { theme } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 
 export type FilterType = 'ALL' | 'INCOME' | 'EXPENSE';
 
@@ -15,6 +16,7 @@ export const TransactionFilterChips: React.FC<TransactionFilterChipsProps> = ({
   onSelectFilter,
   counts,
 }) => {
+  const { isDark } = useSettings();
   const chips: { key: FilterType; label: string; count?: number }[] = [
     { key: 'ALL', label: 'All', count: counts?.all },
     { key: 'INCOME', label: 'Income', count: counts?.income },
@@ -30,7 +32,11 @@ export const TransactionFilterChips: React.FC<TransactionFilterChipsProps> = ({
             key={chip.key}
             style={[
               styles.chip,
-              isActive ? styles.chipActive : styles.chipInactive,
+              isActive
+                ? styles.chipActive
+                : isDark
+                ? styles.chipInactiveDark
+                : styles.chipInactive,
             ]}
             onPress={() => onSelectFilter(chip.key)}
             activeOpacity={0.7}
@@ -40,7 +46,11 @@ export const TransactionFilterChips: React.FC<TransactionFilterChipsProps> = ({
             <Text
               style={[
                 styles.chipText,
-                isActive ? styles.chipTextActive : styles.chipTextInactive,
+                isActive
+                  ? styles.chipTextActive
+                  : isDark
+                  ? styles.chipTextInactiveDark
+                  : styles.chipTextInactive,
               ]}
             >
               {chip.label}
@@ -74,6 +84,10 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     borderColor: theme.colors.border,
   },
+  chipInactiveDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
   chipText: {
     ...theme.typography.caption,
     fontWeight: '600',
@@ -84,5 +98,8 @@ const styles = StyleSheet.create({
   },
   chipTextInactive: {
     color: theme.colors.textPrimary,
+  },
+  chipTextInactiveDark: {
+    color: '#94A3B8',
   },
 });

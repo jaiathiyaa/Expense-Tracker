@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-03T15:54:06.565Z",
+  "summary": {
+    "tests": 3,
+    "failed": 0,
+    "passed": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 2593.852073
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 3226,
+      "totalBranchCount": 349,
+      "totalFunctionCount": 226,
+      "coveredLineCount": 2261,
+      "coveredBranchCount": 215,
+      "coveredFunctionCount": 162,
+      "coveredLinePercent": 70.08679479231246,
+      "coveredBranchPercent": 61.60458452722063,
+      "coveredFunctionPercent": 71.68141592920354
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/config.ts",
+        "totalLineCount": 42,
+        "coveredLineCount": 39,
+        "coveredLinePercent": 92.85714285714286,
+        "totalBranchCount": 13,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 92.3076923076923,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 7,
+        "coveredFunctionPercent": 70
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/types.ts",
+        "totalLineCount": 77,
+        "coveredLineCount": 74,
+        "coveredLinePercent": 96.1038961038961,
+        "totalBranchCount": 13,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 84.61538461538461,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/authService.ts",
+        "totalLineCount": 145,
+        "coveredLineCount": 105,
+        "coveredLinePercent": 72.41379310344827,
+        "totalBranchCount": 16,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 68.75,
+        "totalFunctionCount": 15,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 66.66666666666666
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/dashboardService.ts",
+        "totalLineCount": 221,
+        "coveredLineCount": 201,
+        "coveredLinePercent": 90.9502262443439,
+        "totalBranchCount": 23,
+        "coveredBranchCount": 15,
+        "coveredBranchPercent": 65.21739130434783,
+        "totalFunctionCount": 16,
+        "coveredFunctionCount": 14,
+        "coveredFunctionPercent": 87.5
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/insightsService.ts",
+        "totalLineCount": 116,
+        "coveredLineCount": 103,
+        "coveredLinePercent": 88.79310344827587,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 66.66666666666666,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 90
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
+        "totalLineCount": 746,
+        "coveredLineCount": 356,
+        "coveredLinePercent": 47.72117962466488,
+        "totalBranchCount": 56,
+        "coveredBranchCount": 27,
+        "coveredBranchPercent": 48.214285714285715,
+        "totalFunctionCount": 41,
+        "coveredFunctionCount": 22,
+        "coveredFunctionPercent": 53.65853658536586
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
+        "totalLineCount": 342,
+        "coveredLineCount": 200,
+        "coveredLinePercent": 58.47953216374269,
+        "totalBranchCount": 23,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 47.82608695652174,
+        "totalFunctionCount": 12,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 75
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
+        "totalLineCount": 270,
+        "coveredLineCount": 155,
+        "coveredLinePercent": 57.407407407407405,
+        "totalBranchCount": 34,
+        "coveredBranchCount": 23,
+        "coveredBranchPercent": 67.64705882352942,
+        "totalFunctionCount": 25,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 76
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/transactionService.ts",
+        "totalLineCount": 177,
+        "coveredLineCount": 145,
+        "coveredLinePercent": 81.92090395480226,
+        "totalBranchCount": 29,
+        "coveredBranchCount": 16,
+        "coveredBranchPercent": 55.172413793103445,
+        "totalFunctionCount": 14,
+        "coveredFunctionCount": 12,
+        "coveredFunctionPercent": 85.71428571428571
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/voiceParserService.ts",
+        "totalLineCount": 608,
+        "coveredLineCount": 488,
+        "coveredLinePercent": 80.26315789473685,
+        "totalBranchCount": 49,
+        "coveredBranchCount": 24,
+        "coveredBranchPercent": 48.97959183673469,
+        "totalFunctionCount": 25,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 64
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/categories.ts",
+        "totalLineCount": 159,
+        "coveredLineCount": 145,
+        "coveredLinePercent": 91.19496855345912,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 90,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/dateTimeHelpers.ts",
+        "totalLineCount": 109,
+        "coveredLineCount": 77,
+        "coveredLinePercent": 70.64220183486239,
+        "totalBranchCount": 26,
+        "coveredBranchCount": 19,
+        "coveredBranchPercent": 73.07692307692307,
+        "totalFunctionCount": 20,
+        "coveredFunctionCount": 14,
+        "coveredFunctionPercent": 70
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/spendingOverviewHelpers.ts",
+        "totalLineCount": 214,
+        "coveredLineCount": 173,
+        "coveredLinePercent": 80.8411214953271,
+        "totalBranchCount": 42,
+        "coveredBranchCount": 27,
+        "coveredBranchPercent": 64.28571428571429,
+        "totalFunctionCount": 18,
+        "coveredFunctionCount": 15,
+        "coveredFunctionPercent": 83.33333333333334
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "BUG-001-IT-001: End-to-end edit preserves ID & createdAt, supports EXPENSE <-> INCOME conversion, enforces user ownership, and updates PostgreSQL + dashboard + weekly chart",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1248.270662,
+      "nesting": 1
+    },
+    {
+      "name": "BUG-002-IT-001: Persisted single Thursday expense -> edit -> delete reconciles Weekly Spending Overview & Insights analytics with PostgreSQL",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 480.501519,
+      "nesting": 1
+    },
+    {
+      "name": "BUG-003-IT-001: Voice recorded timestamp survives parsing, custom Date/Time edit, PostgreSQL persistence, and rejects invalid dates",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 447.082598,
+      "nesting": 1
+    }
+  ]
+}

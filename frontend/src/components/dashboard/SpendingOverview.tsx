@@ -1,23 +1,37 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop, Circle, Line } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { MonthlySummaryItem } from '../../services/dashboardService';
+import { WeeklySpendingResult } from '../../utils/spendingOverviewHelpers';
 
 interface SpendingOverviewProps {
-  monthlySummary: MonthlySummaryItem[];
+  monthlySummary?: MonthlySummaryItem[];
+  weeklySpending?: WeeklySpendingResult;
 }
 
 export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
   monthlySummary = [],
+  weeklySpending,
 }) => {
-  // Determine current month and previous month
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+  const [viewMode, setViewMode] = useState<'week' | 'month'>('week');
+
+  const showWeekly = viewMode === 'week' && Boolean(weeklySpending);
+
+  // Weekly calculation
+  const weekPoints = weeklySpending?.points || [];
+  const weekTotal = weeklySpending?.totalWeekSpending || 0;
+
+  // Monthly calculation (for 6-month toggle or legacy callers passing only monthlySummary)
   const currentMonthData =
     monthlySummary.length > 0
       ? monthlySummary[monthlySummary.length - 1]
-      : { month: '2026-10', income: 0, expenses: 0, balance: 0 };
+      : { month: '', income: 0, expenses: 0, balance: 0 };
 
   const prevMonthData =
     monthlySummary.length > 1
@@ -27,22 +41,26 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
   const currentExpense = currentMonthData.expenses || 0;
   const prevExpense = prevMonthData ? prevMonthData.expenses || 0 : 0;
 
-  // Percentage calculation
   let percentageChange: number | null = null;
-  let comparisonText = 'No previous month data';
+  let comparisonText = showWeekly
+    ? weekTotal > 0
+      ? `${weeklySpending?.nonZeroDaysCount || 0} active spending day${weeklySpending?.nonZeroDaysCount === 1 ? '' : 's'} this week`
+      : 'No expenses this week'
+    : 'No previous month data';
   let isIncrease = false;
 
-  if (prevMonthData && prevExpense > 0) {
-    percentageChange = ((currentExpense - prevExpense) / prevExpense) * 100;
-    isIncrease = percentageChange > 0;
-    comparisonText = `${Math.abs(percentageChange).toFixed(1)}% vs last month`;
-  } else if (prevMonthData && prevExpense === 0 && currentExpense > 0) {
-    comparisonText = 'First month with recorded expenses';
-  } else if (currentExpense === 0) {
-    comparisonText = 'No expenses this month';
+  if (!showWeekly) {
+    if (prevMonthData && prevExpense > 0) {
+      percentageChange = ((currentExpense - prevExpense) / prevExpense) * 100;
+      isIncrease = percentageChange > 0;
+      comparisonText = `${Math.abs(percentageChange).toFixed(1)}% vs last month`;
+    } else if (prevMonthData && prevExpense === 0 && currentExpense > 0) {
+      comparisonText = 'First month with recorded expenses';
+    } else if (currentExpense === 0) {
+      comparisonText = 'No expenses this month';
+    }
   }
 
-  // Format month name (e.g., "2026-10" -> "October 2026")
   let formattedMonthLabel = 'Current Month';
   try {
     if (currentMonthData.month) {
@@ -54,12 +72,15 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
       });
     }
   } catch {
-    formattedMonthLabel = currentMonthData.month;
+    formattedMonthLabel = currentMonthData.month || 'Current Month';
   }
 
-  // Prepare chart coordinates
-  const expenseValues = monthlySummary.map((m) => m.expenses || 0);
-  const maxExpense = Math.max(...expenseValues, 100);
+  const activeItems = showWeekly
+    ? weekPoints.map((p) => ({ val: p.total, label: p.dayLabel }))
+    : monthlySummary.map((m) => ({ val: m.expenses || 0, label: m.month.slice(5) }));
+
+  const expenseValues = activeItems.map((it) => it.val);
+  const maxExpense = Math.max(...expenseValues, 1);
   const chartWidth = 280;
   const chartHeight = 80;
   const paddingX = 15;
@@ -67,79 +88,122 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
   const availableWidth = chartWidth - paddingX * 2;
   const availableHeight = chartHeight - paddingY * 2;
 
-  const points = monthlySummary.map((m, index) => {
+  const points = activeItems.map((item, index) => {
     const x =
-      monthlySummary.length > 1
-        ? paddingX + (index / (monthlySummary.length - 1)) * availableWidth
+      activeItems.length > 1
+        ? paddingX + (index / (activeItems.length - 1)) * availableWidth
         : chartWidth / 2;
     const y =
       chartHeight -
       paddingY -
-      ((m.expenses || 0) / maxExpense) * availableHeight;
-    return { x, y, val: m.expenses, label: m.month.slice(5) };
+      (item.val / maxExpense) * availableHeight;
+    return { x, y, val: item.val, label: item.label };
   });
 
-  // Construct SVG Path
+  // Construct clean line & area path (never overshoots baseline on flat zero days)
   let linePath = '';
   let fillPath = '';
 
   if (points.length > 0) {
     linePath = `M ${points[0].x} ${points[0].y}`;
     for (let i = 1; i < points.length; i++) {
-      // Curved bezier path
       const prev = points[i - 1];
       const curr = points[i];
-      const cx1 = prev.x + (curr.x - prev.x) / 2;
-      const cy1 = prev.y;
-      const cx2 = prev.x + (curr.x - prev.x) / 2;
-      const cy2 = curr.y;
-      linePath += ` C ${cx1} ${cy1}, ${cx2} ${cy2}, ${curr.x} ${curr.y}`;
+      if (prev.val === 0 && curr.val === 0) {
+        linePath += ` L ${curr.x} ${curr.y}`;
+      } else {
+        const cx1 = prev.x + (curr.x - prev.x) / 2;
+        const cy1 = prev.y;
+        const cx2 = prev.x + (curr.x - prev.x) / 2;
+        const cy2 = curr.y;
+        linePath += ` C ${cx1} ${cy1}, ${cx2} ${cy2}, ${curr.x} ${curr.y}`;
+      }
     }
 
-    fillPath = `${linePath} L ${points[points.length - 1].x} ${chartHeight} L ${points[0].x} ${chartHeight} Z`;
+    const baseLineY = chartHeight - paddingY;
+    fillPath = `${linePath} L ${points[points.length - 1].x} ${baseLineY} L ${points[0].x} ${baseLineY} Z`;
   }
 
   const hasAnyExpenses = expenseValues.some((v) => v > 0);
+  const displayedTotal = showWeekly ? weekTotal : currentExpense;
+  const displayedSubLabel = showWeekly
+    ? `This Week (${weeklySpending?.rangeLabel || 'Mon–Sun'})`
+    : formattedMonthLabel;
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         {/* Header */}
         <View style={styles.cardHeader}>
-          <View>
-            <Text style={styles.sectionLabel}>Spending Overview</Text>
-            <Text style={styles.monthLabel}>{formattedMonthLabel}</Text>
+          <View style={{ flex: 1, marginRight: theme.spacing.sm }}>
+            <Text style={[styles.sectionLabel, { color: colors.textPrimary }]}>Spending Overview</Text>
+            <Text style={[styles.monthLabel, { color: colors.textSecondary }]}>{displayedSubLabel}</Text>
           </View>
 
-          {/* Comparison Badge */}
-          {percentageChange !== null ? (
-            <View
-              style={[
-                styles.comparisonBadge,
-                isIncrease ? styles.badgeIncrease : styles.badgeDecrease,
-              ]}
-            >
-              <Ionicons
-                name={isIncrease ? 'arrow-up' : 'arrow-down'}
-                size={12}
-                color={isIncrease ? '#DC2626' : '#059669'}
-              />
-              <Text
+          <View style={styles.headerRight}>
+            {weeklySpending ? (
+              <View style={[styles.modeToggle, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+                <TouchableOpacity
+                  onPress={() => setViewMode('week')}
+                  style={[styles.modeBtn, viewMode === 'week' && { backgroundColor: colors.primary }]}
+                  activeOpacity={0.75}
+                >
+                  <Text
+                    style={[
+                      styles.modeBtnText,
+                      { color: viewMode === 'week' ? '#FFFFFF' : colors.textSecondary },
+                    ]}
+                  >
+                    Week
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setViewMode('month')}
+                  style={[styles.modeBtn, viewMode === 'month' && { backgroundColor: colors.primary }]}
+                  activeOpacity={0.75}
+                >
+                  <Text
+                    style={[
+                      styles.modeBtnText,
+                      { color: viewMode === 'month' ? '#FFFFFF' : colors.textSecondary },
+                    ]}
+                  >
+                    6M
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ) : null}
+
+            {/* Comparison Badge (6M mode) */}
+            {!showWeekly && percentageChange !== null ? (
+              <View
                 style={[
-                  styles.comparisonText,
-                  isIncrease ? styles.textIncrease : styles.textDecrease,
+                  styles.comparisonBadge,
+                  isIncrease ? styles.badgeIncrease : styles.badgeDecrease,
                 ]}
               >
-                {Math.abs(percentageChange).toFixed(0)}%
-              </Text>
-            </View>
-          ) : null}
+                <Ionicons
+                  name={isIncrease ? 'arrow-up' : 'arrow-down'}
+                  size={12}
+                  color={isIncrease ? '#DC2626' : '#059669'}
+                />
+                <Text
+                  style={[
+                    styles.comparisonText,
+                    isIncrease ? styles.textIncrease : styles.textDecrease,
+                  ]}
+                >
+                  {Math.abs(percentageChange).toFixed(0)}%
+                </Text>
+              </View>
+            ) : null}
+          </View>
         </View>
 
         {/* Total Expense Figure */}
         <View style={styles.figureRow}>
-          <Text style={styles.amountText}>{formatINR(currentExpense)}</Text>
-          <Text style={styles.comparisonSubtext}>{comparisonText}</Text>
+          <Text style={[styles.amountText, { color: colors.textPrimary }]}>{formatINR(displayedTotal)}</Text>
+          <Text style={[styles.comparisonSubtext, { color: colors.textSecondary }]}>{comparisonText}</Text>
         </View>
 
         {/* Chart View */}
@@ -159,7 +223,7 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
                 y1={chartHeight - 1}
                 x2={chartWidth}
                 y2={chartHeight - 1}
-                stroke={theme.colors.border}
+                stroke={colors.border}
                 strokeWidth="1"
               />
               <Line
@@ -167,7 +231,7 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
                 y1={chartHeight / 2}
                 x2={chartWidth}
                 y2={chartHeight / 2}
-                stroke={theme.colors.border}
+                stroke={colors.border}
                 strokeDasharray="4, 4"
                 strokeWidth="1"
                 opacity="0.6"
@@ -180,43 +244,45 @@ export const SpendingOverview: React.FC<SpendingOverviewProps> = ({
               <Path
                 d={linePath}
                 fill="none"
-                stroke={theme.colors.primary}
+                stroke={colors.primary}
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
 
-              {/* Data Point Dots */}
+              {/* Data Point Dots — emphasize days with actual spending */}
               {points.map((pt, idx) => (
                 <Circle
                   key={idx}
                   cx={pt.x}
                   cy={pt.y}
-                  r={idx === points.length - 1 ? '4.5' : '3'}
-                  fill={idx === points.length - 1 ? theme.colors.primary : theme.colors.surface}
-                  stroke={theme.colors.primary}
-                  strokeWidth="2"
+                  r={pt.val > 0 ? '4.5' : '2.5'}
+                  fill={pt.val > 0 ? colors.primary : colors.surface}
+                  stroke={pt.val > 0 ? colors.primary : colors.border}
+                  strokeWidth={pt.val > 0 ? '2' : '1.5'}
                 />
               ))}
             </Svg>
           ) : (
-            <View style={styles.emptyChartBox}>
+            <View style={[styles.emptyChartBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
               <Ionicons
                 name="bar-chart-outline"
                 size={28}
-                color={theme.colors.textMuted}
+                color={colors.textMuted}
               />
-              <Text style={styles.emptyChartText}>
-                No expenses logged in the last 6 months
+              <Text style={[styles.emptyChartText, { color: colors.textSecondary }]}>
+                {showWeekly
+                  ? 'No expenses logged this week'
+                  : 'No expenses logged in the last 6 months'}
               </Text>
             </View>
           )}
 
-          {/* Month Axis Labels */}
-          {monthlySummary.length > 0 ? (
+          {/* Axis Labels */}
+          {activeItems.length > 0 ? (
             <View style={styles.labelsRow}>
-              {monthlySummary.map((m, idx) => (
-                <Text key={idx} style={styles.axisLabel}>
-                  {m.month.slice(5)}
+              {activeItems.map((it, idx) => (
+                <Text key={idx} style={[styles.axisLabel, { color: colors.textMuted }]}>
+                  {it.label}
                 </Text>
               ))}
             </View>
@@ -244,6 +310,26 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: theme.spacing.xs,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  modeToggle: {
+    flexDirection: 'row',
+    borderRadius: theme.borderRadius.full,
+    borderWidth: 1,
+    padding: 2,
+  },
+  modeBtn: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: theme.borderRadius.full,
+  },
+  modeBtnText: {
+    fontSize: 10,
+    fontWeight: '700',
   },
   sectionLabel: {
     ...theme.typography.subtitle,

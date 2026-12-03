@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { getTimeOfDayGreeting } from '../../utils/formatters';
 
 interface DashboardHeaderProps {
@@ -15,6 +16,8 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onProfilePress,
   onAssistantPress,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const { greeting, emoji } = getTimeOfDayGreeting();
 
   const handleAssistant = () => {
@@ -35,10 +38,10 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
     <View style={styles.container}>
       <View style={styles.greetingSection}>
         <View style={styles.greetingRow}>
-          <Text style={styles.greetingText}>{greeting}</Text>
+          <Text style={[styles.greetingText, { color: colors.textSecondary }]}>{greeting}</Text>
           <Text style={styles.emojiText}> {emoji}</Text>
         </View>
-        <Text style={styles.userNameText} numberOfLines={1}>
+        <Text style={[styles.userNameText, { color: colors.textPrimary }]} numberOfLines={1}>
           {userName}
         </Text>
       </View>
@@ -46,25 +49,25 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
       <View style={styles.actionsRow}>
         {/* AI Assistant Button */}
         <TouchableOpacity
-          style={styles.iconButton}
+          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={handleAssistant}
           activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Open AI Assistant"
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Ionicons name="sparkles" size={18} color={theme.colors.primary} />
+          <Ionicons name="sparkles" size={18} color={colors.primary} />
         </TouchableOpacity>
 
         {/* Profile Avatar Button */}
         <TouchableOpacity
-          style={styles.avatarButton}
+          style={[styles.avatarButton, { backgroundColor: colors.primaryLight, borderColor: colors.primary }]}
           onPress={onProfilePress}
           activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Open Profile"
         >
-          <Text style={styles.avatarLetter}>{initial}</Text>
+          <Text style={[styles.avatarLetter, { color: colors.primary }]}>{initial}</Text>
         </TouchableOpacity>
       </View>
     </View>

@@ -1,21 +1,25 @@
 import React from 'react';
 import { View, StyleSheet, ActivityIndicator, Text } from 'react-native';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 
 export const DashboardSkeleton: React.FC = () => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   return (
     <View style={styles.container}>
       {/* Header skeleton */}
       <View style={styles.headerRow}>
         <View style={styles.headerLeft}>
-          <View style={[styles.skeletonBlock, { width: 100, height: 16 }]} />
-          <View style={[styles.skeletonBlock, { width: 160, height: 26, marginTop: 6 }]} />
+          <View style={[styles.skeletonBlock, { backgroundColor: colors.border, width: 100, height: 16 }]} />
+          <View style={[styles.skeletonBlock, { backgroundColor: colors.border, width: 160, height: 26, marginTop: 6 }]} />
         </View>
-        <View style={[styles.skeletonBlock, { width: 42, height: 42, borderRadius: 21 }]} />
+        <View style={[styles.skeletonBlock, { backgroundColor: colors.border, width: 42, height: 42, borderRadius: 21 }]} />
       </View>
 
       {/* Balance Card Skeleton */}
-      <View style={[styles.balanceCardSkeleton, theme.shadows.medium]}>
+      <View style={[styles.balanceCardSkeleton, theme.shadows.medium, { backgroundColor: colors.primaryLight }]}>
         <View style={[styles.skeletonBlock, { width: 110, height: 16, backgroundColor: 'rgba(255,255,255,0.2)' }]} />
         <View style={[styles.skeletonBlock, { width: 220, height: 40, marginVertical: 12, backgroundColor: 'rgba(255,255,255,0.2)' }]} />
         <View style={[styles.skeletonBlock, { width: '100%', height: 1, backgroundColor: 'rgba(255,255,255,0.15)' }]} />
@@ -28,17 +32,24 @@ export const DashboardSkeleton: React.FC = () => {
       {/* Quick Actions Skeleton */}
       <View style={styles.quickActionsRow}>
         {[1, 2, 3, 4].map((i) => (
-          <View key={i} style={[styles.actionCardSkeleton, theme.shadows.soft]}>
-            <View style={[styles.skeletonBlock, { width: 44, height: 44, borderRadius: 22 }]} />
-            <View style={[styles.skeletonBlock, { width: 50, height: 12, marginTop: 8 }]} />
+          <View
+            key={i}
+            style={[
+              styles.actionCardSkeleton,
+              theme.shadows.soft,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <View style={[styles.skeletonBlock, { backgroundColor: colors.border, width: 44, height: 44, borderRadius: 22 }]} />
+            <View style={[styles.skeletonBlock, { backgroundColor: colors.border, width: 50, height: 12, marginTop: 8 }]} />
           </View>
         ))}
       </View>
 
       {/* Center Spinner Notice */}
       <View style={styles.loadingCenter}>
-        <ActivityIndicator size="small" color={theme.colors.primary} />
-        <Text style={styles.loadingText}>Syncing financial data...</Text>
+        <ActivityIndicator size="small" color={colors.primary} />
+        <Text style={[styles.loadingText, { color: colors.textSecondary }]}>Syncing financial data...</Text>
       </View>
     </View>
   );

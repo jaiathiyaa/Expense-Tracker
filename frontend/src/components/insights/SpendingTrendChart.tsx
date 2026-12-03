@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop, Circle, Line, Text as SvgText } from 'react-native-svg';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { InsightsTimeSeriesPoint, InsightsGranularity } from '../../services/insightsService';
 import { formatChartLabel, selectAxisLabels } from '../../utils/insightsHelpers';
@@ -22,6 +23,8 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
   granularity,
   periodLabel,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const hasData = timeSeries.some((p) => p.total > 0);
 
   const { points, linePath, fillPath, maxVal, axisLabels } = useMemo(() => {
@@ -73,15 +76,15 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.header}>
           <View>
-            <Text style={styles.title}>Spending Trend</Text>
-            <Text style={styles.subtitle}>{periodLabel} · Expenses only</Text>
+            <Text style={[styles.title, { color: colors.textPrimary }]}>Spending Trend</Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{periodLabel} · Expenses only</Text>
           </View>
           {hasData && (
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>
+            <View style={[styles.badge, { backgroundColor: colors.primaryLight }]}>
+              <Text style={[styles.badgeText, { color: colors.primary }]}>
                 {granularity === 'day' ? 'Daily' : granularity === 'week' ? 'Weekly' : 'Monthly'}
               </Text>
             </View>
@@ -99,8 +102,8 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
             >
               <Defs>
                 <LinearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-                  <Stop offset="0" stopColor={theme.colors.primary} stopOpacity="0.22" />
-                  <Stop offset="1" stopColor={theme.colors.primary} stopOpacity="0.0" />
+                  <Stop offset="0" stopColor={colors.primary} stopOpacity="0.22" />
+                  <Stop offset="1" stopColor={colors.primary} stopOpacity="0.0" />
                 </LinearGradient>
               </Defs>
 
@@ -108,7 +111,7 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
               <Line
                 x1={PAD_X} y1={CHART_HEIGHT / 2}
                 x2={CHART_WIDTH - PAD_X} y2={CHART_HEIGHT / 2}
-                stroke={theme.colors.border}
+                stroke={colors.border}
                 strokeDasharray="4 4"
                 strokeWidth="1"
                 opacity="0.5"
@@ -117,7 +120,7 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
               <Line
                 x1={PAD_X} y1={CHART_HEIGHT - 1}
                 x2={CHART_WIDTH - PAD_X} y2={CHART_HEIGHT - 1}
-                stroke={theme.colors.border}
+                stroke={colors.border}
                 strokeWidth="1"
               />
 
@@ -128,7 +131,7 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
               <Path
                 d={linePath}
                 fill="none"
-                stroke={theme.colors.primary}
+                stroke={colors.primary}
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -142,8 +145,8 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
                     cx={pt.x}
                     cy={pt.y}
                     r={idx === peakIdx ? 5 : 3}
-                    fill={idx === peakIdx ? theme.colors.primary : theme.colors.surface}
-                    stroke={theme.colors.primary}
+                    fill={idx === peakIdx ? colors.primary : colors.surface}
+                    stroke={colors.primary}
                     strokeWidth="2"
                   />
                 ))}
@@ -156,7 +159,7 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
                   textAnchor="middle"
                   fontSize="9"
                   fontWeight="700"
-                  fill={theme.colors.primary}
+                  fill={colors.primary}
                 >
                   {formatINR(timeSeries[peakIdx].total)}
                 </SvgText>
@@ -166,7 +169,7 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
             {/* X-axis labels */}
             <View style={styles.axisRow}>
               {axisLabels.map((lbl, i) => (
-                <Text key={i} style={[styles.axisLabel, { opacity: lbl ? 1 : 0 }]}>
+                <Text key={i} style={[styles.axisLabel, { color: colors.textMuted, opacity: lbl ? 1 : 0 }]}>
                   {lbl ?? '-'}
                 </Text>
               ))}
@@ -175,8 +178,8 @@ export const SpendingTrendChart: React.FC<SpendingTrendChartProps> = ({
         ) : (
           <View style={styles.empty}>
             <Text style={styles.emptyIcon}>📈</Text>
-            <Text style={styles.emptyTitle}>No expense data</Text>
-            <Text style={styles.emptySubtitle}>
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No expense data</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               Log expenses during this period to see the trend.
             </Text>
           </View>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Phase 18 Bug Fix Regression Suite (Backend Unit)" time="0.005505" disabled="0" errors="0" tests="3" failures="0" skipped="0" timestamp="2026-12-03T15:53:58.106Z" hostname="sandbox">
+		<testcase name="BUG-003-BE-UT-001: createTransaction and updateTransactionById reject invalid date strings with 400 instead of 500" time="0.001552" classname="Phase 18 Bug Fix Regression Suite (Backend Unit)" file="/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts"/>
+		<testcase name="BUG-001-BE-UT-001: updateTransactionById scopes Prisma updateMany strictly to authenticated userId and preserves ID" time="0.001515" classname="Phase 18 Bug Fix Regression Suite (Backend Unit)" file="/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts"/>
+		<testcase name="BUG-002-BE-UT-001: getAnalytics fixes calendarDays off-by-one and shifts buckets accurately when tzOffset is provided" time="0.001241" classname="Phase 18 Bug Fix Regression Suite (Backend Unit)" file="/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts"/>
+	</testsuite>
+	<!-- tests 3 -->
+	<!-- suites 1 -->
+	<!-- pass 3 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 5348.381673 -->
+</testsuites>

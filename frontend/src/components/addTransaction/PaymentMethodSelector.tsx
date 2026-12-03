@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 
 export type PaymentMethod = 'UPI' | 'Cash' | 'Debit Card' | 'Credit Card';
 
@@ -23,12 +24,20 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
   onSelectMethod,
   disabled = false,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
-        <Text style={styles.label}>Payment Method</Text>
-        <View style={styles.betaBadge}>
-          <Text style={styles.betaText}>Local Tag</Text>
+        <Text style={[styles.label, { color: colors.textPrimary }]}>Payment Method</Text>
+        <View
+          style={[
+            styles.betaBadge,
+            isDark && { backgroundColor: '#451A03', borderColor: '#78350F' },
+          ]}
+        >
+          <Text style={[styles.betaText, isDark && { color: '#FCD34D' }]}>Local Tag</Text>
         </View>
       </View>
 
@@ -40,7 +49,11 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
               key={m.id}
               style={[
                 styles.methodChip,
-                isSelected && styles.methodChipSelected,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+                isSelected && {
+                  backgroundColor: colors.primaryLight,
+                  borderColor: colors.primary,
+                },
                 disabled && styles.disabledChip,
               ]}
               onPress={() => onSelectMethod(m.id)}
@@ -53,11 +66,12 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
               <Ionicons
                 name={m.icon}
                 size={16}
-                color={isSelected ? theme.colors.primary : theme.colors.textSecondary}
+                color={isSelected ? colors.primary : colors.textSecondary}
               />
               <Text
                 style={[
                   styles.methodLabel,
+                  { color: isSelected ? colors.primary : colors.textSecondary },
                   isSelected && styles.methodLabelSelected,
                 ]}
               >
@@ -68,7 +82,7 @@ export const PaymentMethodSelector: React.FC<PaymentMethodSelectorProps> = ({
         })}
       </View>
 
-      <Text style={styles.disclaimerText}>
+      <Text style={[styles.disclaimerText, { color: colors.textMuted }]}>
         Backend note: Database schema migration is required to persist payment method across sessions.
       </Text>
     </View>

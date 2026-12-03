@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-03T15:53:58.280Z",
+  "summary": {
+    "tests": 3,
+    "failed": 0,
+    "passed": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 5348.381673
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 917,
+      "totalBranchCount": 58,
+      "totalFunctionCount": 26,
+      "coveredLineCount": 330,
+      "coveredBranchCount": 21,
+      "coveredFunctionCount": 10,
+      "coveredLinePercent": 35.986913849509264,
+      "coveredBranchPercent": 36.206896551724135,
+      "coveredFunctionPercent": 38.46153846153847
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/dashboard.controller.ts",
+        "totalLineCount": 423,
+        "coveredLineCount": 202,
+        "coveredLinePercent": 47.75413711583924,
+        "totalBranchCount": 26,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 38.46153846153847,
+        "totalFunctionCount": 17,
+        "coveredFunctionCount": 8,
+        "coveredFunctionPercent": 47.05882352941176
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/transaction.controller.ts",
+        "totalLineCount": 491,
+        "coveredLineCount": 125,
+        "coveredLinePercent": 25.45824847250509,
+        "totalBranchCount": 31,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 32.25806451612903,
+        "totalFunctionCount": 9,
+        "coveredFunctionCount": 2,
+        "coveredFunctionPercent": 22.22222222222222
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/lib/prisma.ts",
+        "totalLineCount": 3,
+        "coveredLineCount": 3,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "BUG-003-BE-UT-001: createTransaction and updateTransactionById reject invalid date strings with 400 instead of 500",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts",
+      "line": 53,
+      "status": "passed",
+      "duration_ms": 1.552341,
+      "nesting": 1
+    },
+    {
+      "name": "BUG-001-BE-UT-001: updateTransactionById scopes Prisma updateMany strictly to authenticated userId and preserves ID",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts",
+      "line": 72,
+      "status": "passed",
+      "duration_ms": 1.515347,
+      "nesting": 1
+    },
+    {
+      "name": "BUG-002-BE-UT-001: getAnalytics fixes calendarDays off-by-one and shifts buckets accurately when tzOffset is provided",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/unit/phase18BugFixes.test.ts",
+      "line": 113,
+      "status": "passed",
+      "duration_ms": 1.241466,
+      "nesting": 1
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
+import { TransactionItem } from '../services/dashboardService';
 
 export type RootStackParamList = {
   GetStarted: undefined;
   Login: { registeredEmail?: string; registrationSuccess?: boolean } | undefined;
   Register: undefined;
   MainTabs: { screen?: string } | undefined;
-  AddTransaction: { initialType?: 'EXPENSE' | 'INCOME' } | undefined;
+  AddTransaction: { initialType?: 'EXPENSE' | 'INCOME'; editTransaction?: TransactionItem } | undefined;
   Settings: undefined;
   SmartFeatures: undefined;
   SmsImport: undefined;

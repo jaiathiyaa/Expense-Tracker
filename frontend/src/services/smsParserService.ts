@@ -10,6 +10,7 @@ export interface ParsedSmsTransaction {
   date: string; // ISO string format YYYY-MM-DD
   accountHint?: string;
   referenceNumber?: string;
+  sender?: string;
   confidence: 'HIGH' | 'MEDIUM' | 'LOW';
   isValid: boolean;
   parseError?: string;
@@ -259,9 +260,12 @@ function cleanMerchantName(raw: string): string {
 /**
  * Parses an individual SMS message
  */
-export function parseSingleSms(sms: string): ParsedSmsTransaction {
+export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransaction {
   const id = `sms_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-  const text = sms.trim();
+  // Normalize unicode non-breaking spaces and whitespace
+  const text = (sms || '')
+    .replace(/[\u00A0\u200B\uFEFF]/g, ' ')
+    .trim();
 
   if (!text) {
     return {
@@ -272,66 +276,113 @@ export function parseSingleSms(sms: string): ParsedSmsTransaction {
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
       date: new Date().toISOString().split('T')[0],
+      sender,
       confidence: 'LOW',
       isValid: false,
       parseError: 'SMS message text is empty.',
     };
   }
 
-  const lower = text.toLowerCase();
-
-  // 1. Transaction Type Detection
-  const isCredit =
-    /\b(credited|credit|received|deposited|refund|refunded|cashback|added to)\b/i.test(text) &&
-    !/\bdebited\b/i.test(text);
-
-  const isDebit =
-    /\b(debited|debit|spent|paid|sent|withdrawn|purchase|charged|deducted|txn of)\b/i.test(text);
-
-  if (!isCredit && !isDebit) {
-    // Check if it's an OTP, login alert, or promotional message
-    if (/\b(otp|one time password|verification code|secret code)\b/i.test(text)) {
-      return {
-        id,
-        rawText: text,
-        title: 'Security Alert / OTP',
-        amount: 0,
-        type: 'EXPENSE',
-        category: 'Bills & Utilities',
-        date: new Date().toISOString().split('T')[0],
-        confidence: 'LOW',
-        isValid: false,
-        parseError: 'Ignored OTP or verification message.',
-      };
-    }
-
+  // 1. Guard against OTPs and Security alerts
+  if (/\b(otp|one time password|verification code|secret code|login code|security code|auth code|password reset)\b/i.test(text)) {
     return {
       id,
       rawText: text,
-      title: 'Unknown Transaction',
+      title: 'Security Alert / OTP',
+      amount: 0,
+      type: 'EXPENSE',
+      category: 'Bills & Utilities',
+      date: new Date().toISOString().split('T')[0],
+      sender,
+      confidence: 'LOW',
+      isValid: false,
+      parseError: 'Ignored OTP or verification message.',
+    };
+  }
+
+  // 2. Guard against Failed / Declined / Cancelled transactions
+  if (/\b(failed|declined|unsuccessful|cancelled|canceled|rejected|txn declined|payment failed|request failed)\b/i.test(text)) {
+    return {
+      id,
+      rawText: text,
+      title: 'Failed / Declined Transaction',
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
       date: new Date().toISOString().split('T')[0],
+      sender,
       confidence: 'LOW',
       isValid: false,
-      parseError: 'Could not determine debit or credit transaction type.',
+      parseError: 'Ignored failed or declined transaction notification.',
     };
   }
 
-  const type: 'EXPENSE' | 'INCOME' = isCredit ? 'INCOME' : 'EXPENSE';
+  // 3. Guard against Promotional / Loan / Card offers
+  if (
+    /\b(pre-approved|apply now|click here to apply|congratulations.*eligible|avail loan|credit card offer|flat.*off|use coupon|get a loan of|interest free loan)\b/i.test(text) &&
+    !/\b(debited|credited)\b/i.test(text)
+  ) {
+    return {
+      id,
+      rawText: text,
+      title: 'Promotional Offer',
+      amount: 0,
+      type: 'EXPENSE',
+      category: EXPENSE_CATEGORIES[0].name,
+      date: new Date().toISOString().split('T')[0],
+      sender,
+      confidence: 'LOW',
+      isValid: false,
+      parseError: 'Ignored promotional offer or advertisement.',
+    };
+  }
 
-  // 2. Amount Extraction
-  // Patterns like "Rs. 450.00", "Rs 1,200", "INR 500", "₹ 250.50", "by Rs 12.00"
+  // 4. Guard against Balance-Only inquiries (no debit or credit action)
+  const textWithoutCardPhrases = text.replace(/\bcredit\s+(?:card|limit|line|score)\b/gi, '');
+  const hasDebit = /\b(debited|debit|spent|paid|sent|withdrawn|purchase|charged|deducted|txn of)\b/i.test(text);
+  const hasCredit = /\b(credited|credit|received|deposited|refund|refunded|cashback|added to)\b/i.test(textWithoutCardPhrases) && !/\bdebited\b/i.test(text);
+
+  if (!hasDebit && !hasCredit) {
+    const isBalanceOnly = /\b(available balance|avail bal|avl bal|current balance|total balance|bal is|balance:)\b/i.test(text);
+    return {
+      id,
+      rawText: text,
+      title: isBalanceOnly ? 'Balance Enquiry' : 'Unknown Message',
+      amount: 0,
+      type: 'EXPENSE',
+      category: EXPENSE_CATEGORIES[0].name,
+      date: new Date().toISOString().split('T')[0],
+      sender,
+      confidence: 'LOW',
+      isValid: false,
+      parseError: isBalanceOnly
+        ? 'Ignored balance inquiry without financial debit/credit activity.'
+        : 'Could not determine debit or credit transaction type.',
+    };
+  }
+
+  const type: 'EXPENSE' | 'INCOME' = hasCredit ? 'INCOME' : 'EXPENSE';
+
+  // 5. Amount Extraction:
+  // Strip out available balance clauses first so available balance isn't mistaken for transaction amount
+  const textWithoutBalance = text.replace(
+    /(?:avl|avail|available|total|net|clear)\s*bal(?:ance)?\s*[:\-]?\s*(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?/gi,
+    ''
+  );
+
   let amount: number | null = null;
   const amountRegexes = [
+    // Direct action amounts: "debited by Rs 450", "credited with Rs 1,200", "spent Rs 200"
+    /(?:debited(?:\s+by|\s+for)?|credited(?:\s+with)?|spent|paid|purchase of|txn of|withdrawn)\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i,
+    // "Rs. 450.00 debited/spent"
+    /(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)\s*(?:debited|credited|spent|paid|towards|to|at)/i,
+    // Fallback on cleaned text without balance
     /(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i,
-    /(?:debited(?:\s+by|\s+for)?|credited(?:\s+with)?|spent|paid)\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i,
     /([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹)/i,
   ];
 
   for (const regex of amountRegexes) {
-    const match = text.match(regex);
+    const match = textWithoutBalance.match(regex) || text.match(regex);
     if (match && match[1]) {
       const sanitized = match[1].replace(/,/g, '');
       const val = parseFloat(sanitized);
@@ -351,13 +402,14 @@ export function parseSingleSms(sms: string): ParsedSmsTransaction {
       type,
       category: type === 'INCOME' ? INCOME_CATEGORIES[0].name : EXPENSE_CATEGORIES[0].name,
       date: new Date().toISOString().split('T')[0],
+      sender,
       confidence: 'LOW',
       isValid: false,
       parseError: 'Could not find a valid transaction amount in the message.',
     };
   }
 
-  // 3. Bank / Account Hint
+  // 6. Bank / Account Hint
   let accountHint: string | undefined = undefined;
   const bankMatch = text.match(/\b(HDFC|SBI|ICICI|AXIS|KOTAK|PNB|BOB|CITI|YES BANK|IDFC|PAYTM|INDUSIND)\b/i);
   const acctMatch = text.match(/(?:a\/c|acct|card|account|ending|no\.?)\s*(?:is\s*)?[:*\.X]*\s*([0-9X]{3,6})/i);
@@ -368,9 +420,15 @@ export function parseSingleSms(sms: string): ParsedSmsTransaction {
     accountHint = `${bankMatch[1].toUpperCase()} Bank`;
   } else if (acctMatch) {
     accountHint = `A/c **${acctMatch[1].slice(-4)}`;
+  } else if (sender) {
+    // Attempt to extract bank name from sender ID like "VM-HDFCBK" or "AX-SBICRD"
+    const senderBank = sender.match(/(HDFC|SBI|ICICI|AXIS|KOTAK|PNB|BOB|CITI|YESB|IDFC|PAYTM|INDUS)/i);
+    if (senderBank) {
+      accountHint = `${senderBank[1].toUpperCase()} Alert`;
+    }
   }
 
-  // 4. Reference Number
+  // 7. Reference Number
   let referenceNumber: string | undefined = undefined;
   const refMatch = text.match(/(?:ref|rrn|txn|reference|upi\s+ref)\s*(?:no\.?|id|:)?\s*([0-9a-zA-Z]{6,16})/i);
   if (refMatch) {
@@ -509,6 +567,7 @@ export function parseSingleSms(sms: string): ParsedSmsTransaction {
     date: dateStr,
     accountHint,
     referenceNumber,
+    sender,
     confidence,
     isValid: true,
   };

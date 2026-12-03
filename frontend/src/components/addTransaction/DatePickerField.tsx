@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
+import { updateDatePreservingTime, shiftDatePreservingTime } from '../../utils/dateTimeHelpers';
 
 interface DatePickerFieldProps {
   selectedDate: Date;
@@ -22,6 +24,7 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
   error,
   disabled = false,
 }) => {
+  const { isDark } = useSettings();
   const [modalVisible, setModalVisible] = useState(false);
   // Temporary viewing date for the calendar navigation
   const [viewYear, setViewYear] = useState(selectedDate.getFullYear());
@@ -46,8 +49,7 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
   };
 
   const handleQuickSelect = (daysAgo: number) => {
-    const target = new Date();
-    target.setDate(target.getDate() - daysAgo);
+    const target = shiftDatePreservingTime(new Date(), -daysAgo, tempDate);
     setTempDate(target);
     setViewYear(target.getFullYear());
     setViewMonth(target.getMonth());
@@ -110,18 +112,19 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
   };
 
   const selectDay = (dayNum: number) => {
-    const newDate = new Date(viewYear, viewMonth, dayNum, 12, 0, 0);
+    const newDate = updateDatePreservingTime(tempDate, viewYear, viewMonth, dayNum);
     setTempDate(newDate);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Date</Text>
+      <Text style={[styles.label, isDark && styles.labelDark]}>Date</Text>
 
       <TouchableOpacity
         style={[
           styles.fieldButton,
-          error ? styles.fieldButtonError : null,
+          isDark && styles.fieldButtonDark,
+          error ? (isDark ? styles.fieldButtonErrorDark : styles.fieldButtonError) : null,
           disabled && styles.fieldDisabled,
         ]}
         onPress={openPicker}
@@ -130,15 +133,15 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
         accessibilityLabel={`Selected date: ${getReadableDateString(selectedDate)}. Tap to change.`}
       >
         <View style={styles.fieldLeft}>
-          <View style={styles.iconBox}>
-            <Ionicons name="calendar-outline" size={20} color={theme.colors.primary} />
+          <View style={[styles.iconBox, isDark && styles.iconBoxDark]}>
+            <Ionicons name="calendar-outline" size={20} color={isDark ? '#818CF8' : theme.colors.primary} />
           </View>
-          <Text style={styles.fieldText}>
+          <Text style={[styles.fieldText, isDark && styles.fieldTextDark]}>
             {getReadableDateString(selectedDate)}
           </Text>
         </View>
 
-        <Ionicons name="chevron-forward" size={18} color={theme.colors.textSecondary} />
+        <Ionicons name="chevron-forward" size={18} color={isDark ? '#94A3B8' : theme.colors.textSecondary} />
       </TouchableOpacity>
 
       {error ? (
@@ -161,42 +164,42 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
             onPress={handleCancel}
           />
 
-          <View style={styles.modalSheet}>
-            <View style={styles.grabber} />
+          <View style={[styles.modalSheet, isDark && styles.modalSheetDark]}>
+            <View style={[styles.grabber, isDark && styles.grabberDark]} />
 
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Select Date</Text>
+              <Text style={[styles.modalTitle, isDark && styles.modalTitleDark]}>Select Date</Text>
               <TouchableOpacity
                 onPress={handleCancel}
                 style={styles.closeBtn}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+                <Ionicons name="close" size={22} color={isDark ? '#F8FAFC' : theme.colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
             {/* Quick Select Presets */}
             <View style={styles.presetRow}>
               <TouchableOpacity
-                style={styles.presetChip}
+                style={[styles.presetChip, isDark && styles.presetChipDark]}
                 onPress={() => handleQuickSelect(0)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.presetChipText}>Today</Text>
+                <Text style={[styles.presetChipText, isDark && styles.presetChipTextDark]}>Today</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={styles.presetChip}
+                style={[styles.presetChip, isDark && styles.presetChipDark]}
                 onPress={() => handleQuickSelect(1)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.presetChipText}>Yesterday</Text>
+                <Text style={[styles.presetChipText, isDark && styles.presetChipTextDark]}>Yesterday</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={styles.presetChip}
+                style={[styles.presetChip, isDark && styles.presetChipDark]}
                 onPress={() => handleQuickSelect(2)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.presetChipText}>2 Days Ago</Text>
+                <Text style={[styles.presetChipText, isDark && styles.presetChipTextDark]}>2 Days Ago</Text>
               </TouchableOpacity>
             </View>
 
@@ -204,20 +207,20 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
             <View style={styles.calendarHeader}>
               <TouchableOpacity
                 onPress={handlePrevMonth}
-                style={styles.navButton}
+                style={[styles.navButton, isDark && styles.navButtonDark]}
                 activeOpacity={0.7}
               >
-                <Ionicons name="chevron-back" size={20} color={theme.colors.textPrimary} />
+                <Ionicons name="chevron-back" size={20} color={isDark ? '#F8FAFC' : theme.colors.textPrimary} />
               </TouchableOpacity>
-              <Text style={styles.monthTitle}>
+              <Text style={[styles.monthTitle, isDark && styles.monthTitleDark]}>
                 {monthNames[viewMonth]} {viewYear}
               </Text>
               <TouchableOpacity
                 onPress={handleNextMonth}
-                style={styles.navButton}
+                style={[styles.navButton, isDark && styles.navButtonDark]}
                 activeOpacity={0.7}
               >
-                <Ionicons name="chevron-forward" size={20} color={theme.colors.textPrimary} />
+                <Ionicons name="chevron-forward" size={20} color={isDark ? '#F8FAFC' : theme.colors.textPrimary} />
               </TouchableOpacity>
             </View>
 
@@ -265,6 +268,7 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
                     <Text
                       style={[
                         styles.dayText,
+                        isDark && !isSelected && !isToday && styles.dayTextDark,
                         isSelected && styles.dayTextSelected,
                         isToday && !isSelected && styles.dayTextToday,
                       ]}
@@ -279,11 +283,11 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
             {/* Modal Actions */}
             <View style={styles.actionButtons}>
               <TouchableOpacity
-                style={styles.cancelButton}
+                style={[styles.cancelButton, isDark && styles.cancelButtonDark]}
                 onPress={handleCancel}
                 activeOpacity={0.7}
               >
-                <Text style={styles.cancelButtonText}>Cancel</Text>
+                <Text style={[styles.cancelButtonText, isDark && styles.cancelButtonTextDark]}>Cancel</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -489,10 +493,17 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.border,
     borderRadius: theme.borderRadius.lg,
   },
+  cancelButtonDark: {
+    borderColor: '#283548',
+    backgroundColor: '#1E293B',
+  },
   cancelButtonText: {
     ...theme.typography.button,
     color: theme.colors.textSecondary,
     fontSize: 14,
+  },
+  cancelButtonTextDark: {
+    color: '#94A3B8',
   },
   confirmButton: {
     flex: 2,
@@ -507,5 +518,47 @@ const styles = StyleSheet.create({
     ...theme.typography.button,
     color: '#FFFFFF',
     fontSize: 14,
+  },
+  labelDark: {
+    color: '#F8FAFC',
+  },
+  fieldButtonDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  fieldButtonErrorDark: {
+    borderColor: '#EF4444',
+    backgroundColor: '#2A141A',
+  },
+  iconBoxDark: {
+    backgroundColor: '#1E1B4B',
+  },
+  fieldTextDark: {
+    color: '#F8FAFC',
+  },
+  modalSheetDark: {
+    backgroundColor: '#151C2C',
+  },
+  grabberDark: {
+    backgroundColor: '#283548',
+  },
+  modalTitleDark: {
+    color: '#F8FAFC',
+  },
+  presetChipDark: {
+    backgroundColor: '#1E293B',
+    borderColor: '#283548',
+  },
+  presetChipTextDark: {
+    color: '#94A3B8',
+  },
+  navButtonDark: {
+    backgroundColor: '#1E293B',
+  },
+  monthTitleDark: {
+    color: '#F8FAFC',
+  },
+  dayTextDark: {
+    color: '#F8FAFC',
   },
 });

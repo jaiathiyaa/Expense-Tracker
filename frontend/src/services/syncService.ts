@@ -50,6 +50,13 @@ class SyncService {
     });
   }
 
+  /**
+   * Notifies subscribers (Home, Transactions, Insights) when local or remote data changes
+   */
+  public notifyDataChanged() {
+    this.notify();
+  }
+
   public getStateSync(): SyncState {
     return {
       isOnline: this.isOnline,

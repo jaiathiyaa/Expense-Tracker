@@ -9,7 +9,8 @@ import {
   View,
   StyleProp,
 } from 'react-native';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 
 interface PrimaryButtonProps {
   title: string;
@@ -34,6 +35,8 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   textStyle,
   accessibilityLabel,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const isInteractive = !loading && !disabled;
 
   const getContainerStyle = (): StyleProp<ViewStyle> => {
@@ -41,13 +44,13 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
 
     switch (variant) {
       case 'primary':
-        base.push(styles.primaryButton, theme.shadows.button);
+        base.push([styles.primaryButton, { backgroundColor: colors.primary }], theme.shadows.button);
         break;
       case 'secondary':
-        base.push(styles.secondaryButton);
+        base.push([styles.secondaryButton, { backgroundColor: colors.primaryLight }]);
         break;
       case 'outline':
-        base.push(styles.outlineButton);
+        base.push([styles.outlineButton, { backgroundColor: colors.surface, borderColor: colors.border }]);
         break;
       case 'ghost':
         base.push(styles.ghostButton);
@@ -74,13 +77,13 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
         base.push(styles.primaryText);
         break;
       case 'secondary':
-        base.push(styles.secondaryText);
+        base.push([styles.secondaryText, { color: colors.primary }]);
         break;
       case 'outline':
-        base.push(styles.outlineText);
+        base.push([styles.outlineText, { color: colors.textPrimary }]);
         break;
       case 'ghost':
-        base.push(styles.ghostText);
+        base.push([styles.ghostText, { color: colors.primary }]);
         break;
     }
 
@@ -92,8 +95,8 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   };
 
   const getIndicatorColor = () => {
-    if (variant === 'primary') return theme.colors.textLight;
-    return theme.colors.primary;
+    if (variant === 'primary') return colors.textLight;
+    return colors.primary;
   };
 
   return (

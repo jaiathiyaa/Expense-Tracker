@@ -21,11 +21,12 @@ const getBaseHost = () => {
   return LAN_HOST || DEFAULT_HOST;
 };
 
-// In production release builds, use deployed HTTPS backend if configured via EXPO_PUBLIC_API_URL
-const PROD_API_URL = process.env.EXPO_PUBLIC_API_URL;
+// Production deployed HTTPS backend on Render
+const DEFAULT_PROD_URL = 'https://expense-tracker-api-x4jh.onrender.com/api';
+const PROD_API_URL = process.env.EXPO_PUBLIC_API_URL || DEFAULT_PROD_URL;
 
 export const API_CONFIG = {
-  BASE_URL: PROD_API_URL || `http://${getBaseHost()}:${API_PORT}/api`,
+  BASE_URL: PROD_API_URL,
   TIMEOUT_MS: 15000,
   ENDPOINTS: {
     REGISTER: '/auth/register',

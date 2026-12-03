@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { FormInput, FormInputProps } from './FormInput';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 
 interface PasswordInputProps extends Omit<FormInputProps, 'rightIcon'> {
   showToggle?: boolean;
@@ -12,6 +13,8 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
   showToggle = true,
   ...props
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const [isVisible, setIsVisible] = useState(false);
 
   const toggleVisibility = () => {
@@ -30,7 +33,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
       <Ionicons
         name={isVisible ? 'eye-off-outline' : 'eye-outline'}
         size={20}
-        color={theme.colors.textSecondary}
+        color={colors.textSecondary}
       />
     </TouchableOpacity>
   ) : undefined;

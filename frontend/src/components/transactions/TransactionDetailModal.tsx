@@ -9,16 +9,18 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR, formatTransactionDate } from '../../utils/formatters';
 import { TransactionItem } from '../../services/dashboardService';
-import { transactionService } from '../../services/transactionService';
+import { offlineTransactionService } from '../../services/offlineTransactionService';
 
 interface TransactionDetailModalProps {
   visible: boolean;
   transaction: TransactionItem | null;
   token: string | null;
   onClose: () => void;
+  onEdit?: (transaction: TransactionItem) => void;
   onDeleted?: () => void;
 }
 
@@ -27,8 +29,11 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
   transaction,
   token,
   onClose,
+  onEdit,
   onDeleted,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const [isDeleting, setIsDeleting] = useState(false);
 
   if (!transaction) return null;
@@ -45,10 +50,18 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           text: 'Delete',
           style: 'destructive',
           onPress: async () => {
-            if (!token) return;
+            const isPending =
+              transaction.syncStatus === 'pending' ||
+              transaction.syncStatus === 'failed' ||
+              (Boolean(transaction.clientTxId) && transaction.id === transaction.clientTxId);
+            if (!token && !isPending) return;
             setIsDeleting(true);
             try {
-              await transactionService.deleteTransaction(token, transaction.id);
+              await offlineTransactionService.deleteTransaction(
+                token,
+                transaction.userId || '',
+                transaction
+              );
               onClose();
               onDeleted?.();
             } catch (err: any) {
@@ -66,10 +79,10 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
     <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <TouchableOpacity style={styles.backdrop} activeOpacity={1} onPress={onClose} />
-        <View style={[styles.card, theme.shadows.medium]}>
+        <View style={[styles.card, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Close button */}
           <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-            <Ionicons name="close" size={20} color={theme.colors.textSecondary} />
+            <Ionicons name="close" size={20} color={colors.textSecondary} />
           </TouchableOpacity>
 
           {/* Icon Circle */}
@@ -97,12 +110,12 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           </Text>
 
           {/* Title */}
-          <Text style={styles.titleText}>{transaction.title}</Text>
+          <Text style={[styles.titleText, { color: colors.textPrimary }]}>{transaction.title}</Text>
 
           {/* Details Table */}
-          <View style={styles.detailsBox}>
-            <View style={styles.row}>
-              <Text style={styles.label}>Type</Text>
+          <View style={[styles.detailsBox, { backgroundColor: colors.surfaceSubtle, borderColor: colors.border }]}>
+            <View style={[styles.row, { borderBottomColor: colors.border }]}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Type</Text>
               <View
                 style={[
                   styles.badge,
@@ -120,51 +133,84 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               </View>
             </View>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Category</Text>
-              <Text style={styles.value}>
+            <View style={[styles.row, { borderBottomColor: colors.border }]}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Category</Text>
+              <Text style={[styles.value, { color: colors.textPrimary }]}>
                 {transaction.category || 'Uncategorized'}
               </Text>
             </View>
 
-            <View style={styles.row}>
-              <Text style={styles.label}>Date & Time</Text>
-              <Text style={styles.value}>
+            <View style={[styles.row, { borderBottomColor: colors.border }]}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Date & Time</Text>
+              <Text style={[styles.value, { color: colors.textPrimary }]}>
                 {formatTransactionDate(transaction.date)}
               </Text>
             </View>
 
             {transaction.description ? (
-              <View style={styles.row}>
-                <Text style={styles.label}>Notes</Text>
-                <Text style={styles.value}>{transaction.description}</Text>
+              <View style={[styles.row, { borderBottomColor: colors.border }]}>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>Notes</Text>
+                <Text style={[styles.value, { color: colors.textPrimary }]}>{transaction.description}</Text>
               </View>
             ) : null}
 
             <View style={[styles.row, { borderBottomWidth: 0 }]}>
-              <Text style={styles.label}>Transaction ID</Text>
-              <Text style={[styles.value, styles.idValue]} numberOfLines={1}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Transaction ID</Text>
+              <Text style={[styles.value, styles.idValue, { color: colors.textMuted }]} numberOfLines={1}>
                 {transaction.id}
               </Text>
             </View>
           </View>
 
-          {/* Delete Action */}
-          <TouchableOpacity
-            style={styles.deleteButton}
-            onPress={handleDelete}
-            disabled={isDeleting}
-            activeOpacity={0.7}
-          >
-            {isDeleting ? (
-              <ActivityIndicator size="small" color="#DC2626" />
-            ) : (
-              <>
-                <Ionicons name="trash-outline" size={16} color="#DC2626" />
-                <Text style={styles.deleteText}>Delete Transaction</Text>
-              </>
-            )}
-          </TouchableOpacity>
+          {/* Modal Actions: Edit + Delete */}
+          <View style={styles.actionsContainer}>
+            {onEdit ? (
+              <TouchableOpacity
+                style={[
+                  styles.editButton,
+                  {
+                    backgroundColor: colors.primaryLight,
+                    borderColor: colors.primary,
+                  },
+                ]}
+                onPress={() => {
+                  onClose();
+                  onEdit(transaction);
+                }}
+                disabled={isDeleting}
+                activeOpacity={0.75}
+                accessibilityRole="button"
+                accessibilityLabel="Edit Transaction"
+              >
+                <Ionicons name="pencil-outline" size={16} color={colors.primary} />
+                <Text style={[styles.editText, { color: colors.primary }]}>Edit Transaction</Text>
+              </TouchableOpacity>
+            ) : null}
+
+            <TouchableOpacity
+              style={[
+                styles.deleteButton,
+                {
+                  backgroundColor: colors.errorLight,
+                  borderColor: colors.errorBorder,
+                },
+              ]}
+              onPress={handleDelete}
+              disabled={isDeleting}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Delete Transaction"
+            >
+              {isDeleting ? (
+                <ActivityIndicator size="small" color={colors.error} />
+              ) : (
+                <>
+                  <Ionicons name="trash-outline" size={16} color={colors.error} />
+                  <Text style={[styles.deleteText, { color: colors.error }]}>Delete Transaction</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </Modal>
@@ -265,11 +311,32 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
   },
+  actionsContainer: {
+    width: '100%',
+    gap: theme.spacing.sm,
+  },
+  editButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: theme.spacing.sm + 2,
+    paddingHorizontal: theme.spacing.lg,
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
+  },
+  editText: {
+    ...theme.typography.caption,
+    fontWeight: '700',
+    marginLeft: 6,
+  },
   deleteButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: theme.spacing.sm,
+    justifyContent: 'center',
+    paddingVertical: theme.spacing.sm + 2,
     paddingHorizontal: theme.spacing.lg,
+    borderRadius: theme.borderRadius.md,
+    borderWidth: 1,
   },
   deleteText: {
     ...theme.typography.caption,

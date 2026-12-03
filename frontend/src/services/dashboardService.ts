@@ -152,6 +152,36 @@ export const dashboardService = {
   },
 
   /**
+   * Fetches all transactions within a YYYY-MM-DD range (paginates cleanly if > 100 rows)
+   */
+  async getTransactionsForDateRange(
+    token: string,
+    startDate: string,
+    endDate: string
+  ): Promise<TransactionItem[]> {
+    const collected: TransactionItem[] = [];
+    let page = 1;
+    let hasNext = true;
+
+    while (hasNext && page <= 10) {
+      const res = await authenticatedRequest<{
+        data: TransactionItem[];
+        pagination?: { hasNextPage?: boolean };
+      }>(
+        `/transactions?page=${page}&limit=100&sortBy=date&order=desc&startDate=${startDate}&endDate=${endDate}`,
+        token
+      );
+      if (Array.isArray(res.data)) {
+        collected.push(...res.data);
+      }
+      hasNext = Boolean(res.pagination?.hasNextPage);
+      page += 1;
+    }
+
+    return collected;
+  },
+
+  /**
    * Creates a transaction (for quick actions)
    */
   async createTransaction(

@@ -84,13 +84,16 @@ export const ProfileScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safeArea, isDark && styles.safeAreaDark]}
+      edges={['top', 'left', 'right']}
+    >
       {/* Header with Settings shortcut */}
-      <View style={styles.topHeader}>
-        <Text style={styles.headerTitle}>Account & Profile</Text>
+      <View style={[styles.topHeader, isDark && styles.topHeaderDark]}>
+        <Text style={[styles.headerTitle, isDark && styles.headerTitleDark]}>Account & Profile</Text>
         <TouchableOpacity
           onPress={() => navigation.navigate('Settings')}
-          style={styles.settingsIconBtn}
+          style={[styles.settingsIconBtn, isDark && styles.settingsIconBtnDark]}
           accessibilityRole="button"
           accessibilityLabel="Open Settings"
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -116,14 +119,14 @@ export const ProfileScreen: React.FC = () => {
         }
       >
         {/* Profile Card Hero */}
-        <View style={[styles.profileHeroCard, theme.shadows.soft]}>
+        <View style={[styles.profileHeroCard, isDark ? styles.profileHeroCardDark : theme.shadows.soft]}>
           <View style={styles.avatarCircle}>
             <Text style={styles.avatarInitials}>{getInitials(user?.name)}</Text>
             <View style={styles.onlineBadge} />
           </View>
 
-          <Text style={styles.userName}>{user?.name || 'Valued User'}</Text>
-          <Text style={styles.userEmail}>{user?.email || '—'}</Text>
+          <Text style={[styles.userName, isDark && styles.userNameDark]}>{user?.name || 'Valued User'}</Text>
+          <Text style={[styles.userEmail, isDark && styles.userEmailDark]}>{user?.email || '—'}</Text>
 
           <TouchableOpacity
             style={styles.editProfileBtn}
@@ -138,42 +141,42 @@ export const ProfileScreen: React.FC = () => {
         </View>
 
         {/* Account Details Group */}
-        <Text style={styles.sectionTitle}>Account Information</Text>
-        <View style={[styles.detailsCard, theme.shadows.soft]}>
+        <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>Account Information</Text>
+        <View style={[styles.detailsCard, isDark ? styles.detailsCardDark : theme.shadows.soft]}>
           <View style={styles.detailRow}>
             <View style={styles.detailLeft}>
-              <Ionicons name="person-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.detailLabel}>Full Name</Text>
+              <Ionicons name="person-outline" size={18} color={isDark ? '#94A3B8' : theme.colors.textSecondary} />
+              <Text style={[styles.detailLabel, isDark && styles.detailLabelDark]}>Full Name</Text>
             </View>
-            <Text style={styles.detailValue}>{user?.name || '—'}</Text>
+            <Text style={[styles.detailValue, isDark && styles.detailValueDark]}>{user?.name || '—'}</Text>
           </View>
 
-          <View style={styles.divider} />
-
-          <View style={styles.detailRow}>
-            <View style={styles.detailLeft}>
-              <Ionicons name="mail-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.detailLabel}>Email Address</Text>
-            </View>
-            <Text style={styles.detailValue}>{user?.email || '—'}</Text>
-          </View>
-
-          <View style={styles.divider} />
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
 
           <View style={styles.detailRow}>
             <View style={styles.detailLeft}>
-              <Ionicons name="calendar-outline" size={18} color={theme.colors.textSecondary} />
-              <Text style={styles.detailLabel}>Member Since</Text>
+              <Ionicons name="mail-outline" size={18} color={isDark ? '#94A3B8' : theme.colors.textSecondary} />
+              <Text style={[styles.detailLabel, isDark && styles.detailLabelDark]}>Email Address</Text>
             </View>
-            <Text style={styles.detailValue}>{formatMemberDate(user?.createdAt)}</Text>
+            <Text style={[styles.detailValue, isDark && styles.detailValueDark]}>{user?.email || '—'}</Text>
           </View>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
+
+          <View style={styles.detailRow}>
+            <View style={styles.detailLeft}>
+              <Ionicons name="calendar-outline" size={18} color={isDark ? '#94A3B8' : theme.colors.textSecondary} />
+              <Text style={[styles.detailLabel, isDark && styles.detailLabelDark]}>Member Since</Text>
+            </View>
+            <Text style={[styles.detailValue, isDark && styles.detailValueDark]}>{formatMemberDate(user?.createdAt)}</Text>
+          </View>
+
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
 
           <View style={styles.detailRow}>
             <View style={styles.detailLeft}>
               <Ionicons name="shield-checkmark-outline" size={18} color="#10B981" />
-              <Text style={styles.detailLabel}>Account Security</Text>
+              <Text style={[styles.detailLabel, isDark && styles.detailLabelDark]}>Account Security</Text>
             </View>
             <View style={styles.statusPill}>
               <Text style={styles.statusPillText}>Verified Active</Text>
@@ -182,8 +185,8 @@ export const ProfileScreen: React.FC = () => {
         </View>
 
         {/* Quick Settings & Navigation Group */}
-        <Text style={styles.sectionTitle}>Preferences & Tools</Text>
-        <View style={[styles.detailsCard, theme.shadows.soft]}>
+        <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>Preferences & Tools</Text>
+        <View style={[styles.detailsCard, isDark ? styles.detailsCardDark : theme.shadows.soft]}>
           {/* Smart Features (Phase 7) */}
           <TouchableOpacity
             style={styles.navRow}
@@ -196,13 +199,13 @@ export const ProfileScreen: React.FC = () => {
               <Ionicons name="sparkles-outline" size={18} color={theme.colors.primary} />
             </View>
             <View style={styles.navContent}>
-              <Text style={styles.navTitle}>Smart Features & SMS</Text>
-              <Text style={styles.navSubtitle}>SMS Parser, Voice, Offline & AI</Text>
+              <Text style={[styles.navTitle, isDark && styles.navTitleDark]}>Smart Features & SMS</Text>
+              <Text style={[styles.navSubtitle, isDark && styles.navSubtitleDark]}>SMS Parser, Voice, Offline & AI</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={isDark ? '#64748B' : theme.colors.textMuted} />
           </TouchableOpacity>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
 
           {/* Display Currency */}
           <TouchableOpacity
@@ -216,13 +219,13 @@ export const ProfileScreen: React.FC = () => {
               <Ionicons name="cash-outline" size={18} color={theme.colors.primary} />
             </View>
             <View style={styles.navContent}>
-              <Text style={styles.navTitle}>Display Currency</Text>
-              <Text style={styles.navSubtitle}>{currencyInfo.name}</Text>
+              <Text style={[styles.navTitle, isDark && styles.navTitleDark]}>Display Currency</Text>
+              <Text style={[styles.navSubtitle, isDark && styles.navSubtitleDark]}>{currencyInfo.name}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={isDark ? '#64748B' : theme.colors.textMuted} />
           </TouchableOpacity>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
 
           {/* Security & Password */}
           <TouchableOpacity
@@ -236,13 +239,13 @@ export const ProfileScreen: React.FC = () => {
               <Ionicons name="key-outline" size={18} color="#7C3AED" />
             </View>
             <View style={styles.navContent}>
-              <Text style={styles.navTitle}>Security & Password</Text>
-              <Text style={styles.navSubtitle}>Update password & session settings</Text>
+              <Text style={[styles.navTitle, isDark && styles.navTitleDark]}>Security & Password</Text>
+              <Text style={[styles.navSubtitle, isDark && styles.navSubtitleDark]}>Update password & session settings</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={isDark ? '#64748B' : theme.colors.textMuted} />
           </TouchableOpacity>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
 
           {/* Export Transactions */}
           <TouchableOpacity
@@ -256,8 +259,8 @@ export const ProfileScreen: React.FC = () => {
               <Ionicons name="download-outline" size={18} color="#16A34A" />
             </View>
             <View style={styles.navContent}>
-              <Text style={styles.navTitle}>Export Transactions</Text>
-              <Text style={styles.navSubtitle}>Download your records to CSV</Text>
+              <Text style={[styles.navTitle, isDark && styles.navTitleDark]}>Export Transactions</Text>
+              <Text style={[styles.navSubtitle, isDark && styles.navSubtitleDark]}>Download your records to CSV</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={isDark ? '#64748B' : theme.colors.textMuted} />
           </TouchableOpacity>
@@ -473,5 +476,50 @@ const styles = StyleSheet.create({
   },
   logoutButton: {
     marginTop: theme.spacing.xs,
+  },
+  safeAreaDark: {
+    backgroundColor: '#0B0F19',
+  },
+  topHeaderDark: {
+    backgroundColor: '#151C2C',
+    borderBottomColor: '#283548',
+  },
+  headerTitleDark: {
+    color: '#F8FAFC',
+  },
+  settingsIconBtnDark: {
+    backgroundColor: '#1E293B',
+  },
+  profileHeroCardDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  userNameDark: {
+    color: '#F8FAFC',
+  },
+  userEmailDark: {
+    color: '#94A3B8',
+  },
+  sectionTitleDark: {
+    color: '#94A3B8',
+  },
+  detailsCardDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  detailLabelDark: {
+    color: '#94A3B8',
+  },
+  detailValueDark: {
+    color: '#F8FAFC',
+  },
+  navTitleDark: {
+    color: '#F8FAFC',
+  },
+  navSubtitleDark: {
+    color: '#94A3B8',
+  },
+  dividerDark: {
+    backgroundColor: '#283548',
   },
 });

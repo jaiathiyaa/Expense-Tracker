@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { theme } from '../theme';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import {
   dashboardService,
   DashboardSummary,
@@ -22,6 +23,12 @@ import {
 import { offlineStorage } from '../services/offlineStorage';
 import { offlineTransactionService } from '../services/offlineTransactionService';
 import { syncService } from '../services/syncService';
+import {
+  buildWeeklySpendingSeries,
+  buildLocalMonthlySummary,
+  getLocalWeekBounds,
+  WeeklySpendingResult,
+} from '../utils/spendingOverviewHelpers';
 import { OfflineSyncBanner } from '../components/offline/OfflineSyncBanner';
 import { DashboardHeader } from '../components/dashboard/DashboardHeader';
 import { BalanceCard } from '../components/dashboard/BalanceCard';
@@ -55,6 +62,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onNavigateToAiAssistant,
 }) => {
   const { user, token, logout } = useAuth();
+  const { isDark } = useSettings();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -68,6 +76,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   });
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [monthlySummary, setMonthlySummary] = useState<MonthlySummaryItem[]>([]);
+  const [weeklySpending, setWeeklySpending] = useState<WeeklySpendingResult>(() =>
+    buildWeeklySpendingSeries([])
+  );
   const [recentTransactions, setRecentTransactions] = useState<TransactionItem[]>([]);
 
   const fetchDashboardData = useCallback(
@@ -89,21 +100,39 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         if (isOnline && token) {
           try {
-            const data = await dashboardService.fetchAllDashboardData(token);
+            const weekBounds = getLocalWeekBounds();
+            const [data, weekServerTxs] = await Promise.all([
+              dashboardService.fetchAllDashboardData(token),
+              dashboardService.getTransactionsForDateRange(
+                token,
+                weekBounds.paddedQueryStartDate,
+                weekBounds.paddedQueryEndDate
+              ),
+            ]);
 
-            // Cache latest transactions
-            if (activeUserId && data.recentTransactions.length > 0) {
-              await offlineStorage.cacheTransactions(activeUserId, data.recentTransactions);
+            // Cache latest transactions cleanly
+            if (activeUserId && (data.recentTransactions.length > 0 || weekServerTxs.length > 0)) {
+              const combinedToCache = offlineTransactionService.mergeAndDeduplicate(
+                data.recentTransactions,
+                weekServerTxs
+              );
+              await offlineStorage.cacheTransactions(activeUserId, combinedToCache);
             }
 
-            // Adjust totals for any local pending transactions
+            // Adjust totals, categories, and weekly spending for any local pending transactions
             const pending = activeUserId ? await offlineStorage.getPendingTransactions(activeUserId) : [];
             let adjustedIncome = data.summary.totalIncome;
             let adjustedExpenses = data.summary.totalExpenses;
+            const catMap = new Map<string, number>();
+            data.categories.forEach((c) => catMap.set(c.category || 'General', c.total));
 
             pending.forEach((p) => {
               if (p.type === 'INCOME') adjustedIncome += p.amount;
-              if (p.type === 'EXPENSE') adjustedExpenses += p.amount;
+              if (p.type === 'EXPENSE') {
+                adjustedExpenses += p.amount;
+                const catKey = p.category || 'General';
+                catMap.set(catKey, (catMap.get(catKey) || 0) + p.amount);
+              }
             });
 
             const pendingItems = pending.map(offlineStorage.pendingToTransactionItem);
@@ -111,13 +140,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               .mergeAndDeduplicate(data.recentTransactions, pendingItems)
               .slice(0, 4);
 
+            const mergedWeekTransactions = offlineTransactionService.mergeAndDeduplicate(
+              weekServerTxs,
+              pendingItems
+            );
+            const computedWeekly = buildWeeklySpendingSeries(mergedWeekTransactions);
+
+            const mergedCategories: CategoryItem[] = Array.from(catMap.entries())
+              .map(([category, total]) => ({ category, total }))
+              .sort((a, b) => b.total - a.total);
+
             setSummary({
               totalIncome: adjustedIncome,
               totalExpenses: adjustedExpenses,
               balance: adjustedIncome - adjustedExpenses,
             });
-            setCategories(data.categories);
+            setCategories(mergedCategories);
             setMonthlySummary(data.monthlySummary);
+            setWeeklySpending(computedWeekly);
             setRecentTransactions(mergedRecent);
             return;
           } catch (onlineErr: any) {
@@ -164,6 +204,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             balance: totalIncome - totalExpenses,
           });
           setCategories(catList);
+          setMonthlySummary(buildLocalMonthlySummary(allMerged));
+          setWeeklySpending(buildWeeklySpendingSeries(allMerged));
           setRecentTransactions(allMerged.slice(0, 4));
         }
       } catch (err: any) {
@@ -195,14 +237,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   if (isLoading && !isRefreshing) {
     return (
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={[styles.safeArea, isDark && styles.safeAreaDark]}>
         <DashboardSkeleton />
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safeArea, isDark && styles.safeAreaDark]}
+      edges={['top', 'left', 'right']}
+    >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -256,24 +301,27 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* Smart Features Banner */}
         <TouchableOpacity
-          style={[styles.smartBanner, theme.shadows.soft]}
+          style={[
+            styles.smartBanner,
+            isDark ? styles.smartBannerDark : theme.shadows.soft,
+          ]}
           onPress={() => onNavigateToSmartFeatures?.()}
           activeOpacity={0.8}
           accessibilityRole="button"
           accessibilityLabel="Open Smart Features and SMS Import"
         >
           <View style={styles.smartBannerLeft}>
-            <View style={styles.smartIconPill}>
+            <View style={[styles.smartIconPill, isDark && { backgroundColor: '#1E1B4B' }]}>
               <Ionicons name="sparkles" size={16} color={theme.colors.primary} />
             </View>
             <View style={styles.smartBannerTextGroup}>
               <View style={styles.smartBannerTitleRow}>
-                <Text style={styles.smartBannerTitle}>Smart Tools & SMS Import</Text>
+                <Text style={[styles.smartBannerTitle, isDark && styles.smartBannerTitleDark]}>Smart Tools & SMS Import</Text>
                 <View style={styles.smartNewPill}>
                   <Text style={styles.smartNewPillText}>PHASE 7</Text>
                 </View>
               </View>
-              <Text style={styles.smartBannerSub}>Auto-detect expenses from bank alerts</Text>
+              <Text style={[styles.smartBannerSub, isDark && styles.smartBannerSubDark]}>Auto-detect expenses from bank alerts</Text>
             </View>
           </View>
           <Ionicons name="chevron-forward" size={18} color={theme.colors.primary} />
@@ -281,31 +329,38 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* AI Expense Assistant Banner */}
         <TouchableOpacity
-          style={[styles.smartBanner, styles.aiBanner, theme.shadows.soft]}
+          style={[
+            styles.smartBanner,
+            styles.aiBanner,
+            isDark ? styles.aiBannerDark : theme.shadows.soft,
+          ]}
           onPress={() => onNavigateToAiAssistant?.()}
           activeOpacity={0.8}
           accessibilityRole="button"
           accessibilityLabel="Open AI Expense Assistant Chat"
         >
           <View style={styles.smartBannerLeft}>
-            <View style={[styles.smartIconPill, styles.aiIconPill]}>
-              <Ionicons name="chatbubble-ellipses" size={16} color="#7C3AED" />
+            <View style={[styles.smartIconPill, styles.aiIconPill, isDark && { backgroundColor: '#2E1065' }]}>
+              <Ionicons name="chatbubble-ellipses" size={16} color="#A78BFA" />
             </View>
             <View style={styles.smartBannerTextGroup}>
               <View style={styles.smartBannerTitleRow}>
-                <Text style={styles.smartBannerTitle}>AI Expense Assistant</Text>
-                <View style={styles.aiNewPill}>
-                  <Text style={styles.aiNewPillText}>AI CHAT</Text>
+                <Text style={[styles.smartBannerTitle, isDark && styles.smartBannerTitleDark]}>AI Expense Assistant</Text>
+                <View style={[styles.aiNewPill, isDark && { backgroundColor: '#4C1D95' }]}>
+                  <Text style={[styles.aiNewPillText, isDark && { color: '#DDD6FE' }]}>AI CHAT</Text>
                 </View>
               </View>
-              <Text style={styles.smartBannerSub}>Ask spending questions & get instant answers</Text>
+              <Text style={[styles.smartBannerSub, isDark && styles.smartBannerSubDark]}>Ask spending questions & get instant answers</Text>
             </View>
           </View>
-          <Ionicons name="chevron-forward" size={18} color="#7C3AED" />
+          <Ionicons name="chevron-forward" size={18} color={isDark ? '#A78BFA' : '#7C3AED'} />
         </TouchableOpacity>
 
-        {/* Section D: Spending Overview (Chart & Comparison) */}
-        <SpendingOverview monthlySummary={monthlySummary} />
+        {/* Section D: Spending Overview (Weekly Chart & 6M Toggle) */}
+        <SpendingOverview
+          weeklySpending={weeklySpending}
+          monthlySummary={monthlySummary}
+        />
 
         {/* Section E: Spending by Category */}
         <CategoryBreakdown
@@ -441,5 +496,22 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 0.5,
+  },
+  safeAreaDark: {
+    backgroundColor: '#0B0F19',
+  },
+  smartBannerDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  smartBannerTitleDark: {
+    color: '#F8FAFC',
+  },
+  smartBannerSubDark: {
+    color: '#94A3B8',
+  },
+  aiBannerDark: {
+    backgroundColor: '#1E1B4B',
+    borderColor: '#3730A3',
   },
 });

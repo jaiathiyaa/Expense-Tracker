@@ -6,10 +6,12 @@ import { AuthProvider } from './src/context/AuthContext';
 import { SettingsProvider, useSettings } from './src/context/SettingsContext';
 import { AppNavigator } from './src/navigation/AppNavigator';
 
+import { NavigationLightTheme, NavigationDarkTheme } from './src/theme';
+
 function ThemedNavigation() {
   const { isDark } = useSettings();
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={isDark ? NavigationDarkTheme : NavigationLightTheme}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <AppNavigator />
     </NavigationContainer>

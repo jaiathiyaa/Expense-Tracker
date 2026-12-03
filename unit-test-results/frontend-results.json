@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-12-03T14:52:25.111Z",
+  "summary": {
+    "tests": 51,
+    "failed": 0,
+    "passed": 51,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 5,
+    "suites": 14,
+    "duration_ms": 2174.183815
+  },
+  "coverage": null,
+  "tests": [
+    {
+      "name": "UT-SMS-015: ignores incoming SMS and returns empty unconfirmed list when user session is disabled/logged out",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 3.660613,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-016: drains valid pending SMS, generates ref-based clientTxId, saves unconfirmed draft, clears native buffer, and notifies subscribers",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 27.874814,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-017: uses deterministic fallback clientTxId when reference number is absent",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 22.599657,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-018: rejects OTP/invalid SMS and skips duplicate clientTxId without saving",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 21.238802,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-019: handles native drain failure gracefully without throwing",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.020635,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-020: confirmTransaction creates offline/synced tx with overrides, removes draft, and handles missing target",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.639641,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-021: discardTransaction and clearAll invoke offlineStorage cleanup",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.414545,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-022: nativeSmsModule reports unsupported gracefully on non-Android platforms and handles Android native mocks",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/autoSmsAndNative.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 18.163286,
+      "nesting": 1
+    },
+    {
+      "name": "UT-EXPORT-003: sanitizeCsvCell neutralizes =, +, -, @, tab, and carriage return formula prefixes",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.560367,
+      "nesting": 2
+    },
+    {
+      "name": "UT-EXPORT-004: formatCsvCell escapes commas, double quotes, and newlines",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.656305,
+      "nesting": 2
+    },
+    {
+      "name": "UT-EXPORT-005: generateCsvContent creates header, rows, empty dataset, and getDefaultFileName formats date",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.580104,
+      "nesting": 2
+    },
+    {
+      "name": "UT-EXPORT-006: saveCsvToDownloads rejects empty content and delegates on mocked Android native module",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.475636,
+      "nesting": 2
+    },
+    {
+      "name": "UT-THEME-001: lightColors and darkColors contain complete matching palette keys",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.105627,
+      "nesting": 2
+    },
+    {
+      "name": "UT-THEME-002: applyThemeMode mutates theme.colors and toggles mocked DOM attributes/style tag",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.743978,
+      "nesting": 2
+    },
+    {
+      "name": "UT-THEME-003: settingsStorage persists and loads currency, appearance (light/dark/system), notifications, and autoSms using mocked SecureStore",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.982034,
+      "nesting": 2
+    },
+    {
+      "name": "UT-VOICE-001: parses numeric and spoken-word expense/income transcripts accurately",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 3.475629,
+      "nesting": 2
+    },
+    {
+      "name": "UT-VOICE-002: extractDate handles yesterday and day before yesterday accurately",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.821703,
+      "nesting": 2
+    },
+    {
+      "name": "UT-VOICE-003: rejects empty, missing-amount, and non-financial voice transcripts",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.908331,
+      "nesting": 2
+    },
+    {
+      "name": "UT-VOICE-004: voiceRecognitionService handles Expo Go fallback and Web Speech API lifecycle",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.201634,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-023: authStorage saves, reads, and clears token via mocked SecureStore",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.56343,
+      "nesting": 2
+    },
+    {
+      "name": "UT-AUTH-024: authService normalizes email/name on register & login and surfaces ApiError on 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 34.921933,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-007: transactionService, dashboardService, insightsService, and assistantService build URLs/headers and handle errors",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/exportThemeVoiceAndApi.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 4.281132,
+      "nesting": 2
+    },
+    {
+      "name": "UT-OFFLINE-001: generateClientTxId produces unique idempotency keys with tx_ prefix",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.813327,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-002: pendingToTransactionItem normalizes pending record with syncStatus and syncError",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.389603,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-003: memory-fallback offlineStorage orders pending queue FIFO, updates retry/status, reconciles, and checks recorded state",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.194449,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-004: mocked SQLite mode initializes tables and executes queries for pending, cached, profile, and unconfirmed SMS",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 29.191549,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-005: offlineTransactionService.mergeAndDeduplicate prioritizes pending over matching cached records",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.714916,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-006: offlineTransactionService.createTransaction saves offline when token is null and syncs online when connected",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.019716,
+      "nesting": 1
+    },
+    {
+      "name": "UT-OFFLINE-007: syncService handles empty queue, successful sync, 401 auth pause, and failed retry transitions",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/offlineStorageAndSync.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 31.460215,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-001: parses HDFC Bank debit SMS with merchant, amount, date, account hint, and ref",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 6.836977,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-002: parses SBI Bank debit SMS with Ref No and comma-separated amount",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.992846,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-003: parses ICICI UPI debit SMS and strips VPA handle",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.074781,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-004: parses Axis Bank card spend SMS",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.114778,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-005: parses Credit Card spent SMS as EXPENSE (not INCOME)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.42381,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-006: parses generic UPI payment SMS and extracts reference number",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.372941,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-007: detects salary credit and refund credit as INCOME",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.091263,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-008: rejects OTP, verification code, promotional, failed, cancelled, and balance-only SMS",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.771934,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-009: disentangles preceding available balance from actual debit amount",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.444003,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-010: handles empty, malformed, unknown sender, and unicode whitespace SMS safely",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.854571,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-011: identifies bank hint from sender ID when body omits bank name",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.650636,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-012: guessCategory maps expense and income categories accurately",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 4.200202,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-013: parseBatchSms splits multiple messages and handles empty batch",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.759422,
+      "nesting": 1
+    },
+    {
+      "name": "UT-SMS-014: flagDuplicates marks matching transactions and ignores invalid or unmatched ones",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/smsParser.test.ts",
+      "line": 6,
+      "status": "passed",
+      "duration_ms": 0.713176,
+      "nesting": 1
+    },
+    {
+      "name": "UT-TRANSACTION-015: accepts valid expense and income form inputs with decimal precision",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.802912,
+      "nesting": 2
+    },
+    {
+      "name": "UT-TRANSACTION-016: rejects empty title, 1-char title, zero/negative/excessive amount, invalid type, missing category, and invalid date",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.463288,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-001: formats INR with Lakhs/Crores grouping, USD with standard thousands, JPY with 0 decimals, and handles NaN/negative/sign",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.990819,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-002: setActiveCurrencyCode ignores unsupported codes and updates formatINR",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.31034,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-003: getTimeOfDayGreeting returns valid greeting and formatTransactionDate formats Today, Yesterday, older, and invalid dates",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 39.476545,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-004: getCategoryDefinition matches case-insensitively and provides fallback for unknown categories",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.61448,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-005: groupTransactionsByDate groups Today, Yesterday, historical dates, and invalid dates cleanly",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 2.921412,
+      "nesting": 2
+    },
+    {
+      "name": "UT-UTIL-006: todayUTC, getPeriodBounds, formatChartLabel, percentageChange, clampPct, and selectAxisLabels work across edge cases",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/validationAndUtils.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.965586,
+      "nesting": 2
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-03T15:54:06.689Z",
+  "frontendBugFixUnit": {
+    "tests": 27,
+    "failed": 0,
+    "passed": 27,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 4,
+    "duration_ms": 625.466205
+  },
+  "backendBugFixUnit": {
+    "tests": 3,
+    "failed": 0,
+    "passed": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 5348.381673
+  },
+  "phase18Integration": {
+    "tests": 3,
+    "failed": 0,
+    "passed": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 2593.852073
+  },
+  "totalExecuted": 33,
+  "totalPassed": 33,
+  "totalFailed": 0
+}

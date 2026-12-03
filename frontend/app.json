@@ -46,7 +46,8 @@
           "speechRecognitionPermission": "Allow Expense Tracker to securely recognize your voice for transaction entry."
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "./plugins/withIncomingSms.js"
     ]
   }
 }

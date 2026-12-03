@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import {
   CategoryDefinition,
   EXPENSE_CATEGORIES,
@@ -31,6 +32,7 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
   error,
   disabled = false,
 }) => {
+  const { isDark } = useSettings();
   const [modalVisible, setModalVisible] = useState(false);
 
   const categories: CategoryDefinition[] =
@@ -45,12 +47,13 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Category</Text>
+      <Text style={[styles.label, isDark && styles.labelDark]}>Category</Text>
 
       <TouchableOpacity
         style={[
           styles.selectorButton,
-          error ? styles.selectorButtonError : null,
+          isDark && styles.selectorButtonDark,
+          error ? (isDark ? styles.selectorButtonErrorDark : styles.selectorButtonError) : null,
           disabled && styles.selectorDisabled,
         ]}
         onPress={() => !disabled && setModalVisible(true)}
@@ -62,14 +65,16 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
           <View style={[styles.iconBox, { backgroundColor: currentDef.bgColor }]}>
             <Ionicons name={currentDef.icon} size={20} color={currentDef.color} />
           </View>
-          <Text style={styles.selectedName}>{currentDef.name}</Text>
+          <Text style={[styles.selectedName, isDark && styles.selectedNameDark]}>
+            {currentDef.name}
+          </Text>
         </View>
 
         <View style={styles.dropdownIconBox}>
           <Ionicons
             name="chevron-down"
             size={18}
-            color={theme.colors.textSecondary}
+            color={isDark ? '#94A3B8' : theme.colors.textSecondary}
           />
         </View>
       </TouchableOpacity>
@@ -80,7 +85,7 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
         </Text>
       ) : null}
 
-      {/* Category Bottom Sheet Modal */}
+      {/* Category Selection Modal */}
       <Modal
         visible={modalVisible}
         transparent
@@ -94,22 +99,31 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
             onPress={() => setModalVisible(false)}
           />
 
-          <View style={styles.sheetContainer}>
-            <View style={styles.grabber} />
+          <View style={[styles.sheetContainer, isDark && styles.sheetContainerDark]}>
+            {/* Grabber bar */}
+            <View style={[styles.grabber, isDark && styles.grabberDark]} />
 
+            {/* Modal Header */}
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>Select Category</Text>
-                <Text style={styles.modalSubtitle}>
-                  Choose a category for this {type.toLowerCase()}
+                <Text style={[styles.modalTitle, isDark && styles.modalTitleDark]}>
+                  Select Category
+                </Text>
+                <Text style={[styles.modalSubtitle, isDark && styles.modalSubtitleDark]}>
+                  Choose a category for this {type === 'INCOME' ? 'income' : 'expense'}
                 </Text>
               </View>
+
               <TouchableOpacity
                 onPress={() => setModalVisible(false)}
-                style={styles.closeBtn}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                accessibilityLabel="Close category modal"
               >
-                <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+                <Ionicons
+                  name="close"
+                  size={24}
+                  color={isDark ? '#F8FAFC' : theme.colors.textSecondary}
+                />
               </TouchableOpacity>
             </View>
 
@@ -126,7 +140,8 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
                     key={cat.id}
                     style={[
                       styles.categoryRow,
-                      isSelected && styles.categoryRowSelected,
+                      isDark && styles.categoryRowDark,
+                      isSelected && (isDark ? styles.categoryRowSelectedDark : styles.categoryRowSelected),
                     ]}
                     onPress={() => handleSelect(cat.name)}
                     activeOpacity={0.7}
@@ -138,6 +153,7 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
                       <Text
                         style={[
                           styles.categoryRowText,
+                          isDark && styles.categoryRowTextDark,
                           isSelected && styles.categoryRowTextSelected,
                         ]}
                       >
@@ -150,7 +166,7 @@ export const CategorySelector: React.FC<CategorySelectorProps> = ({
                         <Ionicons
                           name="checkmark-circle"
                           size={22}
-                          color={theme.colors.primary}
+                          color={isDark ? '#818CF8' : theme.colors.primary}
                         />
                       </View>
                     ) : null}
@@ -176,6 +192,9 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.xs + 2,
     fontSize: 13,
   },
+  labelDark: {
+    color: '#F8FAFC',
+  },
   selectorButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -187,9 +206,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.md,
     minHeight: 56,
   },
+  selectorButtonDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
   selectorButtonError: {
     borderColor: theme.colors.error,
     backgroundColor: '#FFF8F8',
+  },
+  selectorButtonErrorDark: {
+    borderColor: '#EF4444',
+    backgroundColor: '#2A141A',
   },
   selectorDisabled: {
     opacity: 0.6,
@@ -211,6 +238,9 @@ const styles = StyleSheet.create({
     ...theme.typography.bodyBold,
     color: theme.colors.textPrimary,
     fontSize: 15,
+  },
+  selectedNameDark: {
+    color: '#F8FAFC',
   },
   dropdownIconBox: {
     paddingLeft: theme.spacing.sm,
@@ -237,6 +267,9 @@ const styles = StyleSheet.create({
     paddingBottom: theme.spacing.xxxl,
     maxHeight: '78%',
   },
+  sheetContainerDark: {
+    backgroundColor: '#151C2C',
+  },
   grabber: {
     width: 36,
     height: 4,
@@ -244,6 +277,9 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.border,
     alignSelf: 'center',
     marginBottom: theme.spacing.md,
+  },
+  grabberDark: {
+    backgroundColor: '#283548',
   },
   modalHeader: {
     flexDirection: 'row',
@@ -256,13 +292,16 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
     fontSize: 20,
   },
+  modalTitleDark: {
+    color: '#F8FAFC',
+  },
   modalSubtitle: {
     ...theme.typography.caption,
     color: theme.colors.textSecondary,
     marginTop: 2,
   },
-  closeBtn: {
-    padding: 4,
+  modalSubtitleDark: {
+    color: '#94A3B8',
   },
   categoryList: {
     paddingBottom: theme.spacing.xl,
@@ -272,16 +311,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: theme.spacing.md,
-    paddingHorizontal: theme.spacing.md,
+    paddingHorizontal: theme.spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.border,
     borderRadius: theme.borderRadius.md,
-    marginBottom: 6,
-    backgroundColor: theme.colors.surfaceSubtle,
-    borderWidth: 1,
-    borderColor: 'transparent',
+  },
+  categoryRowDark: {
+    borderBottomColor: '#283548',
   },
   categoryRowSelected: {
     backgroundColor: theme.colors.primaryLight,
-    borderColor: theme.colors.primary,
+  },
+  categoryRowSelectedDark: {
+    backgroundColor: '#1E1B4B',
   },
   categoryRowLeft: {
     flexDirection: 'row',
@@ -289,15 +331,18 @@ const styles = StyleSheet.create({
   },
   categoryRowText: {
     ...theme.typography.body,
-    fontSize: 15,
-    fontWeight: '500',
     color: theme.colors.textPrimary,
+    fontWeight: '500',
+    fontSize: 15,
+  },
+  categoryRowTextDark: {
+    color: '#F8FAFC',
   },
   categoryRowTextSelected: {
-    color: theme.colors.primary,
     fontWeight: '700',
+    color: theme.colors.primary,
   },
   checkmarkBox: {
-    marginLeft: theme.spacing.sm,
+    paddingRight: theme.spacing.xs,
   },
 });

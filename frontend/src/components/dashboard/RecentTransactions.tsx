@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR, formatTransactionDate } from '../../utils/formatters';
 import { TransactionItem } from '../../services/dashboardService';
 import { SyncStatusBadge } from '../transactions/SyncStatusBadge';
@@ -17,6 +18,9 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({
   onViewAll,
   onAddTransaction,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   const getCategoryIcon = (category: string | null | undefined, type: string) => {
     const norm = (category || '').toLowerCase();
     if (type === 'INCOME') {
@@ -42,17 +46,17 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         {/* Header */}
         <View style={styles.headerRow}>
-          <Text style={styles.title}>Recent Transactions</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Recent Transactions</Text>
           {transactions.length > 0 && onViewAll ? (
             <TouchableOpacity
               onPress={onViewAll}
               activeOpacity={0.7}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <Text style={styles.viewAllText}>View All</Text>
+              <Text style={[styles.viewAllText, { color: colors.primary }]}>View All</Text>
             </TouchableOpacity>
           ) : null}
         </View>
@@ -68,17 +72,17 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({
               return (
                 <View
                   key={tx.id || idx}
-                  style={[styles.transactionRow, !isLast && styles.rowBorder]}
+                  style={[styles.transactionRow, !isLast && [styles.rowBorder, { borderBottomColor: colors.border }]]}
                 >
                   <View style={styles.leftCol}>
                     <View style={[styles.iconBox, { backgroundColor: iconMeta.bg }]}>
                       <Ionicons name={iconMeta.name} size={18} color={iconMeta.color} />
                     </View>
                     <View style={styles.detailsCol}>
-                      <Text style={styles.txTitle} numberOfLines={1}>
+                      <Text style={[styles.txTitle, { color: colors.textPrimary }]} numberOfLines={1}>
                         {tx.title}
                       </Text>
-                      <Text style={styles.txSubtitle}>
+                      <Text style={[styles.txSubtitle, { color: colors.textSecondary }]}>
                         {tx.category ? `${tx.category} • ` : ''}
                         {formatTransactionDate(tx.date)}
                       </Text>
@@ -104,10 +108,10 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({
             <Ionicons
               name="receipt-outline"
               size={36}
-              color={theme.colors.textMuted}
+              color={colors.textMuted}
             />
-            <Text style={styles.emptyTitle}>No transactions recorded</Text>
-            <Text style={styles.emptySubtitle}>
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No transactions recorded</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               Start tracking your cash flow by logging your first transaction.
             </Text>
             {onAddTransaction ? (

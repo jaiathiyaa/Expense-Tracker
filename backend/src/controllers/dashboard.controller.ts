@@ -16,14 +16,26 @@ export const getAnalytics = async (req: Request, res: Response) => {
             return res.status(401).json({ error: "Unauthorized" });
         }
 
-        const { startDate, endDate } = req.query as { startDate?: string; endDate?: string };
+        const { startDate, endDate, tzOffset } = req.query as {
+            startDate?: string;
+            endDate?: string;
+            tzOffset?: string;
+        };
 
         if (!startDate || !endDate) {
             return res.status(400).json({ error: "startDate and endDate are required (YYYY-MM-DD)." });
         }
 
-        const start = new Date(`${startDate}T00:00:00.000Z`);
-        const end = new Date(`${endDate}T23:59:59.999Z`);
+        // Optional client timezone offset in minutes (matches Date.getTimezoneOffset(), e.g. -330 for IST +05:30)
+        const parsedTzOffsetMin = tzOffset !== undefined ? Number(tzOffset) : 0;
+        const tzOffsetMs =
+            Number.isFinite(parsedTzOffsetMin) && Math.abs(parsedTzOffsetMin) <= 840
+                ? parsedTzOffsetMin * 60 * 1000
+                : 0;
+
+        // Convert local YYYY-MM-DD boundaries into exact UTC instants
+        const start = new Date(new Date(`${startDate}T00:00:00.000Z`).getTime() + tzOffsetMs);
+        const end = new Date(new Date(`${endDate}T23:59:59.999Z`).getTime() + tzOffsetMs);
 
         if (isNaN(start.getTime()) || isNaN(end.getTime())) {
             return res.status(400).json({ error: "Invalid date format. Use YYYY-MM-DD." });
@@ -31,6 +43,8 @@ export const getAnalytics = async (req: Request, res: Response) => {
         if (start > end) {
             return res.status(400).json({ error: "startDate cannot be after endDate." });
         }
+
+        const toClientDate = (utcDate: Date) => new Date(utcDate.getTime() - tzOffsetMs);
 
         // Calculate the matching previous period of the same length
         const periodMs = end.getTime() - start.getTime();
@@ -56,7 +70,7 @@ export const getAnalytics = async (req: Request, res: Response) => {
         // Summary metrics
         const totalSpending = currentExpenses.reduce((sum, t) => sum + Number(t.amount), 0);
         const calendarDays = Math.max(
-            Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1,
+            Math.floor((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1,
             1
         );
         const avgDailySpending = totalSpending / calendarDays;
@@ -102,26 +116,30 @@ export const getAnalytics = async (req: Request, res: Response) => {
 
         const timeSeriesMap = new Map<string, number>();
 
-        // Pre-fill all buckets so empty periods show as zero
+        // Pre-fill all buckets in client calendar space so empty periods show as zero
         if (granularity === "day") {
-            const cursor = new Date(start);
-            while (cursor <= end) {
+            const cursor = new Date(`${startDate}T00:00:00.000Z`);
+            const endDay = new Date(`${endDate}T00:00:00.000Z`);
+            while (cursor <= endDay) {
                 const key = cursor.toISOString().slice(0, 10);
                 timeSeriesMap.set(key, 0);
                 cursor.setUTCDate(cursor.getUTCDate() + 1);
             }
         } else if (granularity === "week") {
             // ISO week: week containing startDate going forward
-            const cursor = new Date(start);
-            while (cursor <= end) {
+            const cursor = new Date(`${startDate}T00:00:00.000Z`);
+            const endDay = new Date(`${endDate}T00:00:00.000Z`);
+            while (cursor <= endDay) {
                 const key = cursor.toISOString().slice(0, 10); // start of week
                 timeSeriesMap.set(key, 0);
                 cursor.setUTCDate(cursor.getUTCDate() + 7);
             }
         } else {
             // month
-            const cursor = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
-            const endMonth = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 1));
+            const startCal = new Date(`${startDate}T00:00:00.000Z`);
+            const endCal = new Date(`${endDate}T00:00:00.000Z`);
+            const cursor = new Date(Date.UTC(startCal.getUTCFullYear(), startCal.getUTCMonth(), 1));
+            const endMonth = new Date(Date.UTC(endCal.getUTCFullYear(), endCal.getUTCMonth(), 1));
             while (cursor <= endMonth) {
                 const key = cursor.toISOString().slice(0, 7);
                 timeSeriesMap.set(key, 0);
@@ -130,19 +148,20 @@ export const getAnalytics = async (req: Request, res: Response) => {
         }
 
         for (const t of currentExpenses) {
-            const txDate = new Date(t.date);
+            const txLocal = toClientDate(new Date(t.date));
             let key: string;
             if (granularity === "day") {
-                key = txDate.toISOString().slice(0, 10);
+                key = txLocal.toISOString().slice(0, 10);
             } else if (granularity === "week") {
                 // find the start of the week bucket this transaction belongs to
-                const dayDiff = Math.floor((txDate.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
-                const weekOffset = Math.floor(dayDiff / 7);
-                const weekStart = new Date(start);
+                const startCalMs = new Date(`${startDate}T00:00:00.000Z`).getTime();
+                const dayDiff = Math.floor((txLocal.getTime() - startCalMs) / (1000 * 60 * 60 * 24));
+                const weekOffset = Math.max(0, Math.floor(dayDiff / 7));
+                const weekStart = new Date(startCalMs);
                 weekStart.setUTCDate(weekStart.getUTCDate() + weekOffset * 7);
                 key = weekStart.toISOString().slice(0, 10);
             } else {
-                key = txDate.toISOString().slice(0, 7);
+                key = txLocal.toISOString().slice(0, 7);
             }
             if (timeSeriesMap.has(key)) {
                 timeSeriesMap.set(key, (timeSeriesMap.get(key) ?? 0) + Number(t.amount));

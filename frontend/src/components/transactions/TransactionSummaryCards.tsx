@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 
 interface TransactionSummaryCardsProps {
@@ -15,34 +16,37 @@ export const TransactionSummaryCards: React.FC<TransactionSummaryCardsProps> = (
   totalExpenses,
   periodLabel = 'Loaded Records',
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   return (
     <View style={styles.container}>
       {/* Income Card */}
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.cardHeader}>
-          <View style={[styles.iconCircle, styles.incomeIconCircle]}>
-            <Ionicons name="arrow-down" size={16} color="#059669" />
+          <View style={[styles.iconCircle, styles.incomeIconCircle, isDark && { backgroundColor: colors.successLight }]}>
+            <Ionicons name="arrow-down" size={16} color={colors.success} />
           </View>
-          <Text style={styles.cardLabel}>Total Income</Text>
+          <Text style={[styles.cardLabel, { color: colors.textSecondary }]}>Total Income</Text>
         </View>
-        <Text style={styles.incomeAmount} numberOfLines={1} adjustsFontSizeToFit>
+        <Text style={[styles.incomeAmount, { color: colors.success }]} numberOfLines={1} adjustsFontSizeToFit>
           +{formatINR(totalIncome)}
         </Text>
-        <Text style={styles.periodText}>{periodLabel}</Text>
+        <Text style={[styles.periodText, { color: colors.textMuted }]}>{periodLabel}</Text>
       </View>
 
       {/* Expense Card */}
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.cardHeader}>
-          <View style={[styles.iconCircle, styles.expenseIconCircle]}>
-            <Ionicons name="arrow-up" size={16} color="#DC2626" />
+          <View style={[styles.iconCircle, styles.expenseIconCircle, isDark && { backgroundColor: colors.errorLight }]}>
+            <Ionicons name="arrow-up" size={16} color={colors.error} />
           </View>
-          <Text style={styles.cardLabel}>Total Expenses</Text>
+          <Text style={[styles.cardLabel, { color: colors.textSecondary }]}>Total Expenses</Text>
         </View>
-        <Text style={styles.expenseAmount} numberOfLines={1} adjustsFontSizeToFit>
+        <Text style={[styles.expenseAmount, { color: colors.error }]} numberOfLines={1} adjustsFontSizeToFit>
           -{formatINR(totalExpenses)}
         </Text>
-        <Text style={styles.periodText}>{periodLabel}</Text>
+        <Text style={[styles.periodText, { color: colors.textMuted }]}>{periodLabel}</Text>
       </View>
     </View>
   );

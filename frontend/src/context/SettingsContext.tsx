@@ -8,6 +8,9 @@ import {
 import { applyThemeMode } from '../theme';
 import { settingsStorage } from '../services/settingsStorage';
 import { transactionService } from '../services/transactionService';
+import { nativeSmsModule, SmsPermissionStatus } from '../services/nativeSmsModule';
+import { autoSmsService } from '../services/autoSmsService';
+import { nativeExportModule } from '../services/nativeExportModule';
 import { useAuth } from './AuthContext';
 import { Platform, Alert, Appearance } from 'react-native';
 
@@ -20,21 +23,30 @@ interface SettingsContextType {
   setAppearance: (mode: 'light' | 'dark' | 'system') => Promise<void>;
   notificationsEnabled: boolean;
   setNotificationsEnabled: (enabled: boolean) => Promise<void>;
+  autoSmsDetectionEnabled: boolean;
+  smsPermissionStatus: SmsPermissionStatus;
+  unconfirmedSmsCount: number;
+  toggleAutoSmsDetection: (enable: boolean) => Promise<boolean>;
+  refreshSmsPermissionStatus: () => Promise<void>;
+  openSmsAppSettings: () => Promise<void>;
   formatAmount: (amount: number, showSign?: boolean) => string;
-  exportTransactions: () => Promise<{ success: boolean; rowCount?: number }>;
+  exportTransactions: () => Promise<{ success: boolean; rowCount?: number; destination?: string }>;
   isExporting: boolean;
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
 export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const [currency, setCurrencyState] = useState<string>('INR');
   const [appearance, setAppearanceState] = useState<'light' | 'dark' | 'system'>('light');
   const [systemColorScheme, setSystemColorScheme] = useState<'light' | 'dark'>(
     Appearance.getColorScheme() === 'dark' ? 'dark' : 'light'
   );
   const [notificationsEnabled, setNotificationsEnabledState] = useState<boolean>(true);
+  const [autoSmsDetectionEnabled, setAutoSmsDetectionEnabledState] = useState<boolean>(false);
+  const [smsPermissionStatus, setSmsPermissionStatus] = useState<SmsPermissionStatus>('denied');
+  const [unconfirmedSmsCount, setUnconfirmedSmsCount] = useState<number>(0);
   const [isExporting, setIsExporting] = useState<boolean>(false);
 
   const isDark =
@@ -53,6 +65,38 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     return () => subscription.remove();
   }, []);
 
+  // Update AutoSmsService session whenever user or token changes
+  useEffect(() => {
+    autoSmsService.init(user?.id || null, token);
+    refreshUnconfirmedCount();
+  }, [user?.id, token]);
+
+  const refreshUnconfirmedCount = async () => {
+    if (user?.id) {
+      try {
+        const items = await autoSmsService.getUnconfirmedTransactions();
+        setUnconfirmedSmsCount(items.length);
+      } catch (err) {
+        console.warn('Failed to load unconfirmed SMS count:', err);
+      }
+    } else {
+      setUnconfirmedSmsCount(0);
+    }
+  };
+
+  // Subscribe to unconfirmed SMS changes from AutoSmsService
+  useEffect(() => {
+    const unsubscribe = autoSmsService.subscribe(() => {
+      refreshUnconfirmedCount();
+    });
+    return () => unsubscribe();
+  }, [user?.id]);
+
+  const refreshSmsPermissionStatus = async () => {
+    const status = await nativeSmsModule.checkPermission();
+    setSmsPermissionStatus(status);
+  };
+
   // Load persisted settings on mount
   useEffect(() => {
     const loadSettings = async () => {
@@ -68,6 +112,15 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
 
         const storedNotifications = await settingsStorage.getNotificationsEnabled();
         setNotificationsEnabledState(storedNotifications);
+
+        const storedAutoSms = await settingsStorage.getAutoSmsDetectionEnabled();
+        setAutoSmsDetectionEnabledState(storedAutoSms);
+
+        const permStatus = await nativeSmsModule.checkPermission();
+        setSmsPermissionStatus(permStatus);
+
+        // Sync with native layer
+        await nativeSmsModule.setDetectionEnabled(storedAutoSms && permStatus === 'granted');
       } catch (err) {
         console.warn('Failed to load initial settings:', err);
       }
@@ -94,11 +147,47 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     await settingsStorage.saveNotificationsEnabled(enabled);
   };
 
+  const toggleAutoSmsDetection = async (enable: boolean): Promise<boolean> => {
+    if (enable) {
+      // User is enabling automatic detection: check or request permission
+      let permStatus = await nativeSmsModule.checkPermission();
+
+      if (permStatus !== 'granted') {
+        permStatus = await nativeSmsModule.requestPermission();
+        setSmsPermissionStatus(permStatus);
+      }
+
+      if (permStatus === 'granted') {
+        setAutoSmsDetectionEnabledState(true);
+        await settingsStorage.saveAutoSmsDetectionEnabled(true);
+        await nativeSmsModule.setDetectionEnabled(true);
+        // Opportunistically drain any pending messages
+        await autoSmsService.drainPendingNativeSms();
+        return true;
+      } else {
+        setAutoSmsDetectionEnabledState(false);
+        await settingsStorage.saveAutoSmsDetectionEnabled(false);
+        await nativeSmsModule.setDetectionEnabled(false);
+        return false;
+      }
+    } else {
+      // User is disabling automatic detection
+      setAutoSmsDetectionEnabledState(false);
+      await settingsStorage.saveAutoSmsDetectionEnabled(false);
+      await nativeSmsModule.setDetectionEnabled(false);
+      return true;
+    }
+  };
+
+  const openSmsAppSettings = async () => {
+    await nativeSmsModule.openAppSettings();
+  };
+
   const formatAmount = (amount: number, showSign: boolean = false): string => {
     return formatCurrency(amount, showSign, currency);
   };
 
-  const exportTransactions = async (): Promise<{ success: boolean; rowCount?: number }> => {
+  const exportTransactions = async (): Promise<{ success: boolean; rowCount?: number; destination?: string }> => {
     if (!token) {
       throw new Error('Authentication required to export transactions.');
     }
@@ -109,20 +198,17 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
       const lines = csvText.trim().split('\n');
       const rowCount = Math.max(0, lines.length - 1);
 
-      if (Platform.OS === 'web' && typeof document !== 'undefined') {
-        const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
-        const downloadUrl = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        const dateStr = new Date().toISOString().split('T')[0];
-        link.setAttribute('download', `expense_tracker_transactions_${dateStr}.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(downloadUrl);
+      if (rowCount === 0) {
+        return { success: true, rowCount: 0, destination: '' };
       }
 
-      return { success: true, rowCount };
+      const saveResult = await nativeExportModule.saveCsvToDownloads(csvText);
+
+      return {
+        success: true,
+        rowCount,
+        destination: saveResult.destination,
+      };
     } catch (err: any) {
       console.error('Error during transaction export:', err);
       throw err;
@@ -144,6 +230,12 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         setAppearance,
         notificationsEnabled,
         setNotificationsEnabled,
+        autoSmsDetectionEnabled,
+        smsPermissionStatus,
+        unconfirmedSmsCount,
+        toggleAutoSmsDetection,
+        refreshSmsPermissionStatus,
+        openSmsAppSettings,
         formatAmount,
         exportTransactions,
         isExporting,
@@ -161,3 +253,4 @@ export const useSettings = (): SettingsContextType => {
   }
   return context;
 };
+

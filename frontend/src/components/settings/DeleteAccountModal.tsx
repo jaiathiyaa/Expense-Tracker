@@ -9,7 +9,8 @@ import {
   Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { PasswordInput } from '../PasswordInput';
 import { PrimaryButton } from '../PrimaryButton';
 import { ErrorBanner } from '../ErrorBanner';
@@ -26,6 +27,8 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
   onClose,
 }) => {
   const { token, logout } = useAuth();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState<string | undefined>();
@@ -83,29 +86,29 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={[styles.dialogCard, theme.shadows.medium]}>
+        <View style={[styles.dialogCard, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Header */}
           <View style={styles.header}>
-            <View style={styles.iconCircle}>
-              <Ionicons name="warning" size={24} color={theme.colors.error} />
+            <View style={[styles.iconCircle, { backgroundColor: colors.errorLight }]}>
+              <Ionicons name="warning" size={24} color={colors.error} />
             </View>
             <View style={styles.headerText}>
-              <Text style={styles.title}>Delete Account?</Text>
-              <Text style={styles.subtitle}>This action is permanent and irreversible</Text>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>Delete Account?</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>This action is permanent and irreversible</Text>
             </View>
             <TouchableOpacity
               onPress={onClose}
-              style={styles.closeButton}
+              style={[styles.closeButton, { backgroundColor: colors.surfaceSubtle }]}
               accessibilityRole="button"
               accessibilityLabel="Close delete account dialog"
             >
-              <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           {/* Warning notice */}
-          <View style={styles.warningBox}>
-            <Text style={styles.warningText}>
+          <View style={[styles.warningBox, { backgroundColor: colors.errorLight, borderColor: colors.errorBorder }]}>
+            <Text style={[styles.warningText, isDark && { color: '#FECACA' }]}>
               All your expense records, categories, income history, and personal profile data
               will be permanently erased from our database.
             </Text>
@@ -134,7 +137,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
               onPress={onClose}
               disabled={isDeleting}
             >
-              <Text style={styles.cancelBtnText}>Cancel</Text>
+              <Text style={[styles.cancelBtnText, { color: colors.textSecondary }]}>Cancel</Text>
             </TouchableOpacity>
 
             <PrimaryButton

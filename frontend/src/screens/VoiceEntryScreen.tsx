@@ -28,7 +28,15 @@ import {
 import { voiceRecognitionService } from '../services/voiceRecognitionService';
 import { transactionService } from '../services/transactionService';
 import { offlineTransactionService } from '../services/offlineTransactionService';
+import { syncService } from '../services/syncService';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, getCategoryDefinition } from '../utils/categories';
+import { DatePickerField } from '../components/addTransaction/DatePickerField';
+import { TimePickerField } from '../components/addTransaction/TimePickerField';
+import {
+  captureRecordingTimestamp,
+  isValidDateTime,
+  toIsoTimestamp,
+} from '../utils/dateTimeHelpers';
 
 const SAMPLE_VOICE_PROMPTS = [
   'I spent 250 rupees on lunch today',
@@ -54,7 +62,10 @@ export const VoiceEntryScreen: React.FC = () => {
   const [editAmount, setEditAmount] = useState('');
   const [editType, setEditType] = useState<'EXPENSE' | 'INCOME'>('EXPENSE');
   const [editCategory, setEditCategory] = useState('');
-  const [editDate, setEditDate] = useState('');
+  const [editDateTime, setEditDateTime] = useState<Date>(() => new Date());
+
+  // Captured device timestamp at voice recording start (never overwritten with random values)
+  const recordingTimestampRef = useRef<Date | null>(null);
 
   // Save state
   const [isSaving, setIsSaving] = useState(false);
@@ -97,6 +108,7 @@ export const VoiceEntryScreen: React.FC = () => {
     setVoiceError(null);
     setTranscript('');
     setIsListening(true);
+    recordingTimestampRef.current = captureRecordingTimestamp();
 
     voiceRecognitionService.startListening({
       onStart: () => {
@@ -108,10 +120,12 @@ export const VoiceEntryScreen: React.FC = () => {
       onFinal: (finalText) => {
         setTranscript(finalText);
         setIsListening(false);
-        handleProcessTranscript(finalText);
+        const captured = recordingTimestampRef.current || captureRecordingTimestamp();
+        handleProcessTranscript(finalText, captured);
       },
       onError: (err) => {
         setIsListening(false);
+        recordingTimestampRef.current = null;
         setVoiceError(err);
       },
       onEnd: () => {
@@ -119,6 +133,7 @@ export const VoiceEntryScreen: React.FC = () => {
       },
       onCancel: () => {
         setIsListening(false);
+        recordingTimestampRef.current = null;
       },
     });
   };
@@ -127,19 +142,28 @@ export const VoiceEntryScreen: React.FC = () => {
     voiceRecognitionService.stopListening();
     setIsListening(false);
     if (transcript.trim() && !parsedTx) {
-      handleProcessTranscript(transcript);
+      const captured = recordingTimestampRef.current || captureRecordingTimestamp();
+      handleProcessTranscript(transcript, captured);
     }
   };
 
-  const handleProcessTranscript = (text: string) => {
+  const handleProcessTranscript = (text: string, capturedAt?: Date) => {
     if (!text.trim()) return;
-    const parsed = parseVoiceTranscript(text);
+    const refTimestamp =
+      capturedAt && isValidDateTime(capturedAt)
+        ? capturedAt
+        : recordingTimestampRef.current && isValidDateTime(recordingTimestampRef.current)
+        ? recordingTimestampRef.current
+        : captureRecordingTimestamp();
+
+    const parsed = parseVoiceTranscript(text, refTimestamp);
+    const resolvedDate = new Date(parsed.dateTime);
     setParsedTx(parsed);
     setEditTitle(parsed.title);
     setEditAmount(parsed.amount > 0 ? parsed.amount.toString() : '');
     setEditType(parsed.type);
     setEditCategory(parsed.category);
-    setEditDate(parsed.date);
+    setEditDateTime(isValidDateTime(resolvedDate) ? resolvedDate : refTimestamp);
     setSaveError(null);
   };
 
@@ -148,8 +172,10 @@ export const VoiceEntryScreen: React.FC = () => {
       Alert.alert('Empty Input', 'Please type a transaction sentence first.');
       return;
     }
+    const captured = captureRecordingTimestamp();
+    recordingTimestampRef.current = captured;
     setTranscript(manualText.trim());
-    handleProcessTranscript(manualText.trim());
+    handleProcessTranscript(manualText.trim(), captured);
   };
 
   const handleConfirmAndSave = async () => {
@@ -170,8 +196,8 @@ export const VoiceEntryScreen: React.FC = () => {
       return;
     }
 
-    if (!editDate.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(editDate.trim())) {
-      setSaveError('Date must be in YYYY-MM-DD format.');
+    if (!isValidDateTime(editDateTime)) {
+      setSaveError('Please select a valid transaction date and time.');
       return;
     }
 
@@ -185,10 +211,11 @@ export const VoiceEntryScreen: React.FC = () => {
         amount: numericAmount,
         type: editType,
         category: editCategory.trim(),
-        date: editDate.trim(),
+        date: toIsoTimestamp(editDateTime),
         description: `Voice Entry: "${transcript.trim()}"`.slice(0, 255),
       });
 
+      syncService.notifyDataChanged();
       setIsOfflineSaved(result.isOffline);
       setSaveSuccess(true);
     } catch (err: any) {
@@ -201,9 +228,11 @@ export const VoiceEntryScreen: React.FC = () => {
   };
 
   const resetEntry = () => {
+    recordingTimestampRef.current = null;
     setParsedTx(null);
     setTranscript('');
     setManualText('');
+    setEditDateTime(new Date());
     setSaveSuccess(false);
     setSaveError(null);
     setVoiceError(null);
@@ -539,13 +568,23 @@ export const VoiceEntryScreen: React.FC = () => {
               leftIcon={<Ionicons name="cash-outline" size={18} color={theme.colors.textSecondary} />}
             />
 
-            {/* Date */}
-            <FormInput
-              label="Date (YYYY-MM-DD)"
-              value={editDate}
-              onChangeText={setEditDate}
-              placeholder="YYYY-MM-DD"
-              leftIcon={<Ionicons name="calendar-outline" size={18} color={theme.colors.textSecondary} />}
+            {/* Editable Date & Time */}
+            <DatePickerField
+              selectedDate={editDateTime}
+              onSelectDate={(newDate) => {
+                setEditDateTime(newDate);
+                setSaveError(null);
+              }}
+              disabled={isSaving}
+            />
+
+            <TimePickerField
+              selectedDate={editDateTime}
+              onSelectTime={(newDateTime) => {
+                setEditDateTime(newDateTime);
+                setSaveError(null);
+              }}
+              disabled={isSaving}
             />
 
             {/* Category */}

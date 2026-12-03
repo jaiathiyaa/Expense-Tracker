@@ -5,6 +5,7 @@ const STORAGE_KEYS = {
   CURRENCY: 'expense_tracker_currency',
   APPEARANCE: 'expense_tracker_appearance',
   NOTIFICATIONS: 'expense_tracker_notifications',
+  AUTO_SMS_DETECTION: 'expense_tracker_auto_sms_detection',
 };
 
 // Memory fallback for environments where SecureStore isn't available
@@ -12,6 +13,7 @@ const memoryStore: Record<string, string> = {
   [STORAGE_KEYS.CURRENCY]: 'INR',
   [STORAGE_KEYS.APPEARANCE]: 'light',
   [STORAGE_KEYS.NOTIFICATIONS]: 'true',
+  [STORAGE_KEYS.AUTO_SMS_DETECTION]: 'false',
 };
 
 async function getItem(key: string, defaultValue: string): Promise<string> {
@@ -73,4 +75,14 @@ export const settingsStorage = {
   async saveNotificationsEnabled(enabled: boolean): Promise<void> {
     return setItem(STORAGE_KEYS.NOTIFICATIONS, enabled ? 'true' : 'false');
   },
+
+  async getAutoSmsDetectionEnabled(): Promise<boolean> {
+    const val = await getItem(STORAGE_KEYS.AUTO_SMS_DETECTION, 'false');
+    return val === 'true';
+  },
+
+  async saveAutoSmsDetectionEnabled(enabled: boolean): Promise<void> {
+    return setItem(STORAGE_KEYS.AUTO_SMS_DETECTION, enabled ? 'true' : 'false');
+  },
 };
+

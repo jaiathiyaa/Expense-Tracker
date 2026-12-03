@@ -24,9 +24,65 @@ export function todayUTC(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+export function todayLocal(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
 /**
- * Computes start/end dates for a given TimeRange.
- * All dates are in YYYY-MM-DD UTC format.
+ * Computes start/end YYYY-MM-DD dates for a given TimeRange using device local calendar dates
+ * so midnight timezone offsets do not shift transactions across adjacent days.
+ */
+export function getLocalPeriodBounds(range: TimeRange, referenceDate: Date = new Date()): PeriodBounds {
+  const now = isNaN(referenceDate.getTime()) ? new Date() : new Date(referenceDate.getTime());
+  const formatYmd = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  const endDate = formatYmd(now);
+  let startDate: string;
+  let label: string;
+
+  switch (range) {
+    case 'week': {
+      const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+      const daysToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysToMonday);
+      startDate = formatYmd(monday);
+      label = 'This Week';
+      break;
+    }
+    case 'month': {
+      const first = new Date(now.getFullYear(), now.getMonth(), 1);
+      startDate = formatYmd(first);
+      label = 'This Month';
+      break;
+    }
+    case '3months': {
+      const d = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+      startDate = formatYmd(d);
+      label = '3 Months';
+      break;
+    }
+    case '1year': {
+      const d = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate() + 1);
+      startDate = formatYmd(d);
+      label = '1 Year';
+      break;
+    }
+  }
+
+  const start = new Date(`${startDate}T00:00:00.000Z`);
+  const end = new Date(`${endDate}T00:00:00.000Z`);
+  const calendarDays = Math.max(
+    Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1,
+    1
+  );
+
+  return { startDate, endDate, label, calendarDays };
+}
+
+/**
+ * Computes start/end dates for a given TimeRange (UTC).
  */
 export function getPeriodBounds(range: TimeRange): PeriodBounds {
   const now = new Date();

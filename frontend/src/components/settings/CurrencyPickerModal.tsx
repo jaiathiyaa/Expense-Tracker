@@ -8,7 +8,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
 import { SUPPORTED_CURRENCIES } from '../../utils/formatters';
 import { useSettings } from '../../context/SettingsContext';
 
@@ -21,7 +21,8 @@ export const CurrencyPickerModal: React.FC<CurrencyPickerModalProps> = ({
   visible,
   onClose,
 }) => {
-  const { currency, setCurrency } = useSettings();
+  const { currency, setCurrency, isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const handleSelect = async (code: string) => {
     await setCurrency(code);
@@ -44,27 +45,27 @@ export const CurrencyPickerModal: React.FC<CurrencyPickerModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={[styles.dialogCard, theme.shadows.medium]}>
+        <View style={[styles.dialogCard, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Header */}
           <View style={styles.header}>
             <View>
-              <Text style={styles.title}>Select Currency</Text>
-              <Text style={styles.subtitle}>Choose your display currency</Text>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>Select Currency</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Choose your display currency</Text>
             </View>
             <TouchableOpacity
               onPress={onClose}
-              style={styles.closeButton}
+              style={[styles.closeButton, { backgroundColor: colors.surfaceSubtle }]}
               accessibilityRole="button"
               accessibilityLabel="Close currency picker"
             >
-              <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           {/* Important Information Notice */}
-          <View style={styles.infoBanner}>
-            <Ionicons name="information-circle-outline" size={18} color={theme.colors.primary} />
-            <Text style={styles.infoText}>
+          <View style={[styles.infoBanner, { backgroundColor: colors.primaryLight }]}>
+            <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+            <Text style={[styles.infoText, { color: colors.textPrimary }]}>
               Changing your display currency updates the symbol and formatting across all
               screens. Stored transaction numerical values remain unchanged.
             </Text>
@@ -78,17 +79,22 @@ export const CurrencyPickerModal: React.FC<CurrencyPickerModalProps> = ({
               return (
                 <TouchableOpacity
                   key={item.code}
-                  style={[styles.itemRow, isSelected && styles.itemRowActive]}
+                  style={[
+                    styles.itemRow,
+                    { backgroundColor: colors.surfaceSubtle, borderColor: colors.border },
+                    isSelected && { backgroundColor: colors.primaryLight, borderColor: colors.primary },
+                  ]}
                   onPress={() => handleSelect(item.code)}
                   activeOpacity={0.7}
                   accessibilityRole="button"
                   accessibilityState={{ selected: isSelected }}
                 >
-                  <View style={styles.symbolBadge}>
+                  <View style={[styles.symbolBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     <Text
                       style={[
                         styles.symbolText,
-                        isSelected && { color: theme.colors.primary },
+                        { color: colors.textPrimary },
+                        isSelected && { color: colors.primary },
                       ]}
                     >
                       {item.symbol}
@@ -99,12 +105,13 @@ export const CurrencyPickerModal: React.FC<CurrencyPickerModalProps> = ({
                     <Text
                       style={[
                         styles.itemName,
-                        isSelected && { color: theme.colors.primary, fontWeight: '700' },
+                        { color: colors.textPrimary },
+                        isSelected && { color: colors.primary, fontWeight: '700' },
                       ]}
                     >
                       {item.name}
                     </Text>
-                    <Text style={styles.itemCode}>{item.code}</Text>
+                    <Text style={[styles.itemCode, { color: colors.textSecondary }]}>{item.code}</Text>
                   </View>
 
                   {isSelected ? (

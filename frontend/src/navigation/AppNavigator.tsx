@@ -13,25 +13,27 @@ import { SmsImportScreen } from '../screens/SmsImportScreen';
 import { VoiceEntryScreen } from '../screens/VoiceEntryScreen';
 import { AiAssistantScreen } from '../screens/AiAssistantScreen';
 import { MainTabNavigator } from './MainTabNavigator';
-import { theme } from '../theme';
+import { useSettings } from '../context/SettingsContext';
+import { theme, darkColors, lightColors } from '../theme';
 import { Ionicons } from '@expo/vector-icons';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export const AppNavigator: React.FC = () => {
   const { isAuthenticated, isLoading } = useAuth();
+  const { isDark } = useSettings();
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={[styles.loadingContainer, isDark && styles.loadingContainerDark]}>
         <View style={styles.splashBrand}>
-          <View style={styles.logoCircle}>
-            <Ionicons name="wallet" size={32} color={theme.colors.primary} />
+          <View style={[styles.logoCircle, isDark && styles.logoCircleDark]}>
+            <Ionicons name="wallet" size={32} color={isDark ? '#818CF8' : theme.colors.primary} />
           </View>
-          <Text style={styles.splashTitle}>Expense Tracker</Text>
-          <Text style={styles.splashSubtitle}>Financial clarity made simple</Text>
+          <Text style={[styles.splashTitle, isDark && styles.splashTitleDark]}>Expense Tracker</Text>
+          <Text style={[styles.splashSubtitle, isDark && styles.splashSubtitleDark]}>Financial clarity made simple</Text>
         </View>
-        <ActivityIndicator size="large" color={theme.colors.primary} style={styles.spinner} />
+        <ActivityIndicator size="large" color={isDark ? '#818CF8' : theme.colors.primary} style={styles.spinner} />
       </View>
     );
   }
@@ -40,7 +42,7 @@ export const AppNavigator: React.FC = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: theme.colors.background },
+        contentStyle: { backgroundColor: isDark ? darkColors.background : lightColors.background },
         animation: 'slide_from_right',
       }}
     >
@@ -136,5 +138,18 @@ const styles = StyleSheet.create({
   },
   spinner: {
     marginTop: theme.spacing.md,
+  },
+  loadingContainerDark: {
+    backgroundColor: '#0B0F19',
+  },
+  logoCircleDark: {
+    backgroundColor: '#1E1B4B',
+    borderColor: '#6366F1',
+  },
+  splashTitleDark: {
+    color: '#F8FAFC',
+  },
+  splashSubtitleDark: {
+    color: '#94A3B8',
   },
 });

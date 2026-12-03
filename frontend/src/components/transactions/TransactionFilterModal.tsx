@@ -8,7 +8,8 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { PrimaryButton } from '../PrimaryButton';
 
 export interface FilterOptions {
@@ -33,6 +34,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
   onApply,
   onReset,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   const [preset, setPreset] = useState<FilterOptions['dateRangePreset']>(
     currentFilters.dateRangePreset
   );
@@ -86,19 +89,19 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <TouchableOpacity style={styles.backdrop} activeOpacity={1} onPress={onClose} />
-        <View style={styles.sheetContainer}>
-          <View style={styles.grabber} />
+        <View style={[styles.sheetContainer, { backgroundColor: colors.surface }]}>
+          <View style={[styles.grabber, { backgroundColor: colors.border }]} />
 
           <View style={styles.header}>
-            <Text style={styles.title}>Filter Transactions</Text>
+            <Text style={[styles.title, { color: colors.textPrimary }]}>Filter Transactions</Text>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-              <Ionicons name="close" size={20} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={20} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false}>
             {/* Date Range Section */}
-            <Text style={styles.sectionHeader}>Date Range</Text>
+            <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Date Range</Text>
             <View style={styles.chipGrid}>
               {datePresets.map((p) => {
                 const isSelected = preset === p.key;
@@ -107,7 +110,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
                     key={p.key}
                     style={[
                       styles.filterChip,
-                      isSelected && styles.filterChipActive,
+                      { backgroundColor: colors.surfaceSubtle, borderColor: colors.border },
+                      isSelected && { backgroundColor: colors.primaryLight, borderColor: colors.primary },
                     ]}
                     onPress={() => setPreset(p.key)}
                     activeOpacity={0.7}
@@ -115,7 +119,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
                     <Text
                       style={[
                         styles.filterChipText,
-                        isSelected && styles.filterChipTextActive,
+                        { color: colors.textSecondary },
+                        isSelected && { color: colors.primary, fontWeight: '700' },
                       ]}
                     >
                       {p.label}
@@ -126,12 +131,13 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
             </View>
 
             {/* Sort Order Section */}
-            <Text style={styles.sectionHeader}>Sort by Date</Text>
+            <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Sort by Date</Text>
             <View style={styles.chipGrid}>
               <TouchableOpacity
                 style={[
                   styles.filterChip,
-                  order === 'desc' && styles.filterChipActive,
+                  { backgroundColor: colors.surfaceSubtle, borderColor: colors.border },
+                  order === 'desc' && { backgroundColor: colors.primaryLight, borderColor: colors.primary },
                 ]}
                 onPress={() => setOrder('desc')}
                 activeOpacity={0.7}
@@ -139,7 +145,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
                 <Text
                   style={[
                     styles.filterChipText,
-                    order === 'desc' && styles.filterChipTextActive,
+                    { color: colors.textSecondary },
+                    order === 'desc' && { color: colors.primary, fontWeight: '700' },
                   ]}
                 >
                   Newest First
@@ -149,7 +156,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
               <TouchableOpacity
                 style={[
                   styles.filterChip,
-                  order === 'asc' && styles.filterChipActive,
+                  { backgroundColor: colors.surfaceSubtle, borderColor: colors.border },
+                  order === 'asc' && { backgroundColor: colors.primaryLight, borderColor: colors.primary },
                 ]}
                 onPress={() => setOrder('asc')}
                 activeOpacity={0.7}
@@ -157,7 +165,8 @@ export const TransactionFilterModal: React.FC<TransactionFilterModalProps> = ({
                 <Text
                   style={[
                     styles.filterChipText,
-                    order === 'asc' && styles.filterChipTextActive,
+                    { color: colors.textSecondary },
+                    order === 'asc' && { color: colors.primary, fontWeight: '700' },
                   ]}
                 >
                   Oldest First

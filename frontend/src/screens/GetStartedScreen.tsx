@@ -8,13 +8,16 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { FinanceIllustration } from '../components/FinanceIllustration';
 import { GetStartedNavigationProp } from '../navigation/types';
 
 export const GetStartedScreen: React.FC = () => {
   const navigation = useNavigation<GetStartedNavigationProp>();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const benefits = [
     {
@@ -38,23 +41,23 @@ export const GetStartedScreen: React.FC = () => {
   ];
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
         {/* Top App Logo & Name */}
         <View style={styles.header}>
-          <View style={styles.logoBadge}>
-            <Ionicons name="wallet" size={20} color={theme.colors.primary} />
-            <Text style={styles.logoText}>Expense Tracker</Text>
+          <View style={[styles.logoBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Ionicons name="wallet" size={20} color={colors.primary} />
+            <Text style={[styles.logoText, { color: colors.primary }]}>Expense Tracker</Text>
           </View>
         </View>
 
         {/* Hero Section */}
         <View style={styles.heroSection}>
-          <Text style={styles.headline}>Take control of your money.</Text>
-          <Text style={styles.supportingText}>
+          <Text style={[styles.headline, { color: colors.textPrimary }]}>Take control of your money.</Text>
+          <Text style={[styles.supportingText, { color: colors.textSecondary }]}>
             Track expenses effortlessly, understand your cash flow, and manage your finances with confidence.
           </Text>
         </View>
@@ -63,15 +66,15 @@ export const GetStartedScreen: React.FC = () => {
         <FinanceIllustration />
 
         {/* 3 Core Benefits */}
-        <View style={styles.benefitsSection}>
+        <View style={[styles.benefitsSection, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {benefits.map((benefit) => (
             <View key={benefit.id} style={styles.benefitItem}>
-              <View style={styles.benefitIconContainer}>
-                <Ionicons name={benefit.icon} size={20} color={theme.colors.primary} />
+              <View style={[styles.benefitIconContainer, { backgroundColor: colors.primaryLight }]}>
+                <Ionicons name={benefit.icon} size={20} color={colors.primary} />
               </View>
               <View style={styles.benefitTextContainer}>
-                <Text style={styles.benefitTitle}>{benefit.title}</Text>
-                <Text style={styles.benefitDescription}>{benefit.description}</Text>
+                <Text style={[styles.benefitTitle, { color: colors.textPrimary }]}>{benefit.title}</Text>
+                <Text style={[styles.benefitDescription, { color: colors.textSecondary }]}>{benefit.description}</Text>
               </View>
             </View>
           ))}
@@ -95,8 +98,8 @@ export const GetStartedScreen: React.FC = () => {
 
           {/* Privacy & Security Reassurance */}
           <View style={styles.securityBadge}>
-            <Ionicons name="shield-checkmark" size={14} color={theme.colors.textSecondary} />
-            <Text style={styles.securityText}>
+            <Ionicons name="shield-checkmark" size={14} color={colors.textSecondary} />
+            <Text style={[styles.securityText, { color: colors.textSecondary }]}>
               Bank-grade 256-bit encryption • Your data is always private
             </Text>
           </View>

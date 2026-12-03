@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { TimeRange } from '../../utils/insightsHelpers';
 
 interface TimeRangeSelectorProps {
@@ -19,22 +20,34 @@ export const TimeRangeSelector: React.FC<TimeRangeSelectorProps> = ({
   selected,
   onSelect,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   return (
     <View style={styles.container}>
-      <View style={styles.pill}>
+      <View style={[styles.pill, { backgroundColor: colors.border }]}>
         {RANGES.map(({ key, label }) => {
           const isActive = selected === key;
           return (
             <TouchableOpacity
               key={key}
-              style={[styles.tab, isActive && styles.tabActive]}
+              style={[
+                styles.tab,
+                isActive && [styles.tabActive, { backgroundColor: colors.surface }],
+              ]}
               onPress={() => onSelect(key)}
               activeOpacity={0.7}
               accessibilityRole="tab"
               accessibilityState={{ selected: isActive }}
               accessibilityLabel={`${label} time range`}
             >
-              <Text style={[styles.tabLabel, isActive && styles.tabLabelActive]}>
+              <Text
+                style={[
+                  styles.tabLabel,
+                  { color: isActive ? colors.primary : colors.textSecondary },
+                  isActive && styles.tabLabelActive,
+                ]}
+              >
                 {label}
               </Text>
             </TouchableOpacity>

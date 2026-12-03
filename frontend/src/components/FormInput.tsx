@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, forwardRef, useImperativeHandle, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,8 +7,10 @@ import {
   StyleSheet,
   ViewStyle,
   TextStyle,
+  Pressable,
 } from 'react-native';
 import { theme } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 
 export interface FormInputProps extends TextInputProps {
   label: string;
@@ -20,68 +22,96 @@ export interface FormInputProps extends TextInputProps {
   helperText?: string;
 }
 
-export const FormInput: React.FC<FormInputProps> = ({
-  label,
-  error,
-  leftIcon,
-  rightIcon,
-  containerStyle,
-  inputStyle,
-  helperText,
-  onFocus,
-  onBlur,
-  ...restProps
-}) => {
-  const [isFocused, setIsFocused] = useState(false);
+export const FormInput = forwardRef<any, FormInputProps>(
+  (
+    {
+      label,
+      error,
+      leftIcon,
+      rightIcon,
+      containerStyle,
+      inputStyle,
+      helperText,
+      onFocus,
+      onBlur,
+      editable = true,
+      ...restProps
+    },
+    ref
+  ) => {
+    const { isDark } = useSettings();
+    const [isFocused, setIsFocused] = useState(false);
+    const internalRef = useRef<any>(null);
 
-  const handleFocus = (e: any) => {
-    setIsFocused(true);
-    onFocus?.(e);
-  };
+    useImperativeHandle(ref, () => internalRef.current);
 
-  const handleBlur = (e: any) => {
-    setIsFocused(false);
-    onBlur?.(e);
-  };
+    const handleFocus = (e: any) => {
+      setIsFocused(true);
+      onFocus?.(e);
+    };
 
-  const getBorderColor = () => {
-    if (error) return theme.colors.borderError;
-    if (isFocused) return theme.colors.borderActive;
-    return theme.colors.border;
-  };
+    const handleBlur = (e: any) => {
+      setIsFocused(false);
+      onBlur?.(e);
+    };
 
-  return (
-    <View style={[styles.container, containerStyle]}>
-      <Text style={styles.label}>{label}</Text>
-      <View
-        style={[
-          styles.inputWrapper,
-          { borderColor: getBorderColor() },
-          isFocused && styles.inputFocused,
-          error ? styles.inputError : null,
-        ]}
-      >
-        {leftIcon ? <View style={styles.leftIconContainer}>{leftIcon}</View> : null}
-        <TextInput
-          style={[styles.input, inputStyle]}
-          placeholderTextColor={theme.colors.textMuted}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          accessibilityLabel={label}
-          {...restProps}
-        />
-        {rightIcon ? <View style={styles.rightIconContainer}>{rightIcon}</View> : null}
+    const getBorderColor = () => {
+      if (error) return isDark ? '#EF4444' : theme.colors.borderError;
+      if (isFocused) return isDark ? '#6366F1' : theme.colors.borderActive;
+      return isDark ? '#283548' : theme.colors.border;
+    };
+
+    const handlePressContainer = () => {
+      if (editable) {
+        internalRef.current?.focus();
+      }
+    };
+
+    return (
+      <View style={[styles.container, containerStyle]}>
+        <Text style={[styles.label, isDark && styles.labelDark]}>{label}</Text>
+        <Pressable
+          onPress={handlePressContainer}
+          style={[
+            styles.inputWrapper,
+            isDark && styles.inputWrapperDark,
+            { borderColor: getBorderColor() },
+            isFocused && styles.inputFocused,
+            error ? (isDark ? styles.inputErrorDark : styles.inputError) : null,
+          ]}
+        >
+          {leftIcon ? <View style={styles.leftIconContainer}>{leftIcon}</View> : null}
+          <TextInput
+            ref={internalRef}
+            style={[
+              styles.input,
+              isDark && styles.inputDark,
+              inputStyle,
+            ]}
+            placeholderTextColor={isDark ? '#64748B' : theme.colors.textMuted}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            editable={editable}
+            accessibilityLabel={label}
+            {...restProps}
+          />
+          {rightIcon ? <View style={styles.rightIconContainer}>{rightIcon}</View> : null}
+        </Pressable>
+        {error ? (
+          <Text style={styles.errorText} accessibilityRole="alert">
+            {error}
+          </Text>
+        ) : helperText ? (
+          <Text style={[styles.helperText, isDark && styles.helperTextDark]}>
+            {helperText}
+          </Text>
+        ) : null}
       </View>
-      {error ? (
-        <Text style={styles.errorText} accessibilityRole="alert">
-          {error}
-        </Text>
-      ) : helperText ? (
-        <Text style={styles.helperText}>{helperText}</Text>
-      ) : null}
-    </View>
-  );
-};
+    );
+  }
+);
+
+FormInput.displayName = 'FormInput';
 
 const styles = StyleSheet.create({
   container: {
@@ -93,6 +123,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginBottom: theme.spacing.xs + 2,
   },
+  labelDark: {
+    color: '#F8FAFC',
+  },
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -102,11 +135,18 @@ const styles = StyleSheet.create({
     minHeight: 52,
     paddingHorizontal: theme.spacing.md,
   },
+  inputWrapperDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
   inputFocused: {
-    backgroundColor: theme.colors.surface,
+    borderColor: theme.colors.primary,
   },
   inputError: {
     backgroundColor: '#FFF8F8',
+  },
+  inputErrorDark: {
+    backgroundColor: '#2A141A',
   },
   leftIconContainer: {
     marginRight: theme.spacing.sm,
@@ -120,6 +160,9 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
     paddingVertical: theme.spacing.sm + 2,
   },
+  inputDark: {
+    color: '#F8FAFC',
+  },
   errorText: {
     ...theme.typography.caption,
     color: theme.colors.error,
@@ -129,5 +172,8 @@ const styles = StyleSheet.create({
     ...theme.typography.caption,
     color: theme.colors.textSecondary,
     marginTop: theme.spacing.xs,
+  },
+  helperTextDark: {
+    color: '#94A3B8',
   },
 });

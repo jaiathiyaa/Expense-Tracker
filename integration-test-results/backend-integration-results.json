@@ -1,0 +1,531 @@
+{
+  "generatedAt": "2026-12-03T15:55:57.860Z",
+  "summary": {
+    "tests": 34,
+    "failed": 0,
+    "passed": 34,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 6,
+    "suites": 6,
+    "duration_ms": 49670.715777
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 3585,
+      "totalBranchCount": 400,
+      "totalFunctionCount": 92,
+      "coveredLineCount": 2352,
+      "coveredBranchCount": 226,
+      "coveredFunctionCount": 71,
+      "coveredLinePercent": 65.60669456066945,
+      "coveredBranchPercent": 56.49999999999999,
+      "coveredFunctionPercent": 77.17391304347827
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/app.ts",
+        "totalLineCount": 70,
+        "coveredLineCount": 54,
+        "coveredLinePercent": 77.14285714285715,
+        "totalBranchCount": 9,
+        "coveredBranchCount": 5,
+        "coveredBranchPercent": 55.55555555555556,
+        "totalFunctionCount": 4,
+        "coveredFunctionCount": 3,
+        "coveredFunctionPercent": 75
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/assistant.controller.ts",
+        "totalLineCount": 80,
+        "coveredLineCount": 57,
+        "coveredLinePercent": 71.25,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 60,
+        "totalFunctionCount": 2,
+        "coveredFunctionCount": 2,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/auth.controller.ts",
+        "totalLineCount": 344,
+        "coveredLineCount": 258,
+        "coveredLinePercent": 75,
+        "totalBranchCount": 43,
+        "coveredBranchCount": 17,
+        "coveredBranchPercent": 39.53488372093023,
+        "totalFunctionCount": 8,
+        "coveredFunctionCount": 8,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/dashboard.controller.ts",
+        "totalLineCount": 423,
+        "coveredLineCount": 352,
+        "coveredLinePercent": 83.21513002364065,
+        "totalBranchCount": 57,
+        "coveredBranchCount": 33,
+        "coveredBranchPercent": 57.89473684210527,
+        "totalFunctionCount": 19,
+        "coveredFunctionCount": 18,
+        "coveredFunctionPercent": 94.73684210526315
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/health.controller.ts",
+        "totalLineCount": 31,
+        "coveredLineCount": 31,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 4,
+        "coveredBranchCount": 3,
+        "coveredBranchPercent": 75,
+        "totalFunctionCount": 1,
+        "coveredFunctionCount": 1,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/transaction.controller.ts",
+        "totalLineCount": 491,
+        "coveredLineCount": 328,
+        "coveredLinePercent": 66.80244399185335,
+        "totalBranchCount": 88,
+        "coveredBranchCount": 52,
+        "coveredBranchPercent": 59.09090909090909,
+        "totalFunctionCount": 11,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 81.81818181818183
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/controllers/user.controller.ts",
+        "totalLineCount": 101,
+        "coveredLineCount": 32,
+        "coveredLinePercent": 31.683168316831683,
+        "totalBranchCount": 5,
+        "coveredBranchCount": 2,
+        "coveredBranchPercent": 40,
+        "totalFunctionCount": 2,
+        "coveredFunctionCount": 1,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/lib/prisma.ts",
+        "totalLineCount": 3,
+        "coveredLineCount": 3,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/middleware/authMiddleware.ts",
+        "totalLineCount": 56,
+        "coveredLineCount": 42,
+        "coveredLinePercent": 75,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 80,
+        "totalFunctionCount": 2,
+        "coveredFunctionCount": 2,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/middleware/rateLimiter.ts",
+        "totalLineCount": 90,
+        "coveredLineCount": 87,
+        "coveredLinePercent": 96.66666666666667,
+        "totalBranchCount": 12,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 83.33333333333334,
+        "totalFunctionCount": 4,
+        "coveredFunctionCount": 3,
+        "coveredFunctionPercent": 75
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/routes/assistant.route.ts",
+        "totalLineCount": 12,
+        "coveredLineCount": 12,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/routes/auth.route.ts",
+        "totalLineCount": 25,
+        "coveredLineCount": 25,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/routes/dashboard.route.ts",
+        "totalLineCount": 20,
+        "coveredLineCount": 20,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/routes/transactions.route.ts",
+        "totalLineCount": 32,
+        "coveredLineCount": 32,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/routes/user.route.ts",
+        "totalLineCount": 10,
+        "coveredLineCount": 10,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 1,
+        "coveredBranchCount": 1,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 0,
+        "coveredFunctionCount": 0,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/services/assistantContextService.ts",
+        "totalLineCount": 120,
+        "coveredLineCount": 89,
+        "coveredLinePercent": 74.16666666666667,
+        "totalBranchCount": 14,
+        "coveredBranchCount": 8,
+        "coveredBranchPercent": 57.14285714285714,
+        "totalFunctionCount": 7,
+        "coveredFunctionCount": 4,
+        "coveredFunctionPercent": 57.14285714285714
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/services/assistantLlmService.ts",
+        "totalLineCount": 469,
+        "coveredLineCount": 397,
+        "coveredLinePercent": 84.64818763326227,
+        "totalBranchCount": 42,
+        "coveredBranchCount": 26,
+        "coveredBranchPercent": 61.904761904761905,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 90
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/services/assistantNlpService.ts",
+        "totalLineCount": 798,
+        "coveredLineCount": 383,
+        "coveredLinePercent": 47.99498746867168,
+        "totalBranchCount": 71,
+        "coveredBranchCount": 34,
+        "coveredBranchPercent": 47.88732394366197,
+        "totalFunctionCount": 7,
+        "coveredFunctionCount": 3,
+        "coveredFunctionPercent": 42.857142857142854
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/services/assistantQueryService.ts",
+        "totalLineCount": 410,
+        "coveredLineCount": 140,
+        "coveredLinePercent": 34.146341463414636,
+        "totalBranchCount": 19,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 47.368421052631575,
+        "totalFunctionCount": 15,
+        "coveredFunctionCount": 8,
+        "coveredFunctionPercent": 53.333333333333336
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "IT-AI-001: Rejects unauthenticated /api/assistant/chat and /api/assistant/reset with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/assistant.integration.test.ts",
+      "line": 90,
+      "status": "passed",
+      "duration_ms": 863.872504,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AI-002: Missing OpenAI key triggers deterministic regex fallback backed by real PostgreSQL totals",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/assistant.integration.test.ts",
+      "line": 94,
+      "status": "passed",
+      "duration_ms": 1650.761441,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AI-003: Mocked LLM intent extraction uses PostgreSQL totals and rejects hallucinated phrasing",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/assistant.integration.test.ts",
+      "line": 119,
+      "status": "passed",
+      "duration_ms": 859.040928,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AI-004: Conversation context persists across follow-up turns and clears on /api/assistant/reset",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/assistant.integration.test.ts",
+      "line": 156,
+      "status": "passed",
+      "duration_ms": 863.363551,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AI-005: Rejects empty and >500-char assistant messages with 400",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/assistant.integration.test.ts",
+      "line": 185,
+      "status": "passed",
+      "duration_ms": 768.204622,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-001: Register persists bcrypt-hashed password in PostgreSQL and normalizes email",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 59,
+      "status": "passed",
+      "duration_ms": 263.461893,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-002: Duplicate email registration returns 409 Conflict regardless of casing",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 71,
+      "status": "passed",
+      "duration_ms": 202.771928,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-003: Login issues valid JWT and authenticates GET /api/auth/me",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 80,
+      "status": "passed",
+      "duration_ms": 397.889438,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-004: Invalid credentials return 401 without issuing a token",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 93,
+      "status": "passed",
+      "duration_ms": 406.169628,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-005: Expired, invalid, and missing JWT tokens are rejected with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 107,
+      "status": "passed",
+      "duration_ms": 6.707544,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-006: Profile update, password change, and account deletion work end-to-end in PostgreSQL",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 116,
+      "status": "passed",
+      "duration_ms": 1496.599641,
+      "nesting": 1
+    },
+    {
+      "name": "IT-AUTH-007: User A cannot view, update, or delete User B profile or transactions",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/auth.integration.test.ts",
+      "line": 153,
+      "status": "passed",
+      "duration_ms": 897.244393,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DASH-001: Empty DB state returns zero summary, empty categories, 6 zeroed months, and zero analytics",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dashboard.integration.test.ts",
+      "line": 65,
+      "status": "passed",
+      "duration_ms": 476.581701,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DASH-002: Summary, category breakdown, and monthly summary reflect persisted DB records deterministically",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dashboard.integration.test.ts",
+      "line": 81,
+      "status": "passed",
+      "duration_ms": 432.589624,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DASH-003: /api/dashboard/analytics computes date-filtered spending, previous period delta, timeSeries, and topMerchants",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dashboard.integration.test.ts",
+      "line": 111,
+      "status": "passed",
+      "duration_ms": 454.986151,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-001: GET /api/health connects to real PostgreSQL test DB and returns 200 healthy",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 55,
+      "status": "passed",
+      "duration_ms": 53.100395,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-002: Prisma migrations applied and CRUD works on User & Transaction tables",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 62,
+      "status": "passed",
+      "duration_ms": 6.177483,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-003: PostgreSQL foreign key constraint rejects Transaction with nonexistent userId",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 81,
+      "status": "passed",
+      "duration_ms": 34.054057,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-004: PostgreSQL unique constraints reject duplicate email and duplicate (userId, clientTxId)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 92,
+      "status": "passed",
+      "duration_ms": 6.053496,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-005: Deleting User cascades and removes associated Transaction rows in PostgreSQL",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 104,
+      "status": "passed",
+      "duration_ms": 4.120465,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-006: Transactions persist across backend server restart",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 115,
+      "status": "passed",
+      "duration_ms": 431.481305,
+      "nesting": 1
+    },
+    {
+      "name": "IT-DB-007: Database failure on /api/health returns 503 without leaking connection strings",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/dbAndEnv.integration.test.ts",
+      "line": 137,
+      "status": "passed",
+      "duration_ms": 3.194259,
+      "nesting": 1
+    },
+    {
+      "name": "IT-EXP-001: GET /api/transactions/export generates RFC-4180 CSV with formula-injection neutralization from PostgreSQL",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 68,
+      "status": "passed",
+      "duration_ms": 507.348807,
+      "nesting": 1
+    },
+    {
+      "name": "IT-EXP-002: GET /api/transactions/export returns header-only CSV when user has 0 transactions",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 91,
+      "status": "passed",
+      "duration_ms": 391.946092,
+      "nesting": 1
+    },
+    {
+      "name": "IT-SEC-001: Auth endpoints never return password hashes in API responses",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 96,
+      "status": "passed",
+      "duration_ms": 766.726094,
+      "nesting": 1
+    },
+    {
+      "name": "IT-SEC-002: All protected endpoints reject unauthenticated access with 401",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 112,
+      "status": "passed",
+      "duration_ms": 396.852128,
+      "nesting": 1
+    },
+    {
+      "name": "IT-SEC-003: SQL injection payloads in transaction fields are safely parameterized by Prisma",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 131,
+      "status": "passed",
+      "duration_ms": 390.235521,
+      "nesting": 1
+    },
+    {
+      "name": "IT-SEC-004: Login rate limiter blocks excessive brute-force attempts with 429",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/exportAndSecurity.integration.test.ts",
+      "line": 142,
+      "status": "passed",
+      "duration_ms": 2286.744475,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-001: Full transaction lifecycle (create expense & income, get by ID, update, delete)",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 68,
+      "status": "passed",
+      "duration_ms": 576.443747,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-002: Pagination and sorting over persisted PostgreSQL records",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 116,
+      "status": "passed",
+      "duration_ms": 415.992351,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-003: Date range & type filtering and delete by range",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 143,
+      "status": "passed",
+      "duration_ms": 400.540368,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-004: Rejects invalid amounts, types, titles, and date ranges",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 167,
+      "status": "passed",
+      "duration_ms": 387.649286,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-005: Duplicate clientTxId prevents duplicate DB rows and returns original transaction",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 173,
+      "status": "passed",
+      "duration_ms": 401.511119,
+      "nesting": 1
+    },
+    {
+      "name": "IT-TX-006: API response schema matches Frontend TypeScript TransactionItem contract",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/backend/src/test/integration/transactions.integration.test.ts",
+      "line": 188,
+      "status": "passed",
+      "duration_ms": 388.160019,
+      "nesting": 1
+    }
+  ]
+}

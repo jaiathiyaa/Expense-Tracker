@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { CategoryItem } from '../../services/dashboardService';
 
@@ -47,22 +48,24 @@ export const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
   categories = [],
   onViewAll,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
   // Calculate total expense sum across all returned categories
   const totalExpenseSum = categories.reduce((sum, item) => sum + (item.total || 0), 0);
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         {/* Card Header */}
         <View style={styles.headerRow}>
-          <Text style={styles.title}>Spending by Category</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Spending by Category</Text>
           {categories.length > 0 && onViewAll ? (
             <TouchableOpacity
               onPress={onViewAll}
               activeOpacity={0.7}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <Text style={styles.viewAllText}>View All</Text>
+              <Text style={[styles.viewAllText, { color: colors.primary }]}>View All</Text>
             </TouchableOpacity>
           ) : null}
         </View>
@@ -84,18 +87,18 @@ export const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
                         <Ionicons name={meta.icon} size={18} color={meta.color} />
                       </View>
                       <View>
-                        <Text style={styles.categoryName}>{categoryName}</Text>
-                        <Text style={styles.percentageText}>
+                        <Text style={[styles.categoryName, { color: colors.textPrimary }]}>{categoryName}</Text>
+                        <Text style={[styles.percentageText, { color: colors.textSecondary }]}>
                           {percentage.toFixed(1)}% of total
                         </Text>
                       </View>
                     </View>
 
-                    <Text style={styles.categoryTotal}>{formatINR(item.total)}</Text>
+                    <Text style={[styles.categoryTotal, { color: colors.textPrimary }]}>{formatINR(item.total)}</Text>
                   </View>
 
                   {/* Proportional Progress Bar */}
-                  <View style={styles.progressBarBackground}>
+                  <View style={[styles.progressBarBackground, { backgroundColor: colors.surfaceSubtle }]}>
                     <View
                       style={[
                         styles.progressBarFill,
@@ -112,9 +115,9 @@ export const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
           </View>
         ) : (
           <View style={styles.emptyContainer}>
-            <Ionicons name="pie-chart-outline" size={32} color={theme.colors.textMuted} />
-            <Text style={styles.emptyTitle}>No expense categories yet</Text>
-            <Text style={styles.emptySubtitle}>
+            <Ionicons name="pie-chart-outline" size={32} color={colors.textMuted} />
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No expense categories yet</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               Log expenses with categories to see your spending distribution here.
             </Text>
           </View>

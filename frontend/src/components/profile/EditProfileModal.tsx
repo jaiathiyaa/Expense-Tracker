@@ -11,7 +11,8 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { FormInput } from '../FormInput';
 import { PrimaryButton } from '../PrimaryButton';
 import { ErrorBanner } from '../ErrorBanner';
@@ -30,6 +31,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   onSuccess,
 }) => {
   const { user, token, updateUser } = useAuth();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -122,20 +125,20 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={[styles.dialogCard, theme.shadows.medium]}>
+        <View style={[styles.dialogCard, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Header */}
           <View style={styles.header}>
             <View>
-              <Text style={styles.title}>Edit Profile</Text>
-              <Text style={styles.subtitle}>Update your account details</Text>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>Edit Profile</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Update your account details</Text>
             </View>
             <TouchableOpacity
               onPress={onClose}
-              style={styles.closeButton}
+              style={[styles.closeButton, { backgroundColor: colors.surfaceSubtle }]}
               accessibilityRole="button"
               accessibilityLabel="Close edit profile dialog"
             >
-              <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -149,9 +152,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             ) : null}
 
             {successMessage ? (
-              <View style={styles.successBanner}>
-                <Ionicons name="checkmark-circle" size={18} color={theme.colors.success} />
-                <Text style={styles.successText}>{successMessage}</Text>
+              <View style={[styles.successBanner, { backgroundColor: colors.successLight, borderColor: colors.successBorder }]}>
+                <Ionicons name="checkmark-circle" size={18} color={colors.success} />
+                <Text style={[styles.successText, isDark && { color: '#A7F3D0' }]}>{successMessage}</Text>
               </View>
             ) : null}
 
@@ -170,7 +173,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 <Ionicons
                   name="person-outline"
                   size={18}
-                  color={nameError ? theme.colors.error : theme.colors.textSecondary}
+                  color={nameError ? colors.error : colors.textSecondary}
                 />
               }
             />
@@ -192,7 +195,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 <Ionicons
                   name="mail-outline"
                   size={18}
-                  color={emailError ? theme.colors.error : theme.colors.textSecondary}
+                  color={emailError ? colors.error : colors.textSecondary}
                 />
               }
               helperText="Your email is used for sign-in and account security."
@@ -204,7 +207,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 onPress={onClose}
                 disabled={isSaving}
               >
-                <Text style={styles.cancelBtnText}>Cancel</Text>
+                <Text style={[styles.cancelBtnText, { color: colors.textSecondary }]}>Cancel</Text>
               </TouchableOpacity>
 
               <PrimaryButton

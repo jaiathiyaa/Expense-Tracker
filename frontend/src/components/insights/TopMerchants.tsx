@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { InsightsMerchant } from '../../services/insightsService';
 import { getCategoryDefinition } from '../../utils/categories';
@@ -13,15 +14,18 @@ interface TopMerchantsProps {
 const RANK_COLORS = ['#F59E0B', '#94A3B8', '#CD7F32'];
 
 export const TopMerchants: React.FC<TopMerchantsProps> = ({ merchants }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   if (merchants.length === 0) {
     return (
       <View style={styles.container}>
-        <View style={[styles.card, theme.shadows.soft]}>
-          <Text style={styles.title}>Top Merchants</Text>
+        <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Top Merchants</Text>
           <View style={styles.empty}>
-            <Ionicons name="storefront-outline" size={32} color={theme.colors.textMuted} />
-            <Text style={styles.emptyTitle}>No expense transactions</Text>
-            <Text style={styles.emptySubtitle}>
+            <Ionicons name="storefront-outline" size={32} color={colors.textMuted} />
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No expense transactions</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               Log expenses to see your top spending destinations.
             </Text>
           </View>
@@ -32,27 +36,30 @@ export const TopMerchants: React.FC<TopMerchantsProps> = ({ merchants }) => {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <View style={styles.header}>
-          <Text style={styles.title}>Top Merchants</Text>
-          <Text style={styles.note}>by transaction title</Text>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Top Merchants</Text>
+          <Text style={[styles.note, { color: colors.textMuted }]}>by transaction title</Text>
         </View>
 
         {merchants.map((m, idx) => {
           const def = getCategoryDefinition(m.category, 'EXPENSE');
-          const rankColor = RANK_COLORS[idx] ?? theme.colors.textMuted;
+          const rankColor = RANK_COLORS[idx] ?? colors.textMuted;
           const isTop3 = idx < 3;
 
           return (
             <View
               key={idx}
-              style={[styles.row, idx < merchants.length - 1 && styles.rowBorder]}
+              style={[
+                styles.row,
+                idx < merchants.length - 1 && [styles.rowBorder, { borderBottomColor: colors.border }],
+              ]}
               accessible
               accessibilityLabel={`Rank ${idx + 1}: ${m.title}, ${m.count} transactions, ${formatINR(m.total)}`}
             >
               {/* Rank */}
               <View style={[styles.rankBox, isTop3 && { backgroundColor: `${rankColor}22` }]}>
-                <Text style={[styles.rank, { color: isTop3 ? rankColor : theme.colors.textMuted }]}>
+                <Text style={[styles.rank, { color: isTop3 ? rankColor : colors.textMuted }]}>
                   {idx + 1}
                 </Text>
               </View>
@@ -64,22 +71,22 @@ export const TopMerchants: React.FC<TopMerchantsProps> = ({ merchants }) => {
 
               {/* Details */}
               <View style={styles.info}>
-                <Text style={styles.merchantName} numberOfLines={1}>
+                <Text style={[styles.merchantName, { color: colors.textPrimary }]} numberOfLines={1}>
                   {m.title}
                 </Text>
-                <Text style={styles.merchantCount}>
+                <Text style={[styles.merchantCount, { color: colors.textSecondary }]}>
                   {m.count} {m.count === 1 ? 'transaction' : 'transactions'}
                   {m.category ? ` · ${m.category}` : ''}
                 </Text>
               </View>
 
               {/* Amount */}
-              <Text style={styles.amount}>{formatINR(m.total)}</Text>
+              <Text style={[styles.amount, { color: colors.textPrimary }]}>{formatINR(m.total)}</Text>
             </View>
           );
         })}
 
-        <Text style={styles.disclaimer}>
+        <Text style={[styles.disclaimer, { color: colors.textMuted }]}>
           * Merchant identified by transaction title. No dedicated merchant field exists.
         </Text>
       </View>

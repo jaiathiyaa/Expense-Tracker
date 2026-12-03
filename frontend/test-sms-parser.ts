@@ -76,6 +76,38 @@ const TEST_MESSAGES = [
     expectedValid: false,
   },
   {
+    name: 'Failed / Declined Transaction (should be invalid/ignored)',
+    sms: 'Alert: Payment of Rs. 850.00 to Swiggy failed due to technical error. If debited, amount will be refunded.',
+    expectedValid: false,
+  },
+  {
+    name: 'Balance Enquiry Only (should be invalid/ignored)',
+    sms: 'Dear Customer, your A/c **1234 available balance is Rs 54,200.50 as on 26-Oct. Dial 1800 for mini statement.',
+    expectedValid: false,
+  },
+  {
+    name: 'Promotional Loan Offer (should be invalid/ignored)',
+    sms: 'Congratulations! You are eligible for a pre-approved personal loan of Rs 5,00,000. Apply now: http://bank.com',
+    expectedValid: false,
+  },
+  {
+    name: 'Available Balance Preceding Debit Amount (disentanglement test)',
+    sms: 'Total Avl Bal Rs 50,000. Rs 350.00 debited from ICICI A/c **789 on 23-Oct-26 to ZOMATO. Ref: 982301.',
+    expectedType: 'EXPENSE',
+    expectedAmount: 350.0,
+    expectedCategory: 'Food & Dining',
+    expectedValid: true,
+  },
+  {
+    name: 'Sender Header Identification Test',
+    sms: 'Rs 199.00 debited on 23-Oct-26 towards Netflix Subscription. Ref: 489201.',
+    sender: 'VM-HDFCBK',
+    expectedType: 'EXPENSE',
+    expectedAmount: 199.0,
+    expectedCategory: 'Entertainment',
+    expectedValid: true,
+  },
+  {
     name: 'Invalid / Empty Message',
     sms: '   ',
     expectedValid: false,
@@ -88,7 +120,7 @@ let total = 0;
 
 for (const t of TEST_MESSAGES) {
   total++;
-  const res = parseSingleSms(t.sms);
+  const res = parseSingleSms(t.sms, (t as any).sender);
 
   let success = true;
   const errors: string[] = [];

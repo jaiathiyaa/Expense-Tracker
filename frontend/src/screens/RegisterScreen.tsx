@@ -11,7 +11,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 import { FormInput } from '../components/FormInput';
 import { PasswordInput } from '../components/PasswordInput';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -24,6 +25,8 @@ import { ApiError } from '../api/types';
 export const RegisterScreen: React.FC = () => {
   const navigation = useNavigation<RegisterNavigationProp>();
   const { register } = useAuth();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -121,7 +124,7 @@ export const RegisterScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -143,7 +146,7 @@ export const RegisterScreen: React.FC = () => {
           <ErrorBanner message={apiError} type="error" />
 
           {/* Form Fields Card */}
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <FormInput
               label="Full Name"
               placeholder="e.g. Alex Morgan"
@@ -160,7 +163,7 @@ export const RegisterScreen: React.FC = () => {
                 <Ionicons
                   name="person-outline"
                   size={20}
-                  color={nameError ? theme.colors.error : theme.colors.textSecondary}
+                  color={nameError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -184,7 +187,7 @@ export const RegisterScreen: React.FC = () => {
                 <Ionicons
                   name="mail-outline"
                   size={20}
-                  color={emailError ? theme.colors.error : theme.colors.textSecondary}
+                  color={emailError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -208,7 +211,7 @@ export const RegisterScreen: React.FC = () => {
                 <Ionicons
                   name="lock-closed-outline"
                   size={20}
-                  color={passwordError ? theme.colors.error : theme.colors.textSecondary}
+                  color={passwordError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -228,7 +231,7 @@ export const RegisterScreen: React.FC = () => {
                 <Ionicons
                   name="shield-outline"
                   size={20}
-                  color={confirmPasswordError ? theme.colors.error : theme.colors.textSecondary}
+                  color={confirmPasswordError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -246,7 +249,7 @@ export const RegisterScreen: React.FC = () => {
 
           {/* Footer - Switch to Login */}
           <View style={styles.footerRow}>
-            <Text style={styles.footerText}>Already have an account? </Text>
+            <Text style={[styles.footerText, { color: colors.textSecondary }]}>Already have an account? </Text>
             <TouchableOpacity
               onPress={() => navigation.navigate('Login')}
               activeOpacity={0.7}
@@ -254,7 +257,7 @@ export const RegisterScreen: React.FC = () => {
               accessibilityRole="button"
               accessibilityLabel="Log in to existing account"
             >
-              <Text style={styles.footerLink}>Log In</Text>
+              <Text style={[styles.footerLink, { color: colors.primary }]}>Log In</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

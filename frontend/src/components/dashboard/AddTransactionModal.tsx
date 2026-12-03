@@ -17,6 +17,8 @@ import { ErrorBanner } from '../ErrorBanner';
 import { dashboardService } from '../../services/dashboardService';
 import { offlineTransactionService } from '../../services/offlineTransactionService';
 import { useAuth } from '../../context/AuthContext';
+import { useSettings } from '../../context/SettingsContext';
+import { TextInput } from 'react-native';
 
 interface AddTransactionModalProps {
   visible: boolean;
@@ -45,12 +47,16 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const { isDark } = useSettings();
   const [type, setType] = useState<'EXPENSE' | 'INCOME'>(initialType);
   const [title, setTitle] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const titleInputRef = React.useRef<any>(null);
+  const amountInputRef = React.useRef<any>(null);
 
   useEffect(() => {
     setType(initialType);
@@ -119,13 +125,13 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={styles.sheetContainer}>
+        <View style={[styles.sheetContainer, isDark && styles.sheetContainerDark]}>
           {/* Top Grabber */}
-          <View style={styles.grabber} />
+          <View style={[styles.grabber, isDark && styles.grabberDark]} />
 
           {/* Sheet Header */}
           <View style={styles.sheetHeader}>
-            <Text style={styles.sheetTitle}>
+            <Text style={[styles.sheetTitle, isDark && styles.sheetTitleDark]}>
               {type === 'EXPENSE' ? 'Add Expense' : 'Add Income'}
             </Text>
             <TouchableOpacity
@@ -133,7 +139,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               style={styles.closeButton}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <Ionicons name="close" size={20} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={20} color={isDark ? '#F8FAFC' : theme.colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -142,11 +148,11 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
             <ErrorBanner message={error} type="error" />
 
             {/* Type Selector Tabs */}
-            <View style={styles.typeSelectorRow}>
+            <View style={[styles.typeSelectorRow, isDark && styles.typeSelectorRowDark]}>
               <TouchableOpacity
                 style={[
                   styles.typeTab,
-                  type === 'EXPENSE' && styles.typeTabExpenseActive,
+                  type === 'EXPENSE' && (isDark ? styles.typeTabExpenseActiveDark : styles.typeTabExpenseActive),
                 ]}
                 onPress={() => setType('EXPENSE')}
                 activeOpacity={0.8}
@@ -154,11 +160,12 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
                 <Ionicons
                   name="arrow-up"
                   size={16}
-                  color={type === 'EXPENSE' ? '#DC2626' : theme.colors.textSecondary}
+                  color={type === 'EXPENSE' ? '#DC2626' : isDark ? '#94A3B8' : theme.colors.textSecondary}
                 />
                 <Text
                   style={[
                     styles.typeTabText,
+                    isDark && styles.typeTabTextDark,
                     type === 'EXPENSE' && styles.typeTabTextExpense,
                   ]}
                 >
@@ -169,7 +176,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               <TouchableOpacity
                 style={[
                   styles.typeTab,
-                  type === 'INCOME' && styles.typeTabIncomeActive,
+                  type === 'INCOME' && (isDark ? styles.typeTabIncomeActiveDark : styles.typeTabIncomeActive),
                 ]}
                 onPress={() => setType('INCOME')}
                 activeOpacity={0.8}
@@ -177,11 +184,12 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
                 <Ionicons
                   name="arrow-down"
                   size={16}
-                  color={type === 'INCOME' ? '#059669' : theme.colors.textSecondary}
+                  color={type === 'INCOME' ? '#059669' : isDark ? '#94A3B8' : theme.colors.textSecondary}
                 />
                 <Text
                   style={[
                     styles.typeTabText,
+                    isDark && styles.typeTabTextDark,
                     type === 'INCOME' && styles.typeTabTextIncome,
                   ]}
                 >
@@ -192,25 +200,30 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
 
             {/* Title Input */}
             <FormInput
+              ref={titleInputRef}
               label="Title / Merchant"
               placeholder="e.g. Grocery store, Salary, Coffee"
               value={title}
               onChangeText={setTitle}
+              returnKeyType="next"
+              onSubmitEditing={() => amountInputRef.current?.focus()}
               editable={!isSubmitting}
             />
 
             {/* Amount Input */}
             <FormInput
+              ref={amountInputRef}
               label="Amount (₹)"
               placeholder="0.00"
               value={amount}
               onChangeText={setAmount}
               keyboardType="decimal-pad"
+              returnKeyType="done"
               editable={!isSubmitting}
             />
 
             {/* Category Chips */}
-            <Text style={styles.categoryLabel}>Select Category</Text>
+            <Text style={[styles.categoryLabel, isDark && styles.categoryLabelDark]}>Select Category</Text>
             <View style={styles.chipsContainer}>
               {CATEGORIES.map((cat) => {
                 const isSelected = category === cat;
@@ -219,7 +232,8 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
                     key={cat}
                     style={[
                       styles.chip,
-                      isSelected && styles.chipSelected,
+                      isDark && styles.chipDark,
+                      isSelected && (isDark ? styles.chipSelectedDark : styles.chipSelected),
                     ]}
                     onPress={() => setCategory(cat)}
                     activeOpacity={0.7}
@@ -227,6 +241,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
                     <Text
                       style={[
                         styles.chipText,
+                        isDark && styles.chipTextDark,
                         isSelected && styles.chipTextSelected,
                       ]}
                     >
@@ -360,5 +375,40 @@ const styles = StyleSheet.create({
   submitButton: {
     marginTop: theme.spacing.sm,
     marginBottom: theme.spacing.md,
+  },
+  sheetContainerDark: {
+    backgroundColor: '#151C2C',
+  },
+  sheetTitleDark: {
+    color: '#F8FAFC',
+  },
+  grabberDark: {
+    backgroundColor: '#283548',
+  },
+  typeSelectorRowDark: {
+    backgroundColor: '#1E293B',
+  },
+  typeTabExpenseActiveDark: {
+    backgroundColor: '#3B1D24',
+  },
+  typeTabIncomeActiveDark: {
+    backgroundColor: '#064E3B',
+  },
+  typeTabTextDark: {
+    color: '#94A3B8',
+  },
+  categoryLabelDark: {
+    color: '#F8FAFC',
+  },
+  chipDark: {
+    backgroundColor: '#1E293B',
+    borderColor: '#283548',
+  },
+  chipSelectedDark: {
+    backgroundColor: '#1E1B4B',
+    borderColor: '#6366F1',
+  },
+  chipTextDark: {
+    color: '#94A3B8',
   },
 });

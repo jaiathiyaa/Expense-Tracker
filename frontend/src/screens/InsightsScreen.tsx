@@ -13,8 +13,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { theme } from '../theme';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import { insightsService, AnalyticsResponse } from '../services/insightsService';
-import { TimeRange, getPeriodBounds } from '../utils/insightsHelpers';
+import { TimeRange, getLocalPeriodBounds } from '../utils/insightsHelpers';
+import { syncService } from '../services/syncService';
 import { TimeRangeSelector } from '../components/insights/TimeRangeSelector';
 import { InsightsSummaryCards } from '../components/insights/InsightsSummaryCards';
 import { SpendingTrendChart } from '../components/insights/SpendingTrendChart';
@@ -25,6 +27,7 @@ import { InsightsSkeleton } from '../components/insights/InsightsSkeleton';
 
 export const InsightsScreen: React.FC = () => {
   const { token, logout } = useAuth();
+  const { isDark } = useSettings();
 
   const [selectedRange, setSelectedRange] = useState<TimeRange>('month');
   const [data, setData] = useState<AnalyticsResponse | null>(null);
@@ -51,7 +54,7 @@ export const InsightsScreen: React.FC = () => {
       setError(null);
 
       try {
-        const { startDate, endDate } = getPeriodBounds(range);
+        const { startDate, endDate } = getLocalPeriodBounds(range);
         const result = await insightsService.getAnalytics(token, startDate, endDate);
 
         if (myId !== requestIdRef.current) return; // superseded
@@ -76,12 +79,20 @@ export const InsightsScreen: React.FC = () => {
     [token, logout]
   );
 
-  // Refresh whenever the screen comes into focus (handles post-add-transaction refresh)
+  // Refresh whenever the screen comes into focus (handles post-add/edit-transaction refresh)
   useFocusEffect(
     useCallback(() => {
       fetchAnalytics(selectedRange, true);
     }, [fetchAnalytics, selectedRange])
   );
+
+  // Refresh when offline sync or edit/delete updates data
+  React.useEffect(() => {
+    const unsubscribe = syncService.subscribe(() => {
+      fetchAnalytics(selectedRange, true);
+    });
+    return unsubscribe;
+  }, [fetchAnalytics, selectedRange]);
 
   const handleRangeChange = (range: TimeRange) => {
     setSelectedRange(range);
@@ -92,14 +103,17 @@ export const InsightsScreen: React.FC = () => {
     fetchAnalytics(selectedRange);
   };
 
-  const period = getPeriodBounds(selectedRange);
+  const period = getLocalPeriodBounds(selectedRange);
 
   // ─── Loading state ─────────────────────────────────────────────────────────
   if (isLoading && !isRefreshing) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <SafeAreaView
+        style={[styles.safeArea, isDark && styles.safeAreaDark]}
+        edges={['top', 'left', 'right']}
+      >
         <View style={styles.headerRow}>
-          <Text style={styles.screenTitle}>Insights</Text>
+          <Text style={[styles.screenTitle, isDark && styles.screenTitleDark]}>Insights</Text>
         </View>
         <InsightsSkeleton />
       </SafeAreaView>
@@ -109,14 +123,17 @@ export const InsightsScreen: React.FC = () => {
   // ─── Error state ────────────────────────────────────────────────────────────
   if (error && !data) {
     return (
-      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <SafeAreaView
+        style={[styles.safeArea, isDark && styles.safeAreaDark]}
+        edges={['top', 'left', 'right']}
+      >
         <View style={styles.headerRow}>
-          <Text style={styles.screenTitle}>Insights</Text>
+          <Text style={[styles.screenTitle, isDark && styles.screenTitleDark]}>Insights</Text>
         </View>
         <TimeRangeSelector selected={selectedRange} onSelect={handleRangeChange} />
         <View style={styles.errorContainer}>
           <Ionicons name="cloud-offline-outline" size={48} color={theme.colors.textMuted} />
-          <Text style={styles.errorTitle}>Unable to load analytics</Text>
+          <Text style={[styles.errorTitle, isDark && styles.screenTitleDark]}>Unable to load analytics</Text>
           <Text style={styles.errorSubtitle}>{error}</Text>
           <TouchableOpacity
             style={styles.retryButton}
@@ -135,12 +152,17 @@ export const InsightsScreen: React.FC = () => {
 
   // ─── Main render ────────────────────────────────────────────────────────────
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safeArea, isDark && styles.safeAreaDark]}
+      edges={['top', 'left', 'right']}
+    >
       {/* Fixed header */}
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.screenTitle}>Insights</Text>
-          <Text style={styles.screenSubtitle}>{period.label} · {period.startDate} – {period.endDate}</Text>
+          <Text style={[styles.screenTitle, isDark && styles.screenTitleDark]}>Insights</Text>
+          <Text style={[styles.screenSubtitle, isDark && styles.screenSubtitleDark]}>
+            {period.label} · {period.startDate} – {period.endDate}
+          </Text>
         </View>
         {isRefreshing && (
           <ActivityIndicator size="small" color={theme.colors.primary} />
@@ -227,6 +249,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.colors.background,
   },
+  safeAreaDark: {
+    backgroundColor: '#0B0F19',
+  },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -240,11 +265,17 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
     fontSize: 24,
   },
+  screenTitleDark: {
+    color: '#F8FAFC',
+  },
   screenSubtitle: {
     ...theme.typography.caption,
     color: theme.colors.textSecondary,
     fontSize: 11,
     marginTop: 2,
+  },
+  screenSubtitleDark: {
+    color: '#94A3B8',
   },
   scrollContent: {
     paddingBottom: 100, // clearance above bottom tab bar

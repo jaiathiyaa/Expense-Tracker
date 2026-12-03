@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { InsightsSummary } from '../../services/insightsService';
 
@@ -13,14 +14,17 @@ export const InsightsSummaryCards: React.FC<InsightsSummaryCardsProps> = ({
   summary,
   periodLabel,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   const cards = [
     {
       id: 'total',
       label: 'Total Spending',
       value: formatINR(summary.totalSpending),
       subLabel: periodLabel,
-      accent: theme.colors.primary,
-      accentBg: theme.colors.primaryLight,
+      accent: colors.primary,
+      accentBg: colors.primaryLight,
       icon: '💸',
     },
     {
@@ -29,7 +33,7 @@ export const InsightsSummaryCards: React.FC<InsightsSummaryCardsProps> = ({
       value: formatINR(summary.avgDailySpending),
       subLabel: 'per day',
       accent: '#F59E0B',
-      accentBg: '#FEF3C7',
+      accentBg: isDark ? '#451A03' : '#FEF3C7',
       icon: '📊',
     },
     {
@@ -37,8 +41,8 @@ export const InsightsSummaryCards: React.FC<InsightsSummaryCardsProps> = ({
       label: 'Largest Expense',
       value: formatINR(summary.largestExpense),
       subLabel: 'single transaction',
-      accent: '#EF4444',
-      accentBg: '#FEE2E2',
+      accent: colors.error,
+      accentBg: isDark ? '#450A0A' : '#FEE2E2',
       icon: '🔺',
     },
   ];
@@ -48,7 +52,11 @@ export const InsightsSummaryCards: React.FC<InsightsSummaryCardsProps> = ({
       {cards.map((card) => (
         <View
           key={card.id}
-          style={[styles.card, theme.shadows.soft]}
+          style={[
+            styles.card,
+            theme.shadows.soft,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
           accessible
           accessibilityLabel={`${card.label}: ${card.value}`}
         >
@@ -62,8 +70,8 @@ export const InsightsSummaryCards: React.FC<InsightsSummaryCardsProps> = ({
           >
             {card.value}
           </Text>
-          <Text style={styles.label}>{card.label}</Text>
-          <Text style={styles.subLabel}>{card.subLabel}</Text>
+          <Text style={[styles.label, { color: colors.textPrimary }]}>{card.label}</Text>
+          <Text style={[styles.subLabel, { color: colors.textMuted }]}>{card.subLabel}</Text>
         </View>
       ))}
     </View>

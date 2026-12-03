@@ -1,4 +1,9 @@
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../utils/categories';
+import {
+  isValidDateTime,
+  shiftDatePreservingTime,
+  updateTimePreservingDate,
+} from '../utils/dateTimeHelpers';
 
 export interface ParsedVoiceTransaction {
   rawTranscript: string;
@@ -7,6 +12,8 @@ export interface ParsedVoiceTransaction {
   type: 'EXPENSE' | 'INCOME';
   category: string;
   date: string; // YYYY-MM-DD
+  dateTime: string; // Full ISO-8601 instant preserving recording timestamp
+  hasExplicitDate: boolean;
   confidence: 'HIGH' | 'MEDIUM' | 'LOW';
   isValid: boolean;
   missingFields: string[];
@@ -298,37 +305,105 @@ export function extractAmount(text: string): number | null {
   return null;
 }
 
+function toUtcYmd(d: Date): string {
+  return d.toISOString().split('T')[0];
+}
+
+function toLocalYmd(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 /**
- * Extracts date from voice text (today, yesterday, specific dates)
+ * Extracts timestamp from voice text while strictly preserving the captured recording timestamp
+ * whenever no explicit date or time is spoken.
  */
-export function extractDate(text: string): string {
-  const lower = text.toLowerCase();
-  const now = new Date();
+export function extractTimestamp(
+  text: string,
+  referenceTimestamp: Date = new Date()
+): { dateTime: Date; hasExplicitDate: boolean } {
+  const lower = (text || '').toLowerCase();
+  const base = isValidDateTime(referenceTimestamp)
+    ? new Date(referenceTimestamp.getTime())
+    : new Date();
 
-  if (lower.includes('yesterday')) {
-    now.setDate(now.getDate() - 1);
-    return now.toISOString().split('T')[0];
-  }
+  let target = new Date(base.getTime());
+  let hasExplicitDate = false;
 
-  if (lower.includes('day before yesterday')) {
-    now.setDate(now.getDate() - 2);
-    return now.toISOString().split('T')[0];
-  }
-
-  // Day of week check (e.g. "on monday", "last friday")
-  const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-  for (let i = 0; i < days.length; i++) {
-    if (lower.includes(days[i])) {
-      const currentDay = now.getDay();
-      let diff = currentDay - i;
-      if (diff <= 0) diff += 7; // look back to previous occurrence
-      now.setDate(now.getDate() - diff);
-      return now.toISOString().split('T')[0];
+  if (/\bday before yesterday\b/.test(lower)) {
+    target = shiftDatePreservingTime(base, -2, base);
+    hasExplicitDate = true;
+  } else if (/\byesterday\b/.test(lower)) {
+    target = shiftDatePreservingTime(base, -1, base);
+    hasExplicitDate = true;
+  } else if (/\btoday\b/.test(lower)) {
+    hasExplicitDate = true;
+  } else {
+    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    for (let i = 0; i < days.length; i++) {
+      if (new RegExp(`\\b${days[i]}\\b`).test(lower)) {
+        const currentDay = base.getDay();
+        let diff = currentDay - i;
+        if (diff <= 0) diff += 7;
+        target = shiftDatePreservingTime(base, -diff, base);
+        hasExplicitDate = true;
+        break;
+      }
     }
   }
 
-  // Fallback to today
-  return now.toISOString().split('T')[0];
+  // Optional explicit spoken time e.g. "at 3 pm", "at 10:30 am", "at 14:15"
+  const timeMatch = lower.match(/\bat\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
+  if (timeMatch) {
+    let hour = parseInt(timeMatch[1], 10);
+    const min = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
+    const meridiem = timeMatch[3];
+    if (meridiem === 'pm' && hour >= 1 && hour <= 11) hour += 12;
+    else if (meridiem === 'am' && hour === 12) hour = 0;
+    if (hour >= 0 && hour <= 23 && min >= 0 && min <= 59) {
+      target = updateTimePreservingDate(target, hour, min);
+      hasExplicitDate = true;
+    }
+  }
+
+  return { dateTime: target, hasExplicitDate };
+}
+
+/**
+ * Extracts date (YYYY-MM-DD) from voice text (today, yesterday, day before yesterday, weekday).
+ * Preserves reference date calculation when provided.
+ */
+export function extractDate(text: string, referenceTimestamp?: Date): string {
+  const lower = (text || '').toLowerCase();
+  const base =
+    referenceTimestamp && isValidDateTime(referenceTimestamp)
+      ? new Date(referenceTimestamp.getTime())
+      : new Date();
+
+  if (/\bday before yesterday\b/.test(lower)) {
+    base.setDate(base.getDate() - 2);
+    return toUtcYmd(base);
+  }
+
+  if (/\byesterday\b/.test(lower)) {
+    base.setDate(base.getDate() - 1);
+    return toUtcYmd(base);
+  }
+
+  const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  for (let i = 0; i < days.length; i++) {
+    if (new RegExp(`\\b${days[i]}\\b`).test(lower)) {
+      const currentDay = base.getDay();
+      let diff = currentDay - i;
+      if (diff <= 0) diff += 7;
+      base.setDate(base.getDate() - diff);
+      return toUtcYmd(base);
+    }
+  }
+
+  return toUtcYmd(base);
 }
 
 /**
@@ -431,10 +506,17 @@ export function extractTitle(text: string, type: 'EXPENSE' | 'INCOME', amountVal
 }
 
 /**
- * Main parser entry point: converts a spoken voice transcript into a proposed transaction
+ * Main parser entry point: converts a spoken voice transcript into a proposed transaction,
+ * preserving the caller's captured recordingTimestamp unless an explicit date/time was spoken.
  */
-export function parseVoiceTranscript(transcript: string): ParsedVoiceTransaction {
+export function parseVoiceTranscript(
+  transcript: string,
+  referenceTimestamp: Date = new Date()
+): ParsedVoiceTransaction {
   const text = (transcript || '').trim();
+  const captured = isValidDateTime(referenceTimestamp)
+    ? new Date(referenceTimestamp.getTime())
+    : new Date();
   const missingFields: string[] = [];
 
   if (!text) {
@@ -444,7 +526,9 @@ export function parseVoiceTranscript(transcript: string): ParsedVoiceTransaction
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: toLocalYmd(captured),
+      dateTime: captured.toISOString(),
+      hasExplicitDate: false,
       confidence: 'LOW',
       isValid: false,
       missingFields: ['amount', 'title'],
@@ -482,8 +566,9 @@ export function parseVoiceTranscript(transcript: string): ParsedVoiceTransaction
     missingFields.push('amount');
   }
 
-  // 3. Date Extraction
-  const date = extractDate(text);
+  // 3. Date & Timestamp Extraction (preserves captured recordingTimestamp by default)
+  const { dateTime, hasExplicitDate } = extractTimestamp(text, captured);
+  const date = toLocalYmd(dateTime);
 
   // 4. Title / Merchant Extraction
   const title = extractTitle(text, type, amount);
@@ -511,6 +596,8 @@ export function parseVoiceTranscript(transcript: string): ParsedVoiceTransaction
     type,
     category,
     date,
+    dateTime: dateTime.toISOString(),
+    hasExplicitDate,
     confidence,
     isValid,
     missingFields,

@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 
 interface ErrorBannerProps {
   message?: string | null;
@@ -12,6 +13,9 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   message,
   type = 'error',
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   if (!message) return null;
 
   const isError = type === 'error';
@@ -20,15 +24,19 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
   const containerStyle = [
     styles.container,
     isError
-      ? styles.errorContainer
+      ? { backgroundColor: colors.errorLight, borderColor: colors.errorBorder }
       : isSuccess
-      ? styles.successContainer
-      : styles.infoContainer,
+      ? { backgroundColor: colors.successLight, borderColor: colors.successBorder }
+      : { backgroundColor: colors.primaryLight, borderColor: colors.borderActive },
   ];
 
   const textStyle = [
     styles.messageText,
-    isError ? styles.errorText : isSuccess ? styles.successText : styles.infoText,
+    isError
+      ? { color: isDark ? '#FCA5A5' : '#B91C1C' }
+      : isSuccess
+      ? { color: isDark ? '#6EE7B7' : '#047857' }
+      : { color: isDark ? '#A5B4FC' : colors.primaryDark },
   ];
 
   const iconName = isError
@@ -38,10 +46,10 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({
     : 'information-circle';
 
   const iconColor = isError
-    ? theme.colors.error
+    ? colors.error
     : isSuccess
-    ? theme.colors.success
-    : theme.colors.primary;
+    ? colors.success
+    : colors.primary;
 
   return (
     <View style={containerStyle} accessibilityRole="alert">

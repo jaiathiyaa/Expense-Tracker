@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { formatINR } from '../../utils/formatters';
 import { InsightsCategoryItem } from '../../services/insightsService';
 import { getCategoryDefinition } from '../../utils/categories';
@@ -38,9 +39,10 @@ function buildDonutPath(
 interface DonutChartProps {
   slices: DonutSlice[];
   size: number;
+  trackColor: string;
 }
 
-const DonutChart: React.FC<DonutChartProps> = ({ slices, size }) => {
+const DonutChart: React.FC<DonutChartProps> = ({ slices, size, trackColor }) => {
   const cx = size / 2;
   const cy = size / 2;
   const r = size / 2 - 6;
@@ -66,7 +68,7 @@ const DonutChart: React.FC<DonutChartProps> = ({ slices, size }) => {
         cy={cy}
         r={r}
         fill="none"
-        stroke={theme.colors.surfaceSubtle}
+        stroke={trackColor}
         strokeWidth={strokeWidth}
       />
       {segments.map((seg, i) => (
@@ -89,6 +91,9 @@ export const InsightsCategoryBreakdown: React.FC<InsightsCategoryBreakdownProps>
   categories,
   totalSpending,
 }) => {
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
+
   const items = useMemo(() => {
     if (totalSpending <= 0) return [];
     return categories.map((c) => {
@@ -106,12 +111,12 @@ export const InsightsCategoryBreakdown: React.FC<InsightsCategoryBreakdownProps>
   if (totalSpending <= 0 || categories.length === 0) {
     return (
       <View style={styles.container}>
-        <View style={[styles.card, theme.shadows.soft]}>
-          <Text style={styles.title}>Spending by Category</Text>
+        <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.textPrimary }]}>Spending by Category</Text>
           <View style={styles.empty}>
-            <Ionicons name="pie-chart-outline" size={32} color={theme.colors.textMuted} />
-            <Text style={styles.emptyTitle}>No expense categories</Text>
-            <Text style={styles.emptySubtitle}>
+            <Ionicons name="pie-chart-outline" size={32} color={colors.textMuted} />
+            <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No expense categories</Text>
+            <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>
               Add categorised expenses to see the breakdown.
             </Text>
           </View>
@@ -122,20 +127,20 @@ export const InsightsCategoryBreakdown: React.FC<InsightsCategoryBreakdownProps>
 
   return (
     <View style={styles.container}>
-      <View style={[styles.card, theme.shadows.soft]}>
-        <Text style={styles.title}>Spending by Category</Text>
+      <View style={[styles.card, theme.shadows.soft, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Text style={[styles.title, { color: colors.textPrimary }]}>Spending by Category</Text>
 
         {/* Donut + legend side by side */}
         <View style={styles.body}>
           {/* Donut chart */}
           <View style={styles.donutWrapper}>
-            <DonutChart slices={slices} size={110} />
+            <DonutChart slices={slices} size={110} trackColor={colors.surfaceSubtle} />
             {/* Center label */}
             <View style={styles.donutCenter} pointerEvents="none">
-              <Text style={styles.donutTotal} numberOfLines={1} adjustsFontSizeToFit>
+              <Text style={[styles.donutTotal, { color: colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit>
                 {formatINR(totalSpending)}
               </Text>
-              <Text style={styles.donutLabel}>Total</Text>
+              <Text style={[styles.donutLabel, { color: colors.textSecondary }]}>Total</Text>
             </View>
           </View>
 
@@ -145,21 +150,21 @@ export const InsightsCategoryBreakdown: React.FC<InsightsCategoryBreakdownProps>
               <View key={idx} style={styles.legendRow}>
                 <View style={styles.legendLeft}>
                   <View style={[styles.legendDot, { backgroundColor: it.def.color }]} />
-                  <Text style={styles.legendName} numberOfLines={1}>
+                  <Text style={[styles.legendName, { color: colors.textPrimary }]} numberOfLines={1}>
                     {it.category}
                   </Text>
                 </View>
-                <Text style={styles.legendPct}>{it.pct.toFixed(0)}%</Text>
+                <Text style={[styles.legendPct, { color: colors.textSecondary }]}>{it.pct.toFixed(0)}%</Text>
               </View>
             ))}
             {items.length > 6 && (
-              <Text style={styles.moreText}>+{items.length - 6} more categories</Text>
+              <Text style={[styles.moreText, { color: colors.textMuted }]}>+{items.length - 6} more categories</Text>
             )}
           </View>
         </View>
 
         {/* Full bar list */}
-        <View style={styles.barList}>
+        <View style={[styles.barList, { borderTopColor: colors.border }]}>
           {items.map((it, idx) => (
             <View key={idx} style={styles.barItem}>
               <View style={styles.barTopRow}>
@@ -167,14 +172,14 @@ export const InsightsCategoryBreakdown: React.FC<InsightsCategoryBreakdownProps>
                   <View style={[styles.iconBox, { backgroundColor: it.def.bgColor }]}>
                     <Ionicons name={it.def.icon} size={14} color={it.def.color} />
                   </View>
-                  <Text style={styles.barName} numberOfLines={1}>{it.category}</Text>
+                  <Text style={[styles.barName, { color: colors.textPrimary }]} numberOfLines={1}>{it.category}</Text>
                 </View>
                 <View style={styles.barRight}>
-                  <Text style={styles.barAmount}>{formatINR(it.total)}</Text>
-                  <Text style={styles.barPct}>{it.pct.toFixed(1)}%</Text>
+                  <Text style={[styles.barAmount, { color: colors.textPrimary }]}>{formatINR(it.total)}</Text>
+                  <Text style={[styles.barPct, { color: colors.textSecondary }]}>{it.pct.toFixed(1)}%</Text>
                 </View>
               </View>
-              <View style={styles.track}>
+              <View style={[styles.track, { backgroundColor: colors.surfaceSubtle }]}>
                 <View
                   style={[
                     styles.fill,

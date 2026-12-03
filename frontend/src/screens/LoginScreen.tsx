@@ -12,7 +12,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../theme';
+import { theme, getThemeColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 import { FormInput } from '../components/FormInput';
 import { PasswordInput } from '../components/PasswordInput';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -26,6 +27,8 @@ export const LoginScreen: React.FC = () => {
   const navigation = useNavigation<LoginNavigationProp>();
   const route = useRoute<LoginRouteProp>();
   const { login } = useAuth();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -110,7 +113,7 @@ export const LoginScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <KeyboardAvoidingView
         style={styles.keyboardContainer}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -133,7 +136,7 @@ export const LoginScreen: React.FC = () => {
           <ErrorBanner message={apiError} type="error" />
 
           {/* Form Fields */}
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <FormInput
               label="Email Address"
               placeholder="you@example.com"
@@ -152,7 +155,7 @@ export const LoginScreen: React.FC = () => {
                 <Ionicons
                   name="mail-outline"
                   size={20}
-                  color={emailError ? theme.colors.error : theme.colors.textSecondary}
+                  color={emailError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -172,7 +175,7 @@ export const LoginScreen: React.FC = () => {
                 <Ionicons
                   name="lock-closed-outline"
                   size={20}
-                  color={passwordError ? theme.colors.error : theme.colors.textSecondary}
+                  color={passwordError ? colors.error : colors.textSecondary}
                 />
               }
               editable={!isSubmitting}
@@ -187,7 +190,7 @@ export const LoginScreen: React.FC = () => {
                 accessibilityRole="button"
                 accessibilityLabel="Forgot password"
               >
-                <Text style={styles.forgotPasswordText}>Forgot password?</Text>
+                <Text style={[styles.forgotPasswordText, { color: colors.primary }]}>Forgot password?</Text>
               </TouchableOpacity>
             </View>
 
@@ -203,7 +206,7 @@ export const LoginScreen: React.FC = () => {
 
           {/* Footer - Switch to Register */}
           <View style={styles.footerRow}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
+            <Text style={[styles.footerText, { color: colors.textSecondary }]}>Don't have an account? </Text>
             <TouchableOpacity
               onPress={() => navigation.navigate('Register')}
               activeOpacity={0.7}
@@ -211,7 +214,7 @@ export const LoginScreen: React.FC = () => {
               accessibilityRole="button"
               accessibilityLabel="Create an account"
             >
-              <Text style={styles.footerLink}>Create Account</Text>
+              <Text style={[styles.footerLink, { color: colors.primary }]}>Create Account</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

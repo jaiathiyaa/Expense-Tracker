@@ -80,6 +80,15 @@ async function authenticatedFetch<T>(
 export type { CreateTransactionPayload } from './dashboardService';
 import { CreateTransactionPayload } from './dashboardService';
 
+export interface UpdateTransactionPayload {
+  title: string;
+  amount: number;
+  type: 'INCOME' | 'EXPENSE';
+  category?: string;
+  description?: string | null;
+  date?: string;
+}
+
 export const transactionService = {
   /**
    * Fetches paginated transactions with supported filters
@@ -114,6 +123,20 @@ export const transactionService = {
   ): Promise<TransactionItem> {
     return authenticatedFetch<TransactionItem>('/transactions', token, {
       method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  /**
+   * Updates an existing transaction by ID
+   */
+  async updateTransaction(
+    token: string,
+    id: string,
+    payload: UpdateTransactionPayload
+  ): Promise<TransactionItem> {
+    return authenticatedFetch<TransactionItem>(`/transactions/${id}`, token, {
+      method: 'PUT',
       body: JSON.stringify(payload),
     });
   },

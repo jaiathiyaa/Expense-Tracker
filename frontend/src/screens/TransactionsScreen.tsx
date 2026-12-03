@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { theme } from '../theme';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import {
   transactionService,
   GetTransactionsParams,
@@ -38,12 +39,15 @@ import { useFocusEffect } from '@react-navigation/native';
 
 interface TransactionsScreenProps {
   onNavigateToAdd?: () => void;
+  onNavigateToEdit?: (transaction: TransactionItem) => void;
 }
 
 export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
   onNavigateToAdd,
+  onNavigateToEdit,
 }) => {
   const { token, user } = useAuth();
+  const { isDark } = useSettings();
 
   // Search State
   const [searchQuery, setSearchQuery] = useState('');
@@ -116,7 +120,12 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
         );
 
         if (pageNum === 1) {
-          setTransactions(response.data || []);
+          const fresh = response.data || [];
+          setTransactions(fresh);
+          setSelectedTx((prevSelected) => {
+            if (!prevSelected) return null;
+            return fresh.find((t) => t.id === prevSelected.id) || prevSelected;
+          });
         } else {
           setTransactions((prev) => [...prev, ...(response.data || [])]);
         }
@@ -225,14 +234,19 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={[styles.safeArea, isDark && styles.safeAreaDark]}
+      edges={['top', 'left', 'right']}
+    >
       {/* Header Row */}
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Transactions</Text>
+        <Text style={[styles.headerTitle, isDark && styles.headerTitleDark]}>Transactions</Text>
         <TouchableOpacity
           style={[
             styles.filterButton,
-            filterOptions.dateRangePreset !== 'ALL' && styles.filterButtonActive,
+            isDark && styles.filterButtonDark,
+            filterOptions.dateRangePreset !== 'ALL' &&
+              (isDark ? styles.filterButtonActiveDark : styles.filterButtonActive),
           ]}
           onPress={() => setFilterModalVisible(true)}
           activeOpacity={0.7}
@@ -244,8 +258,8 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
             size={20}
             color={
               filterOptions.dateRangePreset !== 'ALL'
-                ? theme.colors.primary
-                : theme.colors.textPrimary
+                ? (isDark ? '#A5B4FC' : theme.colors.primary)
+                : (isDark ? '#F8FAFC' : theme.colors.textPrimary)
             }
           />
         </TouchableOpacity>
@@ -256,17 +270,17 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
 
       {/* Search Input Bar */}
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+        <View style={[styles.searchBar, isDark && styles.searchBarDark]}>
           <Ionicons
             name="search-outline"
             size={18}
-            color={theme.colors.textSecondary}
+            color={isDark ? '#94A3B8' : theme.colors.textSecondary}
             style={styles.searchIcon}
           />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, isDark && styles.searchInputDark]}
             placeholder="Search by title or category..."
-            placeholderTextColor={theme.colors.textMuted}
+            placeholderTextColor={isDark ? '#64748B' : theme.colors.textMuted}
             value={searchQuery}
             onChangeText={setSearchQuery}
             autoCorrect={false}
@@ -279,7 +293,7 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
               <Ionicons
                 name="close-circle"
                 size={18}
-                color={theme.colors.textMuted}
+                color={isDark ? '#94A3B8' : theme.colors.textMuted}
               />
             </TouchableOpacity>
           ) : null}
@@ -394,14 +408,14 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
             <View style={styles.groupContainer}>
               {/* Date Section Header */}
               <View style={styles.dateHeader}>
-                <Text style={styles.dateHeaderText}>{group.title}</Text>
+                <Text style={[styles.dateHeaderText, isDark && styles.dateHeaderTextDark]}>{group.title}</Text>
                 <Text style={styles.dateHeaderCount}>
                   {group.data.length} {group.data.length === 1 ? 'item' : 'items'}
                 </Text>
               </View>
 
               {/* Transactions in Group */}
-              <View style={[styles.groupCard, theme.shadows.soft]}>
+              <View style={[styles.groupCard, isDark ? styles.groupCardDark : theme.shadows.soft]}>
                 {group.data.map((tx, idx) => {
                   const isIncome = tx.type === 'INCOME';
                   const iconMeta = getCategoryIcon(tx.category, tx.type);
@@ -410,7 +424,7 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
                   return (
                     <TouchableOpacity
                       key={tx.id}
-                      style={[styles.txRow, !isLast && styles.rowBorder]}
+                      style={[styles.txRow, !isLast && (isDark ? styles.rowBorderDark : styles.rowBorder)]}
                       onPress={() => handleTransactionPress(tx)}
                       activeOpacity={0.7}
                     >
@@ -428,7 +442,7 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
                           />
                         </View>
                         <View style={styles.txDetails}>
-                          <Text style={styles.txTitle} numberOfLines={1}>
+                          <Text style={[styles.txTitle, isDark && styles.txTitleDark]} numberOfLines={1}>
                             {tx.title}
                           </Text>
                           <Text style={styles.txCategory}>
@@ -480,6 +494,10 @@ export const TransactionsScreen: React.FC<TransactionsScreenProps> = ({
         onClose={() => {
           setDetailModalVisible(false);
           setSelectedTx(null);
+        }}
+        onEdit={(tx) => {
+          setDetailModalVisible(false);
+          onNavigateToEdit?.(tx);
         }}
         onDeleted={() => {
           fetchTransactions(1);
@@ -715,5 +733,39 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 13,
     marginLeft: 4,
+  },
+  safeAreaDark: {
+    backgroundColor: '#0B0F19',
+  },
+  headerTitleDark: {
+    color: '#F8FAFC',
+  },
+  filterButtonDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  filterButtonActiveDark: {
+    backgroundColor: '#312E81',
+    borderColor: '#6366F1',
+  },
+  searchBarDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  searchInputDark: {
+    color: '#F8FAFC',
+  },
+  groupCardDark: {
+    backgroundColor: '#151C2C',
+    borderColor: '#283548',
+  },
+  rowBorderDark: {
+    borderBottomColor: '#283548',
+  },
+  txTitleDark: {
+    color: '#F8FAFC',
+  },
+  dateHeaderTextDark: {
+    color: '#94A3B8',
   },
 });

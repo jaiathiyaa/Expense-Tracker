@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../theme';
+import { theme, darkColors, lightColors } from '../theme';
+import { useSettings } from '../context/SettingsContext';
 import { HomeScreen } from '../screens/HomeScreen';
 import { TransactionsScreen } from '../screens/TransactionsScreen';
 import { InsightsScreen } from '../screens/InsightsScreen';
@@ -19,15 +20,19 @@ const EmptyComponent = () => null;
 
 export const MainTabNavigator: React.FC = () => {
   const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { isDark } = useSettings();
 
   return (
     <>
       <Tab.Navigator
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: theme.colors.primary,
-          tabBarInactiveTintColor: theme.colors.textMuted,
-          tabBarStyle: styles.tabBar,
+          tabBarActiveTintColor: isDark ? darkColors.primary : lightColors.primary,
+          tabBarInactiveTintColor: isDark ? darkColors.textMuted : lightColors.textMuted,
+          tabBarStyle: [
+            styles.tabBar,
+            isDark && styles.tabBarDark,
+          ],
           tabBarLabelStyle: styles.tabBarLabel,
         }}
       >
@@ -81,6 +86,9 @@ export const MainTabNavigator: React.FC = () => {
               onNavigateToAdd={() =>
                 rootNavigation.navigate('AddTransaction', { initialType: 'EXPENSE' })
               }
+              onNavigateToEdit={(tx) =>
+                rootNavigation.navigate('AddTransaction', { editTransaction: tx })
+              }
             />
           )}
         </Tab.Screen>
@@ -101,7 +109,7 @@ export const MainTabNavigator: React.FC = () => {
                 accessibilityRole="button"
                 accessibilityLabel="Add new transaction"
               >
-                <View style={[styles.centerAddCircle, theme.shadows.button]}>
+                <View style={[styles.centerAddCircle, isDark && styles.centerAddCircleDark, theme.shadows.button]}>
                   <Ionicons name="add" size={28} color="#FFFFFF" />
                 </View>
               </TouchableOpacity>
@@ -159,6 +167,10 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
   },
+  tabBarDark: {
+    backgroundColor: '#151C2C',
+    borderTopColor: '#283548',
+  },
   tabBarLabel: {
     fontSize: 11,
     fontWeight: '600',
@@ -179,5 +191,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 3,
     borderColor: theme.colors.surface,
+  },
+  centerAddCircleDark: {
+    backgroundColor: '#6366F1',
+    borderColor: '#0B0F19',
   },
 });

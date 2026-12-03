@@ -170,15 +170,23 @@ export const createTransaction = async (req: Request, res: Response) => {
             }
         }
 
+        let parsedDate = new Date();
+        if (date !== undefined && date !== null && date !== '') {
+            parsedDate = new Date(date);
+            if (isNaN(parsedDate.getTime())) {
+                return res.status(400).json({ error: "Invalid date format." });
+            }
+        }
+
         try {
             const newTransaction = await prisma.transaction.create({
                 data: {
                     title: title.trim(),
-                    description: description ? description.trim() : null,
+                    description: description ? String(description).trim() : null,
                     amount: numericAmount,
-                    category: category ? category.trim() : null,
+                    category: category ? String(category).trim() : null,
                     type,
-                    date: date ? new Date(date) : new Date(),
+                    date: parsedDate,
                     userId,
                     clientTxId
                 }
@@ -232,6 +240,14 @@ export const updateTransactionById = async (req : Request , res: Response) => {
                 error: "Amount must be a valid positive number."
             });
         }
+        let parsedDateUpdate: Date | undefined;
+        if (date !== undefined && date !== null && date !== '') {
+            parsedDateUpdate = new Date(date);
+            if (isNaN(parsedDateUpdate.getTime())) {
+                return res.status(400).json({ error: "Invalid date format." });
+            }
+        }
+
         const result = await prisma.transaction.updateMany({
             where: {
                 id: String(id),
@@ -239,12 +255,16 @@ export const updateTransactionById = async (req : Request , res: Response) => {
             },
             data: {
                 title: title.trim(),
-                description,
+                ...(description !== undefined && {
+                    description: description ? String(description).trim() : null
+                }),
                 amount: numericAmount,
-                category,
+                ...(category !== undefined && {
+                    category: category ? String(category).trim() : null
+                }),
                 type,
-                ...(date !== undefined && {
-                    date: new Date(date)
+                ...(parsedDateUpdate !== undefined && {
+                    date: parsedDateUpdate
                 })
             }
         });

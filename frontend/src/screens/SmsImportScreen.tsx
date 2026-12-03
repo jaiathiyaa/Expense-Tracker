@@ -28,6 +28,8 @@ import { transactionService } from '../services/transactionService';
 import { offlineTransactionService } from '../services/offlineTransactionService';
 import { EditParsedTransactionModal } from '../components/smart/EditParsedTransactionModal';
 import { getCategoryDefinition } from '../utils/categories';
+import { autoSmsService } from '../services/autoSmsService';
+import { UnconfirmedSmsRecord } from '../services/offlineStorage';
 
 const SAMPLE_TEMPLATES = [
   {
@@ -51,7 +53,7 @@ const SAMPLE_TEMPLATES = [
 export const SmsImportScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { token, user } = useAuth();
-  const { isDark, currencyInfo } = useSettings();
+  const { isDark, currencyInfo, autoSmsDetectionEnabled, smsPermissionStatus } = useSettings();
 
   const [rawText, setRawText] = useState('');
   const [isParsing, setIsParsing] = useState(false);
@@ -62,6 +64,62 @@ export const SmsImportScreen: React.FC = () => {
   const [isImporting, setIsImporting] = useState(false);
   const [importProgress, setImportProgress] = useState<{ current: number; total: number } | null>(null);
   const [importSuccessCount, setImportSuccessCount] = useState<number | null>(null);
+  const [unconfirmedList, setUnconfirmedList] = useState<UnconfirmedSmsRecord[]>([]);
+
+  // Load auto-detected unconfirmed transactions from SQLite
+  useEffect(() => {
+    const loadUnconfirmed = async () => {
+      try {
+        const items = await autoSmsService.getUnconfirmedTransactions();
+        setUnconfirmedList(items);
+      } catch (err) {
+        console.warn('Failed to load unconfirmed SMS transactions:', err);
+      }
+    };
+
+    loadUnconfirmed();
+    const unsubscribe = autoSmsService.subscribe(() => {
+      loadUnconfirmed();
+    });
+    return () => unsubscribe();
+  }, [user?.id]);
+
+  const handleReviewAutoDetected = async () => {
+    if (unconfirmedList.length === 0) return;
+
+    const converted: ParsedSmsTransaction[] = unconfirmedList.map((item) => ({
+      id: item.id,
+      rawText: item.rawText,
+      title: item.title,
+      amount: item.amount,
+      type: item.type,
+      category: item.category || (item.type === 'INCOME' ? 'Salary' : 'Food & Dining'),
+      date: item.date,
+      accountHint: item.accountHint || undefined,
+      referenceNumber: item.referenceNumber || undefined,
+      sender: item.sender || undefined,
+      confidence: item.confidence,
+      isValid: true,
+    }));
+
+    let flaggedResults = converted;
+    if (token) {
+      try {
+        const existing = await transactionService.getTransactions(token, { limit: 50 });
+        flaggedResults = flagDuplicates(converted, existing.data);
+      } catch (e) {
+        console.warn('Could not fetch existing transactions for duplicate check:', e);
+      }
+    }
+
+    setParsedItems(flaggedResults);
+    const validIds = new Set(
+      flaggedResults
+        .filter((item) => item.isValid && !item.isLikelyDuplicate)
+        .map((item) => item.id)
+    );
+    setSelectedIds(validIds);
+  };
 
   // Handle parsing user input or pasted SMS
   const handleParse = async () => {
@@ -186,6 +244,9 @@ export const SmsImportScreen: React.FC = () => {
           date: item.date,
           description: `Imported via SMS [${item.accountHint || 'Bank'}] ${item.referenceNumber ? `Ref: ${item.referenceNumber}` : ''}`.trim(),
         });
+
+        // If this item was in the unconfirmed detected list, clear it from SQLite
+        await autoSmsService.discardTransaction(item.id);
         successCount++;
       } catch (err: any) {
         console.error(`Failed to import transaction "${item.title}":`, err);
@@ -274,18 +335,60 @@ export const SmsImportScreen: React.FC = () => {
 
         {/* SECTION 1: SMS Input & Sample Buttons */}
         {parsedItems.length === 0 ? (
-          <View style={[styles.card, isDark && styles.cardDark, theme.shadows.soft]}>
-            <View style={styles.cardHeaderRow}>
-              <View style={[styles.headerIconBadge, { backgroundColor: isDark ? '#1E1B4B' : theme.colors.primaryLight }]}>
-                <Ionicons name="chatbubble-ellipses" size={20} color={theme.colors.primary} />
+          <>
+            {/* Auto-Detection Status & Unconfirmed Alert Banner */}
+            {unconfirmedList.length > 0 ? (
+              <View style={[styles.detectedBannerCard, isDark && styles.detectedBannerCardDark, theme.shadows.soft]}>
+                <View style={styles.detectedBannerHeader}>
+                  <View style={[styles.headerIconBadge, { backgroundColor: '#3B82F6' }]}>
+                    <Ionicons name="flash" size={20} color="#FFFFFF" />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.detectedBannerTitle, isDark && styles.textLight]}>
+                      {unconfirmedList.length} Incoming Transaction{unconfirmedList.length === 1 ? '' : 's'} Detected!
+                    </Text>
+                    <Text style={[styles.detectedBannerSubtitle, isDark && styles.textMutedDark]}>
+                      Automatically detected from incoming bank SMS alerts. Review before saving.
+                    </Text>
+                  </View>
+                </View>
+                <TouchableOpacity
+                  style={[styles.detectedReviewBtn, theme.shadows.button]}
+                  onPress={handleReviewAutoDetected}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.detectedReviewBtnText}>Review Detected ({unconfirmedList.length})</Text>
+                  <Ionicons name="arrow-forward" size={16} color="#FFFFFF" />
+                </TouchableOpacity>
               </View>
-              <View style={styles.headerTextGroup}>
-                <Text style={[styles.cardTitle, isDark && styles.textLight]}>Paste Transaction SMS</Text>
-                <Text style={[styles.cardSubtitle, isDark && styles.textMutedDark]}>
-                  Paste bank SMS alerts to automatically parse expenses & income
-                </Text>
-              </View>
+            ) : null}
+
+            {/* Auto Detection Status Banner */}
+            <View style={[styles.statusBanner, isDark && styles.statusBannerDark]}>
+              <Ionicons
+                name={autoSmsDetectionEnabled && smsPermissionStatus === 'granted' ? 'radio-button-on' : 'radio-button-off'}
+                size={14}
+                color={autoSmsDetectionEnabled && smsPermissionStatus === 'granted' ? '#10B981' : theme.colors.textMuted}
+              />
+              <Text style={[styles.statusBannerText, isDark && styles.textMutedDark]}>
+                {autoSmsDetectionEnabled && smsPermissionStatus === 'granted'
+                  ? 'Auto-Detection Active: Listening for new bank SMS'
+                  : 'Auto-Detection Disabled: Tap Settings to enable zero-upload SMS monitoring'}
+              </Text>
             </View>
+
+            <View style={[styles.card, isDark && styles.cardDark, theme.shadows.soft]}>
+              <View style={styles.cardHeaderRow}>
+                <View style={[styles.headerIconBadge, { backgroundColor: isDark ? '#1E1B4B' : theme.colors.primaryLight }]}>
+                  <Ionicons name="chatbubble-ellipses" size={20} color={theme.colors.primary} />
+                </View>
+                <View style={styles.headerTextGroup}>
+                  <Text style={[styles.cardTitle, isDark && styles.textLight]}>Paste Transaction SMS</Text>
+                  <Text style={[styles.cardSubtitle, isDark && styles.textMutedDark]}>
+                    Paste bank SMS alerts to manually parse expenses & income
+                  </Text>
+                </View>
+              </View>
 
             {/* Textarea */}
             <TextInput
@@ -336,7 +439,8 @@ export const SmsImportScreen: React.FC = () => {
               </Text>
             </View>
           </View>
-        ) : (
+        </>
+      ) : (
           /* SECTION 2: REVIEW PARSED TRANSACTIONS */
           <View>
             <View style={styles.reviewHeaderRow}>
@@ -1029,5 +1133,70 @@ const styles = StyleSheet.create({
   },
   textMutedDark: {
     color: '#94A3B8',
+  },
+  detectedBannerCard: {
+    backgroundColor: '#EFF6FF',
+    borderRadius: theme.borderRadius.xl,
+    padding: theme.spacing.lg,
+    borderWidth: 1.5,
+    borderColor: '#93C5FD',
+    marginBottom: theme.spacing.md,
+  },
+  detectedBannerCardDark: {
+    backgroundColor: '#1E293B',
+    borderColor: '#3B82F6',
+  },
+  detectedBannerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: theme.spacing.md,
+  },
+  detectedBannerTitle: {
+    ...theme.typography.title,
+    fontSize: 16,
+    color: '#1D4ED8',
+    fontWeight: '700',
+    marginBottom: 2,
+  },
+  detectedBannerSubtitle: {
+    ...theme.typography.caption,
+    fontSize: 12,
+    color: theme.colors.textSecondary,
+    lineHeight: 16,
+  },
+  detectedReviewBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    backgroundColor: '#2563EB',
+    borderRadius: theme.borderRadius.lg,
+    gap: 6,
+  },
+  detectedReviewBtnText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  statusBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: theme.borderRadius.md,
+    backgroundColor: '#F1F5F9',
+    marginBottom: theme.spacing.md,
+  },
+  statusBannerDark: {
+    backgroundColor: '#0F172A',
+  },
+  statusBannerText: {
+    ...theme.typography.caption,
+    fontSize: 11,
+    color: theme.colors.textSecondary,
+    flex: 1,
   },
 });

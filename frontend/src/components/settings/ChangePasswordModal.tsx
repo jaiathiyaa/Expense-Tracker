@@ -10,7 +10,8 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../theme';
+import { theme, getThemeColors } from '../../theme';
+import { useSettings } from '../../context/SettingsContext';
 import { PasswordInput } from '../PasswordInput';
 import { PrimaryButton } from '../PrimaryButton';
 import { ErrorBanner } from '../ErrorBanner';
@@ -29,6 +30,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   onSuccess,
 }) => {
   const { token } = useAuth();
+  const { isDark } = useSettings();
+  const colors = getThemeColors(isDark);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -132,20 +135,20 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           onPress={onClose}
         />
 
-        <View style={[styles.dialogCard, theme.shadows.medium]}>
+        <View style={[styles.dialogCard, theme.shadows.medium, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           {/* Header */}
           <View style={styles.header}>
             <View>
-              <Text style={styles.title}>Change Password</Text>
-              <Text style={styles.subtitle}>Protect your account with a strong password</Text>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>Change Password</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Protect your account with a strong password</Text>
             </View>
             <TouchableOpacity
               onPress={onClose}
-              style={styles.closeButton}
+              style={[styles.closeButton, { backgroundColor: colors.surfaceSubtle }]}
               accessibilityRole="button"
               accessibilityLabel="Close change password dialog"
             >
-              <Ionicons name="close" size={22} color={theme.colors.textSecondary} />
+              <Ionicons name="close" size={22} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -159,9 +162,9 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             ) : null}
 
             {successMessage ? (
-              <View style={styles.successBanner}>
-                <Ionicons name="checkmark-circle" size={18} color={theme.colors.success} />
-                <Text style={styles.successText}>{successMessage}</Text>
+              <View style={[styles.successBanner, { backgroundColor: colors.successLight, borderColor: colors.successBorder }]}>
+                <Ionicons name="checkmark-circle" size={18} color={colors.success} />
+                <Text style={[styles.successText, isDark && { color: '#A7F3D0' }]}>{successMessage}</Text>
               </View>
             ) : null}
 
@@ -208,7 +211,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
                 onPress={onClose}
                 disabled={isSubmitting}
               >
-                <Text style={styles.cancelBtnText}>Cancel</Text>
+                <Text style={[styles.cancelBtnText, { color: colors.textSecondary }]}>Cancel</Text>
               </TouchableOpacity>
 
               <PrimaryButton

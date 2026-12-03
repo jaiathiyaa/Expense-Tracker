@@ -1,5 +1,5 @@
 import { offlineStorage, generateClientTxId, PendingTransactionRecord } from './offlineStorage';
-import { transactionService, GetTransactionsParams, PaginatedTransactionsResponse } from './transactionService';
+import { transactionService, GetTransactionsParams, PaginatedTransactionsResponse, UpdateTransactionPayload } from './transactionService';
 import { TransactionItem, CreateTransactionPayload } from './dashboardService';
 import { syncService } from './syncService';
 import { ApiError } from '../api/types';
@@ -66,6 +66,7 @@ export const offlineTransactionService = {
 
       // Reconcile pending item with server response
       await offlineStorage.reconcilePendingWithServer(clientTxId, serverTx);
+      syncService.notifyDataChanged();
 
       return {
         transaction: { ...serverTx, syncStatus: 'synced' },
@@ -101,6 +102,145 @@ export const offlineTransactionService = {
         message: 'Saved locally. Will sync as soon as network is restored.',
       };
     }
+  },
+
+  /**
+   * Updates an existing transaction:
+   * - If the record is an unsynced pending offline transaction, updates the queued record in place
+   *   preserving clientTxId and createdAt.
+   * - If the record is synced on the server, calls PUT /transactions/:id, preserves id & createdAt,
+   *   updates local SQLite cache, and notifies listeners.
+   */
+  async updateTransaction(
+    token: string | null,
+    userId: string,
+    existingTx: TransactionItem,
+    payload: UpdateTransactionPayload
+  ): Promise<CreateTransactionResult> {
+    if (!userId) {
+      throw new ApiError('No active user session. Please log in again.', 401);
+    }
+
+    const pendingItems = await offlineStorage.getPendingTransactions(userId);
+    const matchingPending = pendingItems.find(
+      (p) =>
+        p.clientTxId === existingTx.id ||
+        (existingTx.clientTxId && p.clientTxId === existingTx.clientTxId)
+    );
+
+    if (matchingPending) {
+      const updatedPending: PendingTransactionRecord = {
+        ...matchingPending,
+        title: payload.title.trim(),
+        amount: payload.amount,
+        type: payload.type,
+        category: payload.category !== undefined ? payload.category || null : matchingPending.category,
+        description:
+          payload.description !== undefined
+            ? payload.description
+              ? payload.description.trim()
+              : null
+            : matchingPending.description,
+        date: payload.date || matchingPending.date,
+        status: 'pending',
+        errorMessage: null,
+      };
+
+      await offlineStorage.savePendingTransaction(updatedPending);
+
+      const isOnline = syncService.getStateSync().isOnline;
+      if (isOnline && token) {
+        try {
+          const serverTx = await transactionService.createTransaction(token, {
+            clientTxId: updatedPending.clientTxId,
+            title: updatedPending.title,
+            amount: updatedPending.amount,
+            type: updatedPending.type,
+            category: updatedPending.category || undefined,
+            description: updatedPending.description || undefined,
+            date: updatedPending.date,
+          });
+          await offlineStorage.reconcilePendingWithServer(updatedPending.clientTxId, serverTx);
+          syncService.notifyDataChanged();
+          return {
+            transaction: { ...serverTx, syncStatus: 'synced' },
+            isOffline: false,
+          };
+        } catch (err: any) {
+          if (err.status === 401) throw err;
+          // Keep updated pending record queued safely for next auto-sync
+        }
+      }
+
+      syncService.notifyDataChanged();
+      return {
+        transaction: offlineStorage.pendingToTransactionItem(updatedPending),
+        isOffline: true,
+        message: 'Updated pending offline transaction. Changes will sync when online.',
+      };
+    }
+
+    const isOnline = syncService.getStateSync().isOnline;
+    if (!isOnline || !token) {
+      throw new ApiError(
+        'Internet connection is required to edit a synced transaction. Please reconnect and try again.',
+        0
+      );
+    }
+
+    const updatedServerTx = await transactionService.updateTransaction(token, existingTx.id, {
+      title: payload.title.trim(),
+      amount: payload.amount,
+      type: payload.type,
+      category: payload.category,
+      description: payload.description,
+      date: payload.date,
+    });
+
+    const syncedTx: TransactionItem = {
+      ...updatedServerTx,
+      id: existingTx.id,
+      createdAt: updatedServerTx.createdAt || existingTx.createdAt,
+      syncStatus: 'synced',
+    };
+
+    await offlineStorage.updateCachedTransaction(syncedTx);
+    syncService.notifyDataChanged();
+
+    return {
+      transaction: syncedTx,
+      isOffline: false,
+    };
+  },
+
+  /**
+   * Deletes either a pending offline transaction or a persisted server transaction
+   * and evicts any stale cached entry.
+   */
+  async deleteTransaction(
+    token: string | null,
+    userId: string,
+    tx: TransactionItem
+  ): Promise<void> {
+    if (tx.syncStatus === 'pending' || tx.syncStatus === 'failed' || (tx.clientTxId && tx.id === tx.clientTxId)) {
+      const pendingKey = tx.clientTxId || tx.id;
+      await offlineStorage.deletePendingTransaction(pendingKey);
+      if (userId) {
+        await offlineStorage.removeCachedTransaction(userId, tx.id);
+      }
+      syncService.notifyDataChanged();
+      return;
+    }
+
+    if (!token) {
+      throw new ApiError('No active session. Please log in again.', 401);
+    }
+
+    await transactionService.deleteTransaction(token, tx.id);
+    if (userId) {
+      await offlineStorage.removeCachedTransaction(userId, tx.id);
+    }
+    syncService.notifyDataChanged();
   },
 
   /**
