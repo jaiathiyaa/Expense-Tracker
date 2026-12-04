@@ -77,6 +77,14 @@ async function getDb(): Promise<SQLite.SQLiteDatabase | null> {
 
 export const offlineStorage = {
   /**
+   * Returns initialized SQLite database handle or null when in memory fallback mode.
+   */
+  async getDatabase(): Promise<SQLite.SQLiteDatabase | null> {
+    await this.init();
+    return getDb();
+  },
+
+  /**
    * Initializes SQLite tables if running on native device
    */
   async init(): Promise<void> {
@@ -152,6 +160,24 @@ export const offlineStorage = {
         );
 
         CREATE INDEX IF NOT EXISTS idx_unconfirmed_sms_user ON unconfirmed_sms_transactions(userId, createdAt DESC);
+
+        CREATE TABLE IF NOT EXISTS app_notifications (
+          id TEXT PRIMARY KEY,
+          userId TEXT NOT NULL,
+          type TEXT NOT NULL,
+          title TEXT NOT NULL,
+          body TEXT NOT NULL,
+          createdAt TEXT NOT NULL,
+          isRead INTEGER NOT NULL DEFAULT 0,
+          isDeleted INTEGER NOT NULL DEFAULT 0,
+          relatedSmsId TEXT,
+          actionType TEXT,
+          actionPayload TEXT,
+          dedupeKey TEXT NOT NULL,
+          UNIQUE(userId, dedupeKey)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_app_notifications_user_created ON app_notifications(userId, isDeleted, createdAt DESC);
       `);
       try {
         await db.execAsync(`ALTER TABLE unconfirmed_sms_transactions ADD COLUMN receivedAt INTEGER;`);

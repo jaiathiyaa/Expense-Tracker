@@ -11,8 +11,9 @@ import { transactionService } from '../services/transactionService';
 import { nativeSmsModule, SmsPermissionStatus } from '../services/nativeSmsModule';
 import { autoSmsService } from '../services/autoSmsService';
 import { nativeExportModule } from '../services/nativeExportModule';
+import { notificationCenterService } from '../services/notificationCenterService';
 import { useAuth } from './AuthContext';
-import { Platform, Alert, Appearance } from 'react-native';
+import { Platform, Alert, Appearance, AppState } from 'react-native';
 
 interface SettingsContextType {
   currency: string;
@@ -26,6 +27,8 @@ interface SettingsContextType {
   autoSmsDetectionEnabled: boolean;
   smsPermissionStatus: SmsPermissionStatus;
   unconfirmedSmsCount: number;
+  unreadNotificationCount: number;
+  refreshNotifications: () => Promise<void>;
   toggleAutoSmsDetection: (enable: boolean) => Promise<boolean>;
   refreshSmsPermissionStatus: () => Promise<void>;
   openSmsAppSettings: () => Promise<void>;
@@ -47,6 +50,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [autoSmsDetectionEnabled, setAutoSmsDetectionEnabledState] = useState<boolean>(false);
   const [smsPermissionStatus, setSmsPermissionStatus] = useState<SmsPermissionStatus>('denied');
   const [unconfirmedSmsCount, setUnconfirmedSmsCount] = useState<number>(0);
+  const [unreadNotificationCount, setUnreadNotificationCount] = useState<number>(0);
   const [isExporting, setIsExporting] = useState<boolean>(false);
 
   const isDark =
@@ -65,10 +69,37 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     return () => subscription.remove();
   }, []);
 
+  const refreshUnreadNotifications = async () => {
+    if (user?.id) {
+      try {
+        const unread = await notificationCenterService.getUnreadCount(user.id);
+        setUnreadNotificationCount(unread);
+      } catch (err) {
+        console.warn('Failed to load unread notification count:', err);
+      }
+    } else {
+      setUnreadNotificationCount(0);
+    }
+  };
+
+  const refreshNotifications = async () => {
+    if (!user?.id) {
+      setUnreadNotificationCount(0);
+      return;
+    }
+    try {
+      await notificationCenterService.syncAll(user.id, autoSmsDetectionEnabled);
+      await refreshUnreadNotifications();
+    } catch (err) {
+      console.warn('Failed to sync Notification Center:', err);
+    }
+  };
+
   // Update AutoSmsService session whenever user or token changes
   useEffect(() => {
     autoSmsService.init(user?.id || null, token);
     refreshUnconfirmedCount();
+    refreshNotifications();
   }, [user?.id, token]);
 
   const refreshUnconfirmedCount = async () => {
@@ -84,13 +115,28 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
   };
 
-  // Subscribe to unconfirmed SMS changes from AutoSmsService
+  // Subscribe to unconfirmed SMS & notification center changes
   useEffect(() => {
-    const unsubscribe = autoSmsService.subscribe(() => {
+    const unsubscribeSms = autoSmsService.subscribe(() => {
       refreshUnconfirmedCount();
+      if (user?.id) {
+        notificationCenterService.syncPendingSmsNotifications(user.id).then(refreshUnreadNotifications).catch(() => {});
+      }
     });
-    return () => unsubscribe();
-  }, [user?.id]);
+    const unsubscribeNotif = notificationCenterService.subscribe(() => {
+      refreshUnreadNotifications();
+    });
+    const appStateSub = AppState.addEventListener('change', (state) => {
+      if (state === 'active' && user?.id) {
+        refreshNotifications();
+      }
+    });
+    return () => {
+      unsubscribeSms();
+      unsubscribeNotif();
+      appStateSub.remove();
+    };
+  }, [user?.id, autoSmsDetectionEnabled]);
 
   const refreshSmsPermissionStatus = async () => {
     const status = await nativeSmsModule.checkPermission();
@@ -242,6 +288,8 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         autoSmsDetectionEnabled,
         smsPermissionStatus,
         unconfirmedSmsCount,
+        unreadNotificationCount,
+        refreshNotifications,
         toggleAutoSmsDetection,
         refreshSmsPermissionStatus,
         openSmsAppSettings,

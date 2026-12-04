@@ -34,6 +34,7 @@ import { formatTransactionDate } from '../utils/formatters';
 import { formatLocalDateYYYYMMDD } from '../services/smsParserService';
 import { isValidDateTime } from '../utils/dateTimeHelpers';
 import { nativeSmsModule } from '../services/nativeSmsModule';
+import { notificationCenterService } from '../services/notificationCenterService';
 
 const SAMPLE_TEMPLATES = [
   {
@@ -294,8 +295,11 @@ export const SmsImportScreen: React.FC = () => {
           description: `Imported via SMS [${item.accountHint || 'Bank'}] ${item.referenceNumber ? `Ref: ${item.referenceNumber}` : ''}`.trim(),
         });
 
-        // If this item was in the unconfirmed detected list, clear it from SQLite
+        // If this item was in the unconfirmed detected list, clear it from SQLite and mark notification read
         await autoSmsService.discardTransaction(item.id);
+        if (activeUserId) {
+          await notificationCenterService.markSmsNotificationRead(activeUserId, item.id);
+        }
         successCount++;
       } catch (err: any) {
         console.error(`Failed to import transaction "${item.title}":`, err);

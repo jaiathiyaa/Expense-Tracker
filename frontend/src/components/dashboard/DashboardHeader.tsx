@@ -5,20 +5,31 @@ import { theme, getThemeColors } from '../../theme';
 import { useSettings } from '../../context/SettingsContext';
 import { getTimeOfDayGreeting } from '../../utils/formatters';
 
+export function formatUnreadBadgeCount(count?: number): string | null {
+  if (!count || count <= 0) return null;
+  if (count > 99) return '99+';
+  return String(Math.floor(count));
+}
+
 interface DashboardHeaderProps {
   userName?: string;
   onProfilePress?: () => void;
   onAssistantPress?: () => void;
+  onNotificationsPress?: () => void;
+  unreadCount?: number;
 }
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   userName = 'Friend',
   onProfilePress,
   onAssistantPress,
+  onNotificationsPress,
+  unreadCount = 0,
 }) => {
   const { isDark } = useSettings();
   const colors = getThemeColors(isDark);
   const { greeting, emoji } = getTimeOfDayGreeting();
+  const badgeText = formatUnreadBadgeCount(unreadCount);
 
   const handleAssistant = () => {
     if (onAssistantPress) {
@@ -54,9 +65,30 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Open AI Assistant"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
         >
           <Ionicons name="sparkles" size={18} color={colors.primary} />
+        </TouchableOpacity>
+
+        {/* Notification Center Bell Button */}
+        <TouchableOpacity
+          style={[styles.iconButton, styles.bellButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={onNotificationsPress}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel={
+            badgeText
+              ? `Open Notification Center, ${badgeText} unread notifications`
+              : 'Open Notification Center'
+          }
+          hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+        >
+          <Ionicons name="notifications-outline" size={20} color={colors.primary} />
+          {badgeText ? (
+            <View style={[styles.badgePill, { borderColor: colors.background }]}>
+              <Text style={styles.badgeText}>{badgeText}</Text>
+            </View>
+          ) : null}
         </TouchableOpacity>
 
         {/* Profile Avatar Button */}
@@ -110,9 +142,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: theme.colors.surface,
     borderWidth: 1,
     borderColor: theme.colors.border,
@@ -121,10 +153,32 @@ const styles = StyleSheet.create({
     marginRight: theme.spacing.sm,
     ...theme.shadows.soft,
   },
+  bellButton: {
+    position: 'relative',
+  },
+  badgePill: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
+    backgroundColor: '#5B5FEF',
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 9.5,
+    fontWeight: '800',
+    lineHeight: 11,
+  },
   avatarButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: theme.colors.primaryLight,
     borderWidth: 2,
     borderColor: theme.colors.primary,

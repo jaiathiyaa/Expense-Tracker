@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Phase 22 Integration Tests: Notification Center + SMS Sync -> Review -> Confirm -> PostgreSQL" time="0.473279" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-04T14:29:55.599Z" hostname="sandbox">
+		<testcase name="IT-P22-001: Dismissed Android tray SMS still appears in Notification Center, dismissing read-state never auto-creates DB transaction, and confirming via Review creates exact PostgreSQL record" time="0.471316" classname="Phase 22 Integration Tests: Notification Center + SMS Sync -> Review -> Confirm -> PostgreSQL" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase22NotificationCenter.integration.test.ts"/>
+	</testsuite>
+	<!-- tests 1 -->
+	<!-- suites 1 -->
+	<!-- pass 1 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 630.632451 -->
+</testsuites>

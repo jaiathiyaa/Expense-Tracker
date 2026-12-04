@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.expensetracker.app.Phase21BackgroundQueueTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T14:16:23.324Z" hostname="kali" time="0.045">
+  <properties/>
+  <testcase name="WorkManager retry increments retryCount up to MAX_RETRY_ATTEMPTS and avoids infinite retries" classname="com.expensetracker.app.Phase21BackgroundQueueTest" time="0.009"/>
+  <testcase name="processes pending debit and credit SMS when React Native runtime is dead and marks NOTIFIED" classname="com.expensetracker.app.Phase21BackgroundQueueTest" time="0.017"/>
+  <testcase name="reboot recovery re-surfaces wiped notifications without duplicating still-visible notifications" classname="com.expensetracker.app.Phase21BackgroundQueueTest" time="0.013"/>
+  <testcase name="detection disabled skips all background queue processing cleanly" classname="com.expensetracker.app.Phase21BackgroundQueueTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

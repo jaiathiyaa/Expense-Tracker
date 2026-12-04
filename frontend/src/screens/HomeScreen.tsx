@@ -48,6 +48,7 @@ interface HomeScreenProps {
   onNavigateToVoiceEntry?: () => void;
   onNavigateToSmartFeatures?: () => void;
   onNavigateToAiAssistant?: () => void;
+  onNavigateToNotifications?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -58,11 +59,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onNavigateToAddIncome,
   onNavigateToSmsImport,
   onNavigateToVoiceEntry,
-  onNavigateToSmartFeatures,
   onNavigateToAiAssistant,
+  onNavigateToNotifications,
 }) => {
   const { user, token, logout } = useAuth();
-  const { isDark } = useSettings();
+  const { isDark, unreadNotificationCount, refreshNotifications } = useSettings();
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -224,6 +225,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   useFocusEffect(
     useCallback(() => {
       fetchDashboardData(false);
+      refreshNotifications();
     }, [fetchDashboardData])
   );
 
@@ -264,6 +266,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         <DashboardHeader
           userName={user?.name}
           onProfilePress={onNavigateToProfile}
+          onAssistantPress={onNavigateToAiAssistant}
+          onNotificationsPress={onNavigateToNotifications}
+          unreadCount={unreadNotificationCount}
         />
 
         {/* Offline Sync Banner */}
@@ -291,41 +296,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           balance={summary.balance}
         />
 
-        {/* Section C: Quick Actions Row */}
+        {/* Quick Actions Row */}
         <QuickActions
           onAddExpense={() => onNavigateToAddExpense?.()}
           onAddIncome={() => onNavigateToAddIncome?.()}
           onScanSMS={() => onNavigateToSmsImport?.()}
           onVoiceEntry={() => onNavigateToVoiceEntry?.()}
         />
-
-        {/* Smart Features Banner */}
-        <TouchableOpacity
-          style={[
-            styles.smartBanner,
-            isDark ? styles.smartBannerDark : theme.shadows.soft,
-          ]}
-          onPress={() => onNavigateToSmartFeatures?.()}
-          activeOpacity={0.8}
-          accessibilityRole="button"
-          accessibilityLabel="Open Smart Features and SMS Import"
-        >
-          <View style={styles.smartBannerLeft}>
-            <View style={[styles.smartIconPill, isDark && { backgroundColor: '#1E1B4B' }]}>
-              <Ionicons name="sparkles" size={16} color={theme.colors.primary} />
-            </View>
-            <View style={styles.smartBannerTextGroup}>
-              <View style={styles.smartBannerTitleRow}>
-                <Text style={[styles.smartBannerTitle, isDark && styles.smartBannerTitleDark]}>Smart Tools & SMS Import</Text>
-                <View style={styles.smartNewPill}>
-                  <Text style={styles.smartNewPillText}>PHASE 7</Text>
-                </View>
-              </View>
-              <Text style={[styles.smartBannerSub, isDark && styles.smartBannerSubDark]}>Auto-detect expenses from bank alerts</Text>
-            </View>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color={theme.colors.primary} />
-        </TouchableOpacity>
 
         {/* AI Expense Assistant Banner */}
         <TouchableOpacity
@@ -457,19 +434,6 @@ const styles = StyleSheet.create({
     ...theme.typography.bodyBold,
     color: theme.colors.textPrimary,
     fontSize: 14,
-  },
-  smartNewPill: {
-    backgroundColor: theme.colors.primaryLight,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginLeft: 6,
-  },
-  smartNewPillText: {
-    color: theme.colors.primary,
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 0.5,
   },
   smartBannerSub: {
     ...theme.typography.caption,

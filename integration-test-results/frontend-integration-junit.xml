@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" time="3.201762" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-04T12:58:55.110Z" hostname="sandbox">
-		<testcase name="IT-FE-001: Frontend authService, transactionService, dashboardService, insightsService &amp; assistantService integrate cleanly with live backend" time="1.588993" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
-		<testcase name="IT-FE-002: Complete Offline-First workflow (online login -> offline create/edit/delete -> reconnect -> sync -> idempotency -> restart persistence)" time="0.454439" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
-		<testcase name="IT-FE-003: SMS detection pipeline (native buffer -> parser -> unconfirmed -> confirm -> PostgreSQL + dedupe)" time="0.393683" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
-		<testcase name="IT-FE-004: Voice recognition bridge -> parser -> backend persistence and error handling" time="0.377519" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
-		<testcase name="IT-FE-005: End-to-end CSV export retrieves live DB records, writes accessible CSV file, and validates contents" time="0.374339" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
-		<testcase name="IT-FE-006: Theme persistence across settingsStorage reload and global theme application" time="0.005026" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+	<testsuite name="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" time="3.061522" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-04T14:35:15.563Z" hostname="sandbox">
+		<testcase name="IT-FE-001: Frontend authService, transactionService, dashboardService, insightsService &amp; assistantService integrate cleanly with live backend" time="1.482112" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+		<testcase name="IT-FE-002: Complete Offline-First workflow (online login -> offline create/edit/delete -> reconnect -> sync -> idempotency -> restart persistence)" time="0.430424" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+		<testcase name="IT-FE-003: SMS detection pipeline (native buffer -> parser -> unconfirmed -> confirm -> PostgreSQL + dedupe)" time="0.392771" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+		<testcase name="IT-FE-004: Voice recognition bridge -> parser -> backend persistence and error handling" time="0.373360" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+		<testcase name="IT-FE-005: End-to-end CSV export retrieves live DB records, writes accessible CSV file, and validates contents" time="0.375611" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
+		<testcase name="IT-FE-006: Theme persistence across settingsStorage reload and global theme application" time="0.003142" classname="IT-FE: Frontend Services &lt;-> Express Backend &lt;-> PostgreSQL Integration" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts"/>
 	</testsuite>
 	<!-- tests 6 -->
 	<!-- suites 1 -->
@@ -15,5 +15,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 3535.48094 -->
+	<!-- duration_ms 3247.254553 -->
 </testsuites>

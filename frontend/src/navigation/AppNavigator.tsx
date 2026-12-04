@@ -11,6 +11,7 @@ import { SettingsScreen } from '../screens/SettingsScreen';
 import { SmartFeaturesScreen } from '../screens/SmartFeaturesScreen';
 import { SmsImportScreen } from '../screens/SmsImportScreen';
 import { SmsReliabilityScreen } from '../screens/SmsReliabilityScreen';
+import { NotificationCenterScreen } from '../screens/NotificationCenterScreen';
 import { VoiceEntryScreen } from '../screens/VoiceEntryScreen';
 import { AiAssistantScreen } from '../screens/AiAssistantScreen';
 import { MainTabNavigator } from './MainTabNavigator';
@@ -81,6 +82,13 @@ export const AppNavigator: React.FC = () => {
           <Stack.Screen
             name="SmsReliability"
             component={SmsReliabilityScreen}
+            options={{
+              animation: 'slide_from_right',
+            }}
+          />
+          <Stack.Screen
+            name="NotificationCenter"
+            component={NotificationCenterScreen}
             options={{
               animation: 'slide_from_right',
             }}

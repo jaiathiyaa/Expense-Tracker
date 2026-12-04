@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:48.262Z",
+  "generatedAt": "2026-12-04T14:35:52.618Z",
   "summary": {
     "tests": 1,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 945.939366
+    "duration_ms": 859.192047
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3811,
+      "totalLineCount": 3837,
       "totalBranchCount": 401,
-      "totalFunctionCount": 259,
-      "coveredLineCount": 2649,
+      "totalFunctionCount": 260,
+      "coveredLineCount": 2647,
       "coveredBranchCount": 226,
       "coveredFunctionCount": 162,
-      "coveredLinePercent": 69.5093151403831,
+      "coveredLinePercent": 68.98618712535836,
       "coveredBranchPercent": 56.35910224438903,
-      "coveredFunctionPercent": 62.54826254826254
+      "coveredFunctionPercent": 62.30769230769231
     },
     "files": [
       {
@@ -110,15 +110,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 755,
-        "coveredLineCount": 385,
-        "coveredLinePercent": 50.993377483443716,
+        "totalLineCount": 781,
+        "coveredLineCount": 383,
+        "coveredLinePercent": 49.039692701664535,
         "totalBranchCount": 64,
         "coveredBranchCount": 30,
         "coveredBranchPercent": 46.875,
-        "totalFunctionCount": 39,
+        "totalFunctionCount": 40,
         "coveredFunctionCount": 23,
-        "coveredFunctionPercent": 58.97435897435898
+        "coveredFunctionPercent": 57.49999999999999
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -200,7 +200,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase20CreditSms.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 510.919943,
+      "duration_ms": 548.487515,
       "nesting": 1
     }
   ]

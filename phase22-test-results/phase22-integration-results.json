@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-04T14:29:56.133Z",
+  "summary": {
+    "tests": 1,
+    "failed": 0,
+    "passed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 630.632451
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 4285,
+      "totalBranchCount": 426,
+      "totalFunctionCount": 272,
+      "coveredLineCount": 2853,
+      "coveredBranchCount": 242,
+      "coveredFunctionCount": 172,
+      "coveredLinePercent": 66.5810968494749,
+      "coveredBranchPercent": 56.8075117370892,
+      "coveredFunctionPercent": 63.23529411764706
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/config.ts",
+        "totalLineCount": 42,
+        "coveredLineCount": 39,
+        "coveredLinePercent": 92.85714285714286,
+        "totalBranchCount": 13,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 92.3076923076923,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 7,
+        "coveredFunctionPercent": 70
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/types.ts",
+        "totalLineCount": 77,
+        "coveredLineCount": 71,
+        "coveredLinePercent": 92.20779220779221,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 70,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 60
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/authService.ts",
+        "totalLineCount": 145,
+        "coveredLineCount": 105,
+        "coveredLinePercent": 72.41379310344827,
+        "totalBranchCount": 16,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 68.75,
+        "totalFunctionCount": 15,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 66.66666666666666
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
+        "totalLineCount": 290,
+        "coveredLineCount": 234,
+        "coveredLinePercent": 80.6896551724138,
+        "totalBranchCount": 55,
+        "coveredBranchCount": 25,
+        "coveredBranchPercent": 45.45454545454545,
+        "totalFunctionCount": 26,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 73.07692307692307
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/dashboardService.ts",
+        "totalLineCount": 221,
+        "coveredLineCount": 162,
+        "coveredLinePercent": 73.30316742081448,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 66.66666666666666,
+        "totalFunctionCount": 16,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 56.25
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 191,
+        "coveredLinePercent": 56.50887573964497,
+        "totalBranchCount": 20,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 55.00000000000001,
+        "totalFunctionCount": 28,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 35.714285714285715
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterRepository.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 213,
+        "coveredLinePercent": 63.01775147928994,
+        "totalBranchCount": 41,
+        "coveredBranchCount": 22,
+        "coveredBranchPercent": 53.65853658536586,
+        "totalFunctionCount": 21,
+        "coveredFunctionCount": 15,
+        "coveredFunctionPercent": 71.42857142857143
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterService.ts",
+        "totalLineCount": 305,
+        "coveredLineCount": 182,
+        "coveredLinePercent": 59.67213114754099,
+        "totalBranchCount": 35,
+        "coveredBranchCount": 25,
+        "coveredBranchPercent": 71.42857142857143,
+        "totalFunctionCount": 24,
+        "coveredFunctionCount": 15,
+        "coveredFunctionPercent": 62.5
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
+        "totalLineCount": 781,
+        "coveredLineCount": 385,
+        "coveredLinePercent": 49.29577464788733,
+        "totalBranchCount": 63,
+        "coveredBranchCount": 30,
+        "coveredBranchPercent": 47.61904761904761,
+        "totalFunctionCount": 40,
+        "coveredFunctionCount": 23,
+        "coveredFunctionPercent": 57.49999999999999
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
+        "totalLineCount": 342,
+        "coveredLineCount": 161,
+        "coveredLinePercent": 47.07602339181287,
+        "totalBranchCount": 16,
+        "coveredBranchCount": 8,
+        "coveredBranchPercent": 50,
+        "totalFunctionCount": 11,
+        "coveredFunctionCount": 7,
+        "coveredFunctionPercent": 63.63636363636363
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
+        "totalLineCount": 800,
+        "coveredLineCount": 651,
+        "coveredLinePercent": 81.375,
+        "totalBranchCount": 66,
+        "coveredBranchCount": 32,
+        "coveredBranchPercent": 48.484848484848484,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 14,
+        "coveredFunctionPercent": 63.63636363636363
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
+        "totalLineCount": 270,
+        "coveredLineCount": 177,
+        "coveredLinePercent": 65.55555555555556,
+        "totalBranchCount": 40,
+        "coveredBranchCount": 27,
+        "coveredBranchPercent": 67.5,
+        "totalFunctionCount": 25,
+        "coveredFunctionCount": 20,
+        "coveredFunctionPercent": 80
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/transactionService.ts",
+        "totalLineCount": 177,
+        "coveredLineCount": 136,
+        "coveredLinePercent": 76.8361581920904,
+        "totalBranchCount": 24,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 45.83333333333333,
+        "totalFunctionCount": 14,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 71.42857142857143
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/categories.ts",
+        "totalLineCount": 159,
+        "coveredLineCount": 146,
+        "coveredLinePercent": 91.82389937106919,
+        "totalBranchCount": 12,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 91.66666666666666,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 7,
+        "coveredFunctionPercent": 70
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "IT-P22-001: Dismissed Android tray SMS still appears in Notification Center, dismissing read-state never auto-creates DB transaction, and confirming via Review creates exact PostgreSQL record",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase22NotificationCenter.integration.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 471.316062,
+      "nesting": 1
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-12-04T14:29:52.594Z",
+  "summary": {
+    "tests": 5,
+    "failed": 0,
+    "passed": 5,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 395.639648
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 4114,
+      "totalBranchCount": 411,
+      "totalFunctionCount": 267,
+      "coveredLineCount": 2765,
+      "coveredBranchCount": 254,
+      "coveredFunctionCount": 161,
+      "coveredLinePercent": 67.20952843947497,
+      "coveredBranchPercent": 61.80048661800487,
+      "coveredFunctionPercent": 60.2996254681648
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/config.ts",
+        "totalLineCount": 42,
+        "coveredLineCount": 37,
+        "coveredLinePercent": 88.09523809523809,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 90,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/types.ts",
+        "totalLineCount": 77,
+        "coveredLineCount": 71,
+        "coveredLinePercent": 92.20779220779221,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 70,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 60
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/navigation/navigationRef.ts",
+        "totalLineCount": 5,
+        "coveredLineCount": 5,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 7,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 6,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
+        "totalLineCount": 290,
+        "coveredLineCount": 213,
+        "coveredLinePercent": 73.44827586206897,
+        "totalBranchCount": 42,
+        "coveredBranchCount": 23,
+        "coveredBranchPercent": 54.761904761904766,
+        "totalFunctionCount": 24,
+        "coveredFunctionCount": 17,
+        "coveredFunctionPercent": 70.83333333333334
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 191,
+        "coveredLinePercent": 56.50887573964497,
+        "totalBranchCount": 20,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 55.00000000000001,
+        "totalFunctionCount": 28,
+        "coveredFunctionCount": 10,
+        "coveredFunctionPercent": 35.714285714285715
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterRepository.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 286,
+        "coveredLinePercent": 84.61538461538461,
+        "totalBranchCount": 72,
+        "coveredBranchCount": 45,
+        "coveredBranchPercent": 62.5,
+        "totalFunctionCount": 21,
+        "coveredFunctionCount": 20,
+        "coveredFunctionPercent": 95.23809523809523
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterService.ts",
+        "totalLineCount": 305,
+        "coveredLineCount": 284,
+        "coveredLinePercent": 93.11475409836065,
+        "totalBranchCount": 49,
+        "coveredBranchCount": 35,
+        "coveredBranchPercent": 71.42857142857143,
+        "totalFunctionCount": 25,
+        "coveredFunctionCount": 21,
+        "coveredFunctionPercent": 84
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
+        "totalLineCount": 781,
+        "coveredLineCount": 356,
+        "coveredLinePercent": 45.58258642765685,
+        "totalBranchCount": 51,
+        "coveredBranchCount": 29,
+        "coveredBranchPercent": 56.86274509803921,
+        "totalFunctionCount": 36,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 52.77777777777778
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
+        "totalLineCount": 342,
+        "coveredLineCount": 128,
+        "coveredLinePercent": 37.42690058479532,
+        "totalBranchCount": 7,
+        "coveredBranchCount": 5,
+        "coveredBranchPercent": 71.42857142857143,
+        "totalFunctionCount": 11,
+        "coveredFunctionCount": 4,
+        "coveredFunctionPercent": 36.36363636363637
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsNotificationNavService.ts",
+        "totalLineCount": 190,
+        "coveredLineCount": 158,
+        "coveredLinePercent": 83.15789473684211,
+        "totalBranchCount": 33,
+        "coveredBranchCount": 16,
+        "coveredBranchPercent": 48.484848484848484,
+        "totalFunctionCount": 27,
+        "coveredFunctionCount": 13,
+        "coveredFunctionPercent": 48.148148148148145
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
+        "totalLineCount": 800,
+        "coveredLineCount": 654,
+        "coveredLinePercent": 81.75,
+        "totalBranchCount": 68,
+        "coveredBranchCount": 34,
+        "coveredBranchPercent": 50,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 72.72727272727273
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
+        "totalLineCount": 270,
+        "coveredLineCount": 141,
+        "coveredLinePercent": 52.22222222222223,
+        "totalBranchCount": 22,
+        "coveredBranchCount": 16,
+        "coveredBranchPercent": 72.72727272727273,
+        "totalFunctionCount": 24,
+        "coveredFunctionCount": 12,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/transactionService.ts",
+        "totalLineCount": 177,
+        "coveredLineCount": 95,
+        "coveredLinePercent": 53.672316384180796,
+        "totalBranchCount": 8,
+        "coveredBranchCount": 6,
+        "coveredBranchPercent": 75,
+        "totalFunctionCount": 13,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 38.46153846153847
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/categories.ts",
+        "totalLineCount": 159,
+        "coveredLineCount": 146,
+        "coveredLinePercent": 91.82389937106919,
+        "totalBranchCount": 12,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 91.66666666666666,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 7,
+        "coveredFunctionPercent": 70
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "UT-P22-001: HomeScreen removes Smart Tools & SMS Import card and DashboardHeader exposes Notification Bell with 1-99 / 99+ unread badge rules",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.193805,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P22-003: Syncs both Debit and Credit SMS alerts into Notification Center, handles mark-read/mark-all/delete/clear-all, and keeps SMS drafts independent",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 19.851677,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P22-004: Permission summary accurately reflects restricted MIUI/battery state and resolves stale PERMISSION alerts once fixed",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.667814,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P22-002: Persists notifications in SQLite across simulated restarts and enforces dedupeKey uniqueness",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.616733,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P22-005: Cold-start & warm-start notification tap routing remains intact alongside Notification Center",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.041956,
+      "nesting": 1
+    }
+  ]
+}

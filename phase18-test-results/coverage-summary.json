@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T12:59:36.825Z",
+  "generatedAt": "2026-12-04T14:35:43.698Z",
   "frontendBugFixUnitCoverage": {
-    "totalLineCount": 3569,
+    "totalLineCount": 3595,
     "totalBranchCount": 423,
-    "totalFunctionCount": 244,
-    "coveredLineCount": 2480,
+    "totalFunctionCount": 245,
+    "coveredLineCount": 2482,
     "coveredBranchCount": 283,
     "coveredFunctionCount": 176,
-    "coveredLinePercent": 69.48725133090502,
+    "coveredLinePercent": 69.04033379694019,
     "coveredBranchPercent": 66.903073286052,
-    "coveredFunctionPercent": 72.1311475409836
+    "coveredFunctionPercent": 71.83673469387755
   },
   "backendBugFixUnitCoverage": {
     "totalLineCount": 917,
@@ -23,14 +23,14 @@
     "coveredFunctionPercent": 38.46153846153847
   },
   "phase18IntegrationCoverage": {
-    "totalLineCount": 3237,
+    "totalLineCount": 3263,
     "totalBranchCount": 349,
-    "totalFunctionCount": 226,
-    "coveredLineCount": 2265,
+    "totalFunctionCount": 227,
+    "coveredLineCount": 2260,
     "coveredBranchCount": 215,
     "coveredFunctionCount": 162,
-    "coveredLinePercent": 69.97219647822057,
+    "coveredLinePercent": 69.2614158749617,
     "coveredBranchPercent": 61.60458452722063,
-    "coveredFunctionPercent": 71.68141592920354
+    "coveredFunctionPercent": 71.36563876651982
   }
 }

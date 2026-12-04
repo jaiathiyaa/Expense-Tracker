@@ -1,5 +1,5 @@
 === Phase 16 Integration Testing Orchestrator ===
-Timestamp: 2026-12-04T12:58:01.608Z
+Timestamp: 2026-12-04T14:34:30.534Z
 Target DB: 127.0.0.1:55432/expense_tracker_test (isolated test cluster)
 Isolated PostgreSQL 18 test instance started on 127.0.0.1:55432.
 Prisma migrations verified/applied on expense_tracker_test.
@@ -7,13 +7,13 @@ Prisma migrations verified/applied on expense_tracker_test.
 --- Running Backend Integration Tests ---
 ◇ injected env (0) from .env
 ▶ IT-AI: AI Financial Assistant API + PostgreSQL Integration
-  ✔ IT-AI-001: Rejects unauthenticated /api/assistant/chat and /api/assistant/reset with 401 (883.559378ms)
-[AssistantLLM] Provider call failed in 403ms (Connection error.). Falling back to rule-based parser.
-[AssistantLLM] Grounded phrasing call failed in 414ms (Connection error.). Using deterministic template.
-  ✔ IT-AI-002: Missing OpenAI key triggers deterministic regex fallback backed by real PostgreSQL totals (1615.355088ms)
+  ✔ IT-AI-001: Rejects unauthenticated /api/assistant/chat and /api/assistant/reset with 401 (801.94342ms)
+[AssistantLLM] Provider call failed in 457ms (Connection error.). Falling back to rule-based parser.
+[AssistantLLM] Grounded phrasing call failed in 410ms (Connection error.). Using deterministic template.
+  ✔ IT-AI-002: Missing OpenAI key triggers deterministic regex fallback backed by real PostgreSQL totals (1634.219299ms)
 [GroundedGuard] Critical number 1200 missing from phrased text.
 [AssistantLLM] Phrased text failed grounding verification. Falling back to deterministic template.
-  ✔ IT-AI-003: Mocked LLM intent extraction uses PostgreSQL totals and rejects hallucinated phrasing (764.932039ms)
+  ✔ IT-AI-003: Mocked LLM intent extraction uses PostgreSQL totals and rejects hallucinated phrasing (741.848357ms)
 [AssistantLLM] Provider call failed in 0ms (Unexpected token 'Y', "You spent "... is not valid JSON). Falling back to rule-based parser.
 [GroundedGuard] Critical number 250 missing from phrased text.
 [AssistantLLM] Phrased text failed grounding verification. Falling back to deterministic template.
@@ -21,53 +21,53 @@ Prisma migrations verified/applied on expense_tracker_test.
 [GroundedGuard] Critical number 250 missing from phrased text.
 [AssistantLLM] Phrased text failed grounding verification. Falling back to deterministic template.
 [AssistantLLM] Provider call failed in 0ms (Unexpected token 'Y', "You spent "... is not valid JSON). Falling back to rule-based parser.
-  ✔ IT-AI-004: Conversation context persists across follow-up turns and clears on /api/assistant/reset (739.176185ms)
-  ✔ IT-AI-005: Rejects empty and >500-char assistant messages with 400 (724.708627ms)
-✔ IT-AI: AI Financial Assistant API + PostgreSQL Integration (5629.973814ms)
+  ✔ IT-AI-004: Conversation context persists across follow-up turns and clears on /api/assistant/reset (730.19582ms)
+  ✔ IT-AI-005: Rejects empty and >500-char assistant messages with 400 (726.824778ms)
+✔ IT-AI: AI Financial Assistant API + PostgreSQL Integration (5371.583794ms)
 ◇ injected env (0) from .env
 ▶ IT-AUTH: Authentication and Authorization Integration
-  ✔ IT-AUTH-001: Register persists bcrypt-hashed password in PostgreSQL and normalizes email (243.628784ms)
-  ✔ IT-AUTH-002: Duplicate email registration returns 409 Conflict regardless of casing (195.459667ms)
-  ✔ IT-AUTH-003: Login issues valid JWT and authenticates GET /api/auth/me (378.36239ms)
-  ✔ IT-AUTH-004: Invalid credentials return 401 without issuing a token (367.238678ms)
-  ✔ IT-AUTH-005: Expired, invalid, and missing JWT tokens are rejected with 401 (5.981859ms)
-  ✔ IT-AUTH-006: Profile update, password change, and account deletion work end-to-end in PostgreSQL (1285.185409ms)
-  ✔ IT-AUTH-007: User A cannot view, update, or delete User B profile or transactions (747.257936ms)
-✔ IT-AUTH: Authentication and Authorization Integration (4436.031378ms)
+  ✔ IT-AUTH-001: Register persists bcrypt-hashed password in PostgreSQL and normalizes email (247.015517ms)
+  ✔ IT-AUTH-002: Duplicate email registration returns 409 Conflict regardless of casing (196.744198ms)
+  ✔ IT-AUTH-003: Login issues valid JWT and authenticates GET /api/auth/me (385.600661ms)
+  ✔ IT-AUTH-004: Invalid credentials return 401 without issuing a token (380.052202ms)
+  ✔ IT-AUTH-005: Expired, invalid, and missing JWT tokens are rejected with 401 (7.164762ms)
+  ✔ IT-AUTH-006: Profile update, password change, and account deletion work end-to-end in PostgreSQL (1308.582572ms)
+  ✔ IT-AUTH-007: User A cannot view, update, or delete User B profile or transactions (750.450795ms)
+✔ IT-AUTH: Authentication and Authorization Integration (4112.630587ms)
 ◇ injected env (0) from .env
 ▶ IT-DASH: Dashboard and Insights PostgreSQL Aggregation Integration
-  ✔ IT-DASH-001: Empty DB state returns zero summary, empty categories, 6 zeroed months, and zero analytics (478.409192ms)
-  ✔ IT-DASH-002: Summary, category breakdown, and monthly summary reflect persisted DB records deterministically (399.080231ms)
-  ✔ IT-DASH-003: /api/dashboard/analytics computes date-filtered spending, previous period delta, timeSeries, and topMerchants (397.197536ms)
-✔ IT-DASH: Dashboard and Insights PostgreSQL Aggregation Integration (2581.206203ms)
+  ✔ IT-DASH-001: Empty DB state returns zero summary, empty categories, 6 zeroed months, and zero analytics (470.526591ms)
+  ✔ IT-DASH-002: Summary, category breakdown, and monthly summary reflect persisted DB records deterministically (384.574785ms)
+  ✔ IT-DASH-003: /api/dashboard/analytics computes date-filtered spending, previous period delta, timeSeries, and topMerchants (379.068196ms)
+✔ IT-DASH: Dashboard and Insights PostgreSQL Aggregation Integration (2228.155331ms)
 ◇ injected env (0) from .env
 ▶ IT-DB: Environment and PostgreSQL Database Integration
-  ✔ IT-DB-001: GET /api/health connects to real PostgreSQL test DB and returns 200 healthy (54.332178ms)
-  ✔ IT-DB-002: Prisma migrations applied and CRUD works on User & Transaction tables (5.842132ms)
-  ✔ IT-DB-003: PostgreSQL foreign key constraint rejects Transaction with nonexistent userId (38.422177ms)
-  ✔ IT-DB-004: PostgreSQL unique constraints reject duplicate email and duplicate (userId, clientTxId) (6.301581ms)
-  ✔ IT-DB-005: Deleting User cascades and removes associated Transaction rows in PostgreSQL (6.157645ms)
-  ✔ IT-DB-006: Transactions persist across backend server restart (432.519956ms)
-  ✔ IT-DB-007: Database failure on /api/health returns 503 without leaking connection strings (3.419079ms)
-✔ IT-DB: Environment and PostgreSQL Database Integration (1844.645141ms)
+  ✔ IT-DB-001: GET /api/health connects to real PostgreSQL test DB and returns 200 healthy (36.742426ms)
+  ✔ IT-DB-002: Prisma migrations applied and CRUD works on User & Transaction tables (5.66266ms)
+  ✔ IT-DB-003: PostgreSQL foreign key constraint rejects Transaction with nonexistent userId (31.237076ms)
+  ✔ IT-DB-004: PostgreSQL unique constraints reject duplicate email and duplicate (userId, clientTxId) (5.654058ms)
+  ✔ IT-DB-005: Deleting User cascades and removes associated Transaction rows in PostgreSQL (4.853516ms)
+  ✔ IT-DB-006: Transactions persist across backend server restart (390.782938ms)
+  ✔ IT-DB-007: Database failure on /api/health returns 503 without leaking connection strings (2.317935ms)
+✔ IT-DB: Environment and PostgreSQL Database Integration (1492.953668ms)
 ◇ injected env (0) from .env
 ▶ IT-SEC-EXP: CSV Export & Security Integration
-  ✔ IT-EXP-001: GET /api/transactions/export generates RFC-4180 CSV with formula-injection neutralization from PostgreSQL (486.408969ms)
-  ✔ IT-EXP-002: GET /api/transactions/export returns header-only CSV when user has 0 transactions (449.531626ms)
-  ✔ IT-SEC-001: Auth endpoints never return password hashes in API responses (801.15388ms)
-  ✔ IT-SEC-002: All protected endpoints reject unauthenticated access with 401 (390.004134ms)
-  ✔ IT-SEC-003: SQL injection payloads in transaction fields are safely parameterized by Prisma (392.60058ms)
-  ✔ IT-SEC-004: Login rate limiter blocks excessive brute-force attempts with 429 (2293.913611ms)
-✔ IT-SEC-EXP: CSV Export & Security Integration (6158.335281ms)
+  ✔ IT-EXP-001: GET /api/transactions/export generates RFC-4180 CSV with formula-injection neutralization from PostgreSQL (553.483004ms)
+  ✔ IT-EXP-002: GET /api/transactions/export returns header-only CSV when user has 0 transactions (403.977208ms)
+  ✔ IT-SEC-001: Auth endpoints never return password hashes in API responses (726.486545ms)
+  ✔ IT-SEC-002: All protected endpoints reject unauthenticated access with 401 (368.22843ms)
+  ✔ IT-SEC-003: SQL injection payloads in transaction fields are safely parameterized by Prisma (367.537696ms)
+  ✔ IT-SEC-004: Login rate limiter blocks excessive brute-force attempts with 429 (2164.398118ms)
+✔ IT-SEC-EXP: CSV Export & Security Integration (5787.774595ms)
 ◇ injected env (0) from .env
 ▶ IT-TX: Transaction API Lifecycle Integration
-  ✔ IT-TX-001: Full transaction lifecycle (create expense & income, get by ID, update, delete) (498.450819ms)
-  ✔ IT-TX-002: Pagination and sorting over persisted PostgreSQL records (396.842387ms)
-  ✔ IT-TX-003: Date range & type filtering and delete by range (392.796211ms)
-  ✔ IT-TX-004: Rejects invalid amounts, types, titles, and date ranges (371.616238ms)
-  ✔ IT-TX-005: Duplicate clientTxId prevents duplicate DB rows and returns original transaction (383.632035ms)
-  ✔ IT-TX-006: API response schema matches Frontend TypeScript TransactionItem contract (384.69431ms)
-✔ IT-TX: Transaction API Lifecycle Integration (3630.870241ms)
+  ✔ IT-TX-001: Full transaction lifecycle (create expense & income, get by ID, update, delete) (478.101424ms)
+  ✔ IT-TX-002: Pagination and sorting over persisted PostgreSQL records (386.193685ms)
+  ✔ IT-TX-003: Date range & type filtering and delete by range (384.767635ms)
+  ✔ IT-TX-004: Rejects invalid amounts, types, titles, and date ranges (365.58689ms)
+  ✔ IT-TX-005: Duplicate clientTxId prevents duplicate DB rows and returns original transaction (368.190749ms)
+  ✔ IT-TX-006: API response schema matches Frontend TypeScript TransactionItem contract (364.821787ms)
+✔ IT-TX: Transaction API Lifecycle Integration (3433.669174ms)
 ℹ tests 34
 ℹ suites 6
 ℹ pass 34
@@ -75,7 +75,7 @@ Prisma migrations verified/applied on expense_tracker_test.
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 48249.611277
+ℹ duration_ms 41412.008551
 ℹ start of coverage report
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                         | line % | branch % | funcs % | uncovered lines
@@ -110,20 +110,20 @@ Prisma migrations verified/applied on expense_tracker_test.
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:202) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:203) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
 --- Starting Live Express Test Server for Frontend Integration Suite ---
-Test server listening on http://127.0.0.1:34655/api
+Test server listening on http://127.0.0.1:43145/api
 ▶ IT-FE: Frontend Services <-> Express Backend <-> PostgreSQL Integration
-  ✔ IT-FE-001: Frontend authService, transactionService, dashboardService, insightsService & assistantService integrate cleanly with live backend (1588.993481ms)
-  ✔ IT-FE-002: Complete Offline-First workflow (online login -> offline create/edit/delete -> reconnect -> sync -> idempotency -> restart persistence) (454.439159ms)
-  ✔ IT-FE-003: SMS detection pipeline (native buffer -> parser -> unconfirmed -> confirm -> PostgreSQL + dedupe) (393.682841ms)
-  ✔ IT-FE-004: Voice recognition bridge -> parser -> backend persistence and error handling (377.519179ms)
-  ✔ IT-FE-005: End-to-end CSV export retrieves live DB records, writes accessible CSV file, and validates contents (374.339175ms)
-  ✔ IT-FE-006: Theme persistence across settingsStorage reload and global theme application (5.025911ms)
-✔ IT-FE: Frontend Services <-> Express Backend <-> PostgreSQL Integration (3201.762224ms)
+  ✔ IT-FE-001: Frontend authService, transactionService, dashboardService, insightsService & assistantService integrate cleanly with live backend (1482.112478ms)
+  ✔ IT-FE-002: Complete Offline-First workflow (online login -> offline create/edit/delete -> reconnect -> sync -> idempotency -> restart persistence) (430.424142ms)
+  ✔ IT-FE-003: SMS detection pipeline (native buffer -> parser -> unconfirmed -> confirm -> PostgreSQL + dedupe) (392.770914ms)
+  ✔ IT-FE-004: Voice recognition bridge -> parser -> backend persistence and error handling (373.359562ms)
+  ✔ IT-FE-005: End-to-end CSV export retrieves live DB records, writes accessible CSV file, and validates contents (375.611489ms)
+  ✔ IT-FE-006: Theme persistence across settingsStorage reload and global theme application (3.141914ms)
+✔ IT-FE: Frontend Services <-> Express Backend <-> PostgreSQL Integration (3061.521811ms)
 ℹ tests 6
 ℹ suites 1
 ℹ pass 6
@@ -131,11 +131,11 @@ Test server listening on http://127.0.0.1:34655/api
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3535.48094
+ℹ duration_ms 3247.254553
 ℹ start of coverage report
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                           | line % | branch % | funcs % | uncovered lines
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ src                            |        |          |         | 
 ℹ  api                           |        |          |         | 
 ℹ   config.ts                    |  92.86 |    92.31 |   70.00 | 40-42
@@ -149,7 +149,7 @@ Test server listening on http://127.0.0.1:34655/api
 ℹ   insightsService.ts           |  88.79 |    66.67 |   90.00 | 53 69-71 73-81
 ℹ   nativeExportModule.ts        |  62.20 |    59.26 |   68.42 | 24-26 36 50 58-62 72 76-77 84-97 99-110 112-113 118-124 135-147 150
 ℹ   nativeSmsModule.ts           |  54.73 |    66.67 |   32.14 | 47-55 58-61 63-73 75-81 83-89 91-95 97-103 105-111 113-123 125-136 138-147 152-157 159-164 166-174 176-182 184-191 193-198 200-206 208-212 214-222
-ℹ   offlineStorage.ts            |  56.56 |    46.34 |   68.89 | 72-79 88-158 171-188 191-201 215 218-223 225-243 252-263 267 280-295 309 312-324 326-327 335-340 350-371 373-387 389-415 431-446 450-453 460 462-480 489-492 494-509 529-534 536-538 540-546 548 550-551
+ℹ   offlineStorage.ts            |  54.93 |    46.34 |   67.39 | 72-79 81 89-181 190-210 212-213 215-222 230-232 235-238 240 243-246 248-264 271-284 290-291 300-315 333-347 355-360 373-392 394-406 408-432 452-465 482-504 509-514 516-529 547-555 557-561 563-566 569-572
 ℹ   offlineTransactionService.ts |  66.37 |    62.50 |   66.67 | 72-88 90-162 164-183 219-222 224
 ℹ   settingsStorage.ts           |  88.64 |    68.00 |   88.89 | 61-62 67-69 77-78 81-83
 ℹ   smsParserService.ts          |  78.75 |    56.16 |   59.09 | 64-66 225-236 247-250 267-270 282-293 314-322 335-342 362-372 400-406 430-442 445-456 471-473 480-484 493-516 536-538 547-567 569-585 588-589
@@ -162,9 +162,9 @@ Test server listening on http://127.0.0.1:34655/api
 ℹ  utils                         |        |          |         | 
 ℹ   categories.ts                |  91.19 |    90.00 |   50.00 | 51 147-159
 ℹ   dateTimeHelpers.ts           |  72.73 |    73.68 |   55.00 | 34-38 62-68 91-103 106-110
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                      |  73.71 |    61.19 |   69.47 | 
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                      |  73.42 |    61.19 |   69.29 | 
+ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
 (node:359) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit

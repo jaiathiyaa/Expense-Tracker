@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:49.153Z",
+  "generatedAt": "2026-12-04T14:35:53.330Z",
   "summary": {
     "tests": 2,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 588.408571
+    "duration_ms": 436.260082
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3445,
+      "totalLineCount": 3471,
       "totalBranchCount": 324,
-      "totalFunctionCount": 222,
-      "coveredLineCount": 2250,
+      "totalFunctionCount": 223,
+      "coveredLineCount": 2249,
       "coveredBranchCount": 191,
       "coveredFunctionCount": 127,
-      "coveredLinePercent": 65.31204644412192,
+      "coveredLinePercent": 64.7940074906367,
       "coveredBranchPercent": 58.95061728395061,
-      "coveredFunctionPercent": 57.20720720720721
+      "coveredFunctionPercent": 56.95067264573991
     },
     "files": [
       {
@@ -86,15 +86,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 755,
-        "coveredLineCount": 358,
-        "coveredLinePercent": 47.41721854304636,
+        "totalLineCount": 781,
+        "coveredLineCount": 357,
+        "coveredLinePercent": 45.710627400768246,
         "totalBranchCount": 51,
         "coveredBranchCount": 26,
         "coveredBranchPercent": 50.98039215686274,
-        "totalFunctionCount": 35,
+        "totalFunctionCount": 36,
         "coveredFunctionCount": 19,
-        "coveredFunctionPercent": 54.285714285714285
+        "coveredFunctionPercent": 52.77777777777778
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -176,7 +176,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase21BackgroundReliability.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.876973,
+      "duration_ms": 1.426561,
       "nesting": 1
     },
     {
@@ -184,7 +184,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase21BackgroundReliability.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 13.515048,
+      "duration_ms": 10.103934,
       "nesting": 1
     }
   ]

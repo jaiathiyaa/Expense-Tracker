@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:48.377Z",
+  "generatedAt": "2026-12-04T14:35:52.732Z",
   "phase20FrontendUnit": {
     "tests": 4,
     "failed": 0,
@@ -9,7 +9,7 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 278.886634
+    "duration_ms": 237.38442
   },
   "phase20Integration": {
     "tests": 1,
@@ -20,7 +20,7 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 945.939366
+    "duration_ms": 859.192047
   },
   "totalExecuted": 5,
   "totalPassed": 5,

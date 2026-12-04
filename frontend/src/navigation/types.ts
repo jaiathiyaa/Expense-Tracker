@@ -12,6 +12,7 @@ export type RootStackParamList = {
   SmartFeatures: undefined;
   SmsImport: { fromNotification?: boolean; smsId?: string } | undefined;
   SmsReliability: undefined;
+  NotificationCenter: undefined;
   VoiceEntry: undefined;
   AiAssistant: undefined;
 };

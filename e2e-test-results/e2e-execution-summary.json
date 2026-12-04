@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:21.647Z",
+  "generatedAt": "2026-12-04T14:35:32.936Z",
   "environment": {
     "database": "PostgreSQL 18 (127.0.0.1:55432/expense_tracker_test)",
     "backendRestartVerified": true,
@@ -11,15 +11,15 @@
   "failed": 0,
   "skipped": 0,
   "coverage": {
-    "totalLineCount": 5737,
+    "totalLineCount": 5763,
     "totalBranchCount": 657,
-    "totalFunctionCount": 383,
-    "coveredLineCount": 4183,
+    "totalFunctionCount": 384,
+    "coveredLineCount": 4194,
     "coveredBranchCount": 431,
     "coveredFunctionCount": 271,
-    "coveredLinePercent": 72.91267212829004,
+    "coveredLinePercent": 72.77459656428942,
     "coveredBranchPercent": 65.60121765601218,
-    "coveredFunctionPercent": 70.75718015665797
+    "coveredFunctionPercent": 70.57291666666666
   },
   "scenarios": [
     {
@@ -27,7 +27,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 959.751411,
+      "duration_ms": 849.280191,
       "nesting": 1
     },
     {
@@ -35,7 +35,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 6604.419724,
+      "duration_ms": 2182.489654,
       "nesting": 1
     },
     {
@@ -43,7 +43,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 662.022271,
+      "duration_ms": 420.742652,
       "nesting": 1
     },
     {
@@ -51,7 +51,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 627.004405,
+      "duration_ms": 416.359347,
       "nesting": 1
     },
     {
@@ -59,7 +59,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 682.301546,
+      "duration_ms": 457.597113,
       "nesting": 1
     },
     {
@@ -67,7 +67,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 530.747573,
+      "duration_ms": 415.054481,
       "nesting": 1
     },
     {
@@ -75,7 +75,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 4235.976824,
+      "duration_ms": 2409.159183,
       "nesting": 1
     },
     {
@@ -83,7 +83,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 566.173072,
+      "duration_ms": 427.210141,
       "nesting": 1
     },
     {
@@ -91,7 +91,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 538.106364,
+      "duration_ms": 402.74877,
       "nesting": 1
     },
     {
@@ -99,7 +99,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 507.893776,
+      "duration_ms": 379.51643,
       "nesting": 1
     },
     {
@@ -107,7 +107,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1458.155254,
+      "duration_ms": 1436.765854,
       "nesting": 1
     },
     {
@@ -115,7 +115,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 16.341048,
+      "duration_ms": 11.681358,
       "nesting": 1
     },
     {
@@ -123,7 +123,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1100.781615,
+      "duration_ms": 795.162287,
       "nesting": 1
     }
   ]

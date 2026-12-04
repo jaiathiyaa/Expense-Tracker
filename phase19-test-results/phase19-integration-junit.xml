@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="Phase 19 Integration Tests: Native SMS Notification -> Review -> Confirmation -> PostgreSQL Timestamp" time="0.511668" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-04T12:59:41.931Z" hostname="sandbox">
-		<testcase name="IT-P19-001: Cold-start SMS notification tap drains pending queue, never auto-saves before confirmation, and persists exact SMS timestamp on confirm" time="0.509273" classname="Phase 19 Integration Tests: Native SMS Notification -> Review -> Confirmation -> PostgreSQL Timestamp" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase19SmsNotification.integration.test.ts"/>
+	<testsuite name="Phase 19 Integration Tests: Native SMS Notification -> Review -> Confirmation -> PostgreSQL Timestamp" time="0.514347" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-04T14:35:47.534Z" hostname="sandbox">
+		<testcase name="IT-P19-001: Cold-start SMS notification tap drains pending queue, never auto-saves before confirmation, and persists exact SMS timestamp on confirm" time="0.511838" classname="Phase 19 Integration Tests: Native SMS Notification -> Review -> Confirmation -> PostgreSQL Timestamp" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase19SmsNotification.integration.test.ts"/>
 	</testsuite>
 	<!-- tests 1 -->
 	<!-- suites 1 -->
@@ -10,5 +10,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 913.286398 -->
+	<!-- duration_ms 840.789873 -->
 </testsuites>

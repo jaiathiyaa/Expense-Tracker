@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:54.708Z",
+  "generatedAt": "2026-12-04T14:35:57.345Z",
   "summary": {
     "tests": 1,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 1244.06701
+    "duration_ms": 862.304543
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3811,
+      "totalLineCount": 3837,
       "totalBranchCount": 400,
-      "totalFunctionCount": 259,
-      "coveredLineCount": 2648,
+      "totalFunctionCount": 260,
+      "coveredLineCount": 2646,
       "coveredBranchCount": 228,
       "coveredFunctionCount": 164,
-      "coveredLinePercent": 69.48307530831804,
+      "coveredLinePercent": 68.9601250977326,
       "coveredBranchPercent": 56.99999999999999,
-      "coveredFunctionPercent": 63.32046332046332
+      "coveredFunctionPercent": 63.07692307692307
     },
     "files": [
       {
@@ -110,15 +110,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 755,
-        "coveredLineCount": 385,
-        "coveredLinePercent": 50.993377483443716,
+        "totalLineCount": 781,
+        "coveredLineCount": 383,
+        "coveredLinePercent": 49.039692701664535,
         "totalBranchCount": 63,
         "coveredBranchCount": 29,
         "coveredBranchPercent": 46.03174603174603,
-        "totalFunctionCount": 39,
+        "totalFunctionCount": 40,
         "coveredFunctionCount": 22,
-        "coveredFunctionPercent": 56.41025641025641
+        "coveredFunctionPercent": 55.00000000000001
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -200,7 +200,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase21BackgroundReliability.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 570.180744,
+      "duration_ms": 470.07735,
       "nesting": 1
     }
   ]

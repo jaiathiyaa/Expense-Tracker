@@ -64,6 +64,7 @@ export const MainTabNavigator: React.FC = () => {
               onNavigateToVoiceEntry={() => rootNavigation.navigate('VoiceEntry')}
               onNavigateToSmartFeatures={() => rootNavigation.navigate('SmartFeatures')}
               onNavigateToAiAssistant={() => rootNavigation.navigate('AiAssistant')}
+              onNavigateToNotifications={() => rootNavigation.navigate('NotificationCenter')}
             />
           )}
         </Tab.Screen>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T12:59:43.153Z",
+  "generatedAt": "2026-12-04T14:35:48.639Z",
   "summary": {
     "tests": 4,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 278.886634
+    "duration_ms": 237.38442
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3250,
+      "totalLineCount": 3276,
       "totalBranchCount": 302,
-      "totalFunctionCount": 189,
+      "totalFunctionCount": 190,
       "coveredLineCount": 2132,
       "coveredBranchCount": 199,
       "coveredFunctionCount": 106,
-      "coveredLinePercent": 65.60000000000001,
+      "coveredLinePercent": 65.07936507936508,
       "coveredBranchPercent": 65.89403973509934,
-      "coveredFunctionPercent": 56.08465608465608
+      "coveredFunctionPercent": 55.78947368421052
     },
     "files": [
       {
@@ -74,15 +74,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 755,
+        "totalLineCount": 781,
         "coveredLineCount": 357,
-        "coveredLinePercent": 47.28476821192053,
+        "coveredLinePercent": 45.710627400768246,
         "totalBranchCount": 48,
         "coveredBranchCount": 23,
         "coveredBranchPercent": 47.91666666666667,
-        "totalFunctionCount": 35,
+        "totalFunctionCount": 36,
         "coveredFunctionCount": 18,
-        "coveredFunctionPercent": 51.42857142857142
+        "coveredFunctionPercent": 50
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -152,7 +152,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 5.249141,
+      "duration_ms": 4.927339,
       "nesting": 1
     },
     {
@@ -160,7 +160,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.075227,
+      "duration_ms": 1.099052,
       "nesting": 1
     },
     {
@@ -168,7 +168,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.841388,
+      "duration_ms": 0.758399,
       "nesting": 1
     },
     {
@@ -176,7 +176,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.621008,
+      "duration_ms": 1.324232,
       "nesting": 1
     }
   ]

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T12:58:58.425Z",
+  "generatedAt": "2026-12-04T14:35:18.716Z",
   "combined": {
-    "totalLineCount": 9322,
-    "coveredLineCount": 6581,
-    "coveredLinePercent": 70.6,
+    "totalLineCount": 9348,
+    "coveredLineCount": 6583,
+    "coveredLinePercent": 70.42,
     "totalBranchCount": 1039,
     "coveredBranchCount": 617,
     "coveredBranchPercent": 59.38,
-    "totalFunctionCount": 485,
+    "totalFunctionCount": 486,
     "coveredFunctionCount": 344,
-    "coveredFunctionPercent": 70.93
+    "coveredFunctionPercent": 70.78
   },
   "backend": {
     "totals": {
@@ -256,15 +256,15 @@
   },
   "frontend": {
     "totals": {
-      "totalLineCount": 5737,
+      "totalLineCount": 5763,
       "totalBranchCount": 639,
-      "totalFunctionCount": 393,
-      "coveredLineCount": 4229,
+      "totalFunctionCount": 394,
+      "coveredLineCount": 4231,
       "coveredBranchCount": 391,
       "coveredFunctionCount": 273,
-      "coveredLinePercent": 73.71448492243333,
+      "coveredLinePercent": 73.41662328648273,
       "coveredBranchPercent": 61.18935837245696,
-      "coveredFunctionPercent": 69.46564885496184
+      "coveredFunctionPercent": 69.28934010152284
     },
     "files": [
       {
@@ -389,15 +389,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 755,
-        "coveredLineCount": 427,
-        "coveredLinePercent": 56.556291390728475,
+        "totalLineCount": 781,
+        "coveredLineCount": 429,
+        "coveredLinePercent": 54.929577464788736,
         "totalBranchCount": 82,
         "coveredBranchCount": 38,
         "coveredBranchPercent": 46.34146341463415,
-        "totalFunctionCount": 45,
+        "totalFunctionCount": 46,
         "coveredFunctionCount": 31,
-        "coveredFunctionPercent": 68.88888888888889
+        "coveredFunctionPercent": 67.3913043478261
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",

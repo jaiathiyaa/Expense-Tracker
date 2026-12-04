@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" time="0.024542" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-04T12:59:37.599Z" hostname="sandbox">
-		<testcase name="UT-P19-001: Cold start notification tap defers until auth &amp; nav ready and executes exactly once" time="0.001713" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
-		<testcase name="UT-P19-002: Foreground and Background notification taps route cleanly; updates params when already on SmsImport" time="0.000314" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
-		<testcase name="UT-P19-003: Notification tap before login waits cleanly and routes right after user logs in" time="0.000245" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
-		<testcase name="UT-P19-004: nativeSmsModule notification helpers and tap listener bridge work dynamically via NativeModules" time="0.000556" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
-		<testcase name="UT-P19-005: SMS parser &amp; timestamp context preserve exact SMS received date/time instead of midnight UTC shift" time="0.005320" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
-		<testcase name="UT-P19-006: autoSmsService drains native queue, preserves multiple pending timestamps, and cancels alerts once cleared" time="0.015347" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+	<testsuite name="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" time="0.029087" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-12-04T14:35:44.194Z" hostname="sandbox">
+		<testcase name="UT-P19-001: Cold start notification tap defers until auth &amp; nav ready and executes exactly once" time="0.002253" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+		<testcase name="UT-P19-002: Foreground and Background notification taps route cleanly; updates params when already on SmsImport" time="0.000922" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+		<testcase name="UT-P19-003: Notification tap before login waits cleanly and routes right after user logs in" time="0.000635" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+		<testcase name="UT-P19-004: nativeSmsModule notification helpers and tap listener bridge work dynamically via NativeModules" time="0.001749" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+		<testcase name="UT-P19-005: SMS parser &amp; timestamp context preserve exact SMS received date/time instead of midnight UTC shift" time="0.005841" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
+		<testcase name="UT-P19-006: autoSmsService drains native queue, preserves multiple pending timestamps, and cancels alerts once cleared" time="0.015987" classname="Phase 19 Unit Tests: SMS Instant Notifications &amp; Timestamp Accuracy" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts"/>
 	</testsuite>
 	<!-- tests 6 -->
 	<!-- suites 1 -->
@@ -15,5 +15,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 682.440336 -->
+	<!-- duration_ms 443.749625 -->
 </testsuites>
