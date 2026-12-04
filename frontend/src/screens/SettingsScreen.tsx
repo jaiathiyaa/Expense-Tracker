@@ -333,6 +333,26 @@ export const SettingsScreen: React.FC = () => {
 
           <View style={[styles.divider, isDark && styles.dividerDark]} />
 
+          {/* Background Reliability & MIUI Battery Setup Guide */}
+          <TouchableOpacity
+            style={styles.rowItem}
+            activeOpacity={0.7}
+            onPress={() => navigation.navigate('SmsReliability')}
+            accessibilityRole="button"
+            accessibilityLabel="Background SMS Reliability Setup"
+          >
+            <View style={[styles.iconBadge, { backgroundColor: isDark ? '#1E3A8A' : '#DBEAFE' }]}>
+              <Ionicons name="battery-charging-outline" size={18} color="#2563EB" />
+            </View>
+            <View style={styles.rowContent}>
+              <Text style={[styles.rowTitle, isDark && styles.rowTitleDark]}>Background SMS Reliability</Text>
+              <Text style={[styles.rowSubtitle, isDark && styles.rowSubtitleDark]}>Autostart, Battery Saver & MIUI setup checklist</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={isDark ? '#64748B' : theme.colors.textMuted} />
+          </TouchableOpacity>
+
+          <View style={[styles.divider, isDark && styles.dividerDark]} />
+
           {/* Privacy & How it works */}
           <TouchableOpacity
             style={styles.rowItem}

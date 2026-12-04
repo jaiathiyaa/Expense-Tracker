@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" time="2.180109" disabled="0" errors="0" tests="3" failures="0" skipped="0" timestamp="2026-12-03T15:54:04.289Z" hostname="sandbox">
-		<testcase name="BUG-001-IT-001: End-to-end edit preserves ID &amp; createdAt, supports EXPENSE &lt;-> INCOME conversion, enforces user ownership, and updates PostgreSQL + dashboard + weekly chart" time="1.248271" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
-		<testcase name="BUG-002-IT-001: Persisted single Thursday expense -> edit -> delete reconciles Weekly Spending Overview &amp; Insights analytics with PostgreSQL" time="0.480502" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
-		<testcase name="BUG-003-IT-001: Voice recorded timestamp survives parsing, custom Date/Time edit, PostgreSQL persistence, and rejects invalid dates" time="0.447083" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
+	<testsuite name="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" time="2.132631" disabled="0" errors="0" tests="3" failures="0" skipped="0" timestamp="2026-12-04T12:59:34.477Z" hostname="sandbox">
+		<testcase name="BUG-001-IT-001: End-to-end edit preserves ID &amp; createdAt, supports EXPENSE &lt;-> INCOME conversion, enforces user ownership, and updates PostgreSQL + dashboard + weekly chart" time="1.180507" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
+		<testcase name="BUG-002-IT-001: Persisted single Thursday expense -> edit -> delete reconciles Weekly Spending Overview &amp; Insights analytics with PostgreSQL" time="0.469049" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
+		<testcase name="BUG-003-IT-001: Voice recorded timestamp survives parsing, custom Date/Time edit, PostgreSQL persistence, and rejects invalid dates" time="0.477249" classname="Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts"/>
 	</testsuite>
 	<!-- tests 3 -->
 	<!-- suites 1 -->
@@ -12,5 +12,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 2593.852073 -->
+	<!-- duration_ms 2414.722171 -->
 </testsuites>

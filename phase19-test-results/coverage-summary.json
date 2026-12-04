@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-04T12:59:42.648Z",
+  "phase19FrontendUnitCoverage": {
+    "totalLineCount": 3589,
+    "totalBranchCount": 367,
+    "totalFunctionCount": 248,
+    "coveredLineCount": 2353,
+    "coveredBranchCount": 232,
+    "coveredFunctionCount": 143,
+    "coveredLinePercent": 65.56143772638619,
+    "coveredBranchPercent": 63.21525885558583,
+    "coveredFunctionPercent": 57.66129032258065
+  },
+  "phase19IntegrationCoverage": {
+    "totalLineCount": 3811,
+    "totalBranchCount": 395,
+    "totalFunctionCount": 259,
+    "coveredLineCount": 2638,
+    "coveredBranchCount": 222,
+    "coveredFunctionCount": 161,
+    "coveredLinePercent": 69.22067698766728,
+    "coveredBranchPercent": 56.20253164556962,
+    "coveredFunctionPercent": 62.16216216216216
+  }
+}

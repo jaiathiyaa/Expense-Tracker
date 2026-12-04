@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:56:41.659Z",
+  "generatedAt": "2026-12-04T12:59:21.636Z",
   "summary": {
     "tests": 13,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 12757.903129
+    "duration_ms": 18796.087508
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 5357,
-      "totalBranchCount": 624,
-      "totalFunctionCount": 363,
-      "coveredLineCount": 3943,
-      "coveredBranchCount": 407,
-      "coveredFunctionCount": 264,
-      "coveredLinePercent": 73.60462945678552,
-      "coveredBranchPercent": 65.22435897435898,
-      "coveredFunctionPercent": 72.72727272727273
+      "totalLineCount": 5737,
+      "totalBranchCount": 657,
+      "totalFunctionCount": 383,
+      "coveredLineCount": 4183,
+      "coveredBranchCount": 431,
+      "coveredFunctionCount": 271,
+      "coveredLinePercent": 72.91267212829004,
+      "coveredBranchPercent": 65.60121765601218,
+      "coveredFunctionPercent": 70.75718015665797
     },
     "files": [
       {
@@ -86,15 +86,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
-        "totalLineCount": 263,
-        "coveredLineCount": 215,
-        "coveredLinePercent": 81.74904942965779,
-        "totalBranchCount": 55,
-        "coveredBranchCount": 28,
-        "coveredBranchPercent": 50.90909090909091,
-        "totalFunctionCount": 23,
-        "coveredFunctionCount": 18,
-        "coveredFunctionPercent": 78.26086956521739
+        "totalLineCount": 290,
+        "coveredLineCount": 241,
+        "coveredLinePercent": 83.10344827586206,
+        "totalBranchCount": 64,
+        "coveredBranchCount": 35,
+        "coveredBranchPercent": 54.6875,
+        "totalFunctionCount": 26,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 73.07692307692307
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/dashboardService.ts",
@@ -134,24 +134,24 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
-        "totalLineCount": 142,
-        "coveredLineCount": 85,
-        "coveredLinePercent": 59.859154929577464,
-        "totalBranchCount": 11,
-        "coveredBranchCount": 7,
-        "coveredBranchPercent": 63.63636363636363,
-        "totalFunctionCount": 15,
-        "coveredFunctionCount": 6,
-        "coveredFunctionPercent": 40
+        "totalLineCount": 338,
+        "coveredLineCount": 185,
+        "coveredLinePercent": 54.73372781065089,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 66.66666666666666,
+        "totalFunctionCount": 28,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 32.142857142857146
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 746,
-        "coveredLineCount": 402,
-        "coveredLinePercent": 53.88739946380697,
-        "totalBranchCount": 69,
+        "totalLineCount": 755,
+        "coveredLineCount": 394,
+        "coveredLinePercent": 52.185430463576154,
+        "totalBranchCount": 70,
         "coveredBranchCount": 36,
-        "coveredBranchPercent": 52.17391304347826,
+        "coveredBranchPercent": 51.42857142857142,
         "totalFunctionCount": 39,
         "coveredFunctionCount": 27,
         "coveredFunctionPercent": 69.23076923076923
@@ -182,15 +182,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
-        "totalLineCount": 653,
-        "coveredLineCount": 544,
-        "coveredLinePercent": 83.30781010719755,
-        "totalBranchCount": 76,
-        "coveredBranchCount": 52,
-        "coveredBranchPercent": 68.42105263157895,
-        "totalFunctionCount": 18,
-        "coveredFunctionCount": 12,
-        "coveredFunctionPercent": 66.66666666666666
+        "totalLineCount": 800,
+        "coveredLineCount": 666,
+        "coveredLinePercent": 83.25,
+        "totalBranchCount": 95,
+        "coveredBranchCount": 66,
+        "coveredBranchPercent": 69.47368421052632,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 15,
+        "coveredFunctionPercent": 68.18181818181817
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
@@ -266,9 +266,9 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/dateTimeHelpers.ts",
-        "totalLineCount": 109,
+        "totalLineCount": 110,
         "coveredLineCount": 80,
-        "coveredLinePercent": 73.39449541284404,
+        "coveredLinePercent": 72.72727272727273,
         "totalBranchCount": 19,
         "coveredBranchCount": 14,
         "coveredBranchPercent": 73.68421052631578,
@@ -284,7 +284,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1059.396767,
+      "duration_ms": 959.751411,
       "nesting": 1
     },
     {
@@ -292,7 +292,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 3108.784174,
+      "duration_ms": 6604.419724,
       "nesting": 1
     },
     {
@@ -300,7 +300,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 492.810555,
+      "duration_ms": 662.022271,
       "nesting": 1
     },
     {
@@ -308,7 +308,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 447.202139,
+      "duration_ms": 627.004405,
       "nesting": 1
     },
     {
@@ -316,7 +316,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 470.518184,
+      "duration_ms": 682.301546,
       "nesting": 1
     },
     {
@@ -324,7 +324,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 481.373258,
+      "duration_ms": 530.747573,
       "nesting": 1
     },
     {
@@ -332,7 +332,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 2714.995425,
+      "duration_ms": 4235.976824,
       "nesting": 1
     },
     {
@@ -340,7 +340,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 505.70708,
+      "duration_ms": 566.173072,
       "nesting": 1
     },
     {
@@ -348,7 +348,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 458.299605,
+      "duration_ms": 538.106364,
       "nesting": 1
     },
     {
@@ -356,7 +356,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 405.517788,
+      "duration_ms": 507.893776,
       "nesting": 1
     },
     {
@@ -364,7 +364,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1381.533496,
+      "duration_ms": 1458.155254,
       "nesting": 1
     },
     {
@@ -372,7 +372,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 9.655589,
+      "duration_ms": 16.341048,
       "nesting": 1
     },
     {
@@ -380,7 +380,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 901.673572,
+      "duration_ms": 1100.781615,
       "nesting": 1
     }
   ]

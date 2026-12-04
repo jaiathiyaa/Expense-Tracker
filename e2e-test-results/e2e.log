@@ -1,28 +1,28 @@
 === Phase 17 End-to-End (E2E) Test Orchestrator ===
-Timestamp: 2026-12-03T15:56:24.746Z
+Timestamp: 2026-12-04T12:58:58.672Z
 Target DB: 127.0.0.1:55432/expense_tracker_test (isolated test cluster)
 Isolated PostgreSQL 18 test instance started on 127.0.0.1:55432.
-Mock OpenAI server listening on http://127.0.0.1:45839/v1
+Mock OpenAI server listening on http://127.0.0.1:34425/v1
 Prisma migrations verified/applied on expense_tracker_test.
-Backend worker #1 running (PID=189, port=46337).
-E2E Proxy Server listening on http://127.0.0.1:38957/api
+Backend worker #1 running (PID=539, port=46349).
+E2E Proxy Server listening on http://127.0.0.1:36081/api
 
 --- Executing Phase 17 E2E Scenarios (E2E-001 to E2E-013) ---
 ▶ Phase 17 E2E User Journeys (E2E-001 through E2E-013)
-  ✔ E2E-001: Complete authentication flow (register, persist session, logout, invalid login, valid login, protected 401) (1059.396767ms)
-  ✔ E2E-002: Expense creation updates list & dashboard and survives true backend OS process restart (3108.784174ms)
-  ✔ E2E-003: Income creation classification, income totals, and net balance calculation (492.810555ms)
-  ✔ E2E-004: Edit and delete transaction updates PostgreSQL and recalculates dashboard totals (447.202139ms)
-  ✔ E2E-005: Filtering by type & date range and multi-page pagination consistency (470.518184ms)
-  ✔ E2E-006: Insights analytics category percentages, time series, period comparison & empty state (481.373258ms)
-  ✔ E2E-007: Offline queue -> restart persistence -> reconnect auto-sync -> idempotency (2714.995425ms)
-  ✔ E2E-008: Automatic SMS detection filters OTP, classifies credit card debit as EXPENSE, dedupes & persists (505.70708ms)
-  ✔ E2E-009: Voice recognition transcript parsing (including day before yesterday fix) & PostgreSQL persistence (458.299605ms)
-  ✔ E2E-010: CSV export (Downloads save, Share sheet bridge, special character escaping & FileProvider config) (405.517788ms)
-  ✔ E2E-011: AI Assistant with mocked OpenAI + deterministic DB grounding + graceful outage fallback (1381.533496ms)
-  ✔ E2E-012: Dark mode persistence across app reload & complete component theme audit (BUG-IT-004) (9.655589ms)
-  ✔ E2E-013: Cross-user isolation and Android release manifest/FileProvider/SMS configuration checks (901.673572ms)
-✔ Phase 17 E2E User Journeys (E2E-001 through E2E-013) (12441.549855ms)
+  ✔ E2E-001: Complete authentication flow (register, persist session, logout, invalid login, valid login, protected 401) (959.751411ms)
+  ✔ E2E-002: Expense creation updates list & dashboard and survives true backend OS process restart (6604.419724ms)
+  ✔ E2E-003: Income creation classification, income totals, and net balance calculation (662.022271ms)
+  ✔ E2E-004: Edit and delete transaction updates PostgreSQL and recalculates dashboard totals (627.004405ms)
+  ✔ E2E-005: Filtering by type & date range and multi-page pagination consistency (682.301546ms)
+  ✔ E2E-006: Insights analytics category percentages, time series, period comparison & empty state (530.747573ms)
+  ✔ E2E-007: Offline queue -> restart persistence -> reconnect auto-sync -> idempotency (4235.976824ms)
+  ✔ E2E-008: Automatic SMS detection filters OTP, classifies credit card debit as EXPENSE, dedupes & persists (566.173072ms)
+  ✔ E2E-009: Voice recognition transcript parsing (including day before yesterday fix) & PostgreSQL persistence (538.106364ms)
+  ✔ E2E-010: CSV export (Downloads save, Share sheet bridge, special character escaping & FileProvider config) (507.893776ms)
+  ✔ E2E-011: AI Assistant with mocked OpenAI + deterministic DB grounding + graceful outage fallback (1458.155254ms)
+  ✔ E2E-012: Dark mode persistence across app reload & complete component theme audit (BUG-IT-004) (16.341048ms)
+  ✔ E2E-013: Cross-user isolation and Android release manifest/FileProvider/SMS configuration checks (1100.781615ms)
+✔ Phase 17 E2E User Journeys (E2E-001 through E2E-013) (18500.563705ms)
 ℹ tests 13
 ℹ suites 1
 ℹ pass 13
@@ -30,11 +30,11 @@ E2E Proxy Server listening on http://127.0.0.1:38957/api
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 12757.903129
+ℹ duration_ms 18796.087508
 ℹ start of coverage report
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                           | line % | branch % | funcs % | uncovered lines
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ src                            |        |          |         | 
 ℹ  api                           |        |          |         | 
 ℹ   config.ts                    |  92.86 |    92.31 |   70.00 | 40-42
@@ -43,15 +43,15 @@ E2E Proxy Server listening on http://127.0.0.1:38957/api
 ℹ   assistantService.ts          |  71.00 |    57.14 |   77.78 | 61-62 64-66 69-76 78-92 94
 ℹ   authService.ts               |  79.31 |    76.19 |   73.33 | 68-70 76-84 108-114 116-121 123-126 128
 ℹ   authStorage.ts               |  86.21 |    77.27 |  100.00 | 18 50-52 55-58
-ℹ   autoSmsService.ts            |  81.75 |    50.91 |   78.26 | 29-30 32 40 52-70 80-81 83-88 107-109 147-150 185-194
+ℹ   autoSmsService.ts            |  83.10 |    54.69 |   73.08 | 67-83 93-94 97-101 122 149 164-166 202-204 206-214 216-221 224-225
 ℹ   dashboardService.ts          |  84.62 |    63.64 |   81.25 | 58-59 78-83 85-93 116-129 131-133
 ℹ   insightsService.ts           |  88.79 |    66.67 |   90.00 | 53 69-71 73-81
 ℹ   nativeExportModule.ts        |  68.90 |    56.67 |   73.68 | 24-26 36 50 58-62 72 76-77 84-97 110 112-113 118-124 135-147 150
-ℹ   nativeSmsModule.ts           |  59.86 |    63.64 |   40.00 | 45 47-53 55-60 62-69 71-74 76-81 83-90 92-97 99-105 107-110
-ℹ   offlineStorage.ts            |  53.89 |    52.17 |   69.23 | 73-80 88-155 157-182 184-186 188-199 201-242 251-258 263-265 275-292 305-307 309-322 324 326-339 349-368 370-385 387-409 431-441 459-473 482-485 487-502 522-528 530-531 533-539 541 543-544
+ℹ   nativeSmsModule.ts           |  54.73 |    66.67 |   32.14 | 47-55 58-61 63-73 75-81 83-89 91-95 97-103 105-111 113-123 125-136 138-147 152-157 159-164 166-174 176-182 184-191 193-198 200-206 208-212 214-222
+ℹ   offlineStorage.ts            |  52.19 |    51.43 |   69.23 | 72-79 88-158 160-188 191-201 203-243 252-263 267 277-278 280-295 309 312-324 326-327 329-340 350-371 373-387 389-415 431-446 450-453 462-480 489-492 494-509 529-534 536-538 540-546 548 550-551
 ℹ   offlineTransactionService.ts |  49.12 |    72.22 |   63.64 | 72-88 90-162 164-183 185-248
 ℹ   settingsStorage.ts           |  88.64 |    68.00 |   88.89 | 61-62 67-69 77-78 81-83
-ℹ   smsParserService.ts          |  83.31 |    68.42 |   66.67 | 205 219 235-240 253-264 273 275-282 296-310 337-342 354-357 361-363 385-389 397 409-413 423 426-442 445-467
+ℹ   smsParserService.ts          |  83.25 |    69.47 |   68.18 | 64-66 233-236 247-250 267-270 282-293 314-322 335-342 362-372 430-442 445-456 471-473 483-484 491 509-513 536-538 547-567 569-585 588-589
 ℹ   syncService.ts               |  82.96 |    78.00 |   85.19 | 65 70-73 126-132 134-140 144 183-200 205-206 211-216
 ℹ   transactionService.ts        |  92.66 |    80.65 |   85.71 | 70 76-80 108-109 123-126 132
 ℹ   voiceParserService.ts        |  78.45 |    51.11 |   64.00 | 49 183-188 196-232 259-260 286-308 315-324 327-345 372-374 388-397 411 433-434 444-445 455-459 465-474
@@ -60,12 +60,12 @@ E2E Proxy Server listening on http://127.0.0.1:38957/api
 ℹ   index.ts                     |  91.88 |    86.36 |   86.67 | 221-237 266-270
 ℹ  utils                         |        |          |         | 
 ℹ   categories.ts                |  91.19 |    90.00 |   50.00 | 51 147-159
-ℹ   dateTimeHelpers.ts           |  73.39 |    73.68 |   55.00 | 34-38 62-68 91-103 106-109
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                      |  73.60 |    65.22 |   72.73 | 
-ℹ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ   dateTimeHelpers.ts           |  72.73 |    73.68 |   55.00 | 34-38 62-68 91-103 106-110
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                      |  72.91 |    65.60 |   70.76 | 
+ℹ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:222) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:576) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 

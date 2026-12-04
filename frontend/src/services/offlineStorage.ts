@@ -43,6 +43,7 @@ export interface UnconfirmedSmsRecord {
   sender?: string | null;
   confidence: 'HIGH' | 'MEDIUM' | 'LOW';
   createdAt: string;
+  receivedAt?: number | null;
 }
 
 // Fallback in-memory/web store if SQLite native module is unavailable (e.g. web browser)
@@ -146,11 +147,17 @@ export const offlineStorage = {
           referenceNumber TEXT,
           sender TEXT,
           confidence TEXT NOT NULL,
-          createdAt TEXT NOT NULL
+          createdAt TEXT NOT NULL,
+          receivedAt INTEGER
         );
 
         CREATE INDEX IF NOT EXISTS idx_unconfirmed_sms_user ON unconfirmed_sms_transactions(userId, createdAt DESC);
       `);
+      try {
+        await db.execAsync(`ALTER TABLE unconfirmed_sms_transactions ADD COLUMN receivedAt INTEGER;`);
+      } catch {
+        // Column already exists on upgraded databases
+      }
       isDbInitialized = true;
     } catch (err) {
       console.error('[offlineStorage] Error initializing SQLite database schema:', err);
@@ -595,8 +602,8 @@ export const offlineStorage = {
     try {
       await db.runAsync(
         `INSERT OR REPLACE INTO unconfirmed_sms_transactions 
-         (id, clientTxId, userId, rawText, title, amount, type, category, date, accountHint, referenceNumber, sender, confidence, createdAt)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
+         (id, clientTxId, userId, rawText, title, amount, type, category, date, accountHint, referenceNumber, sender, confidence, createdAt, receivedAt)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
         [
           tx.id,
           tx.clientTxId,
@@ -612,6 +619,7 @@ export const offlineStorage = {
           tx.sender || null,
           tx.confidence,
           tx.createdAt,
+          tx.receivedAt ?? null,
         ]
       );
     } catch (err) {
@@ -651,6 +659,7 @@ export const offlineStorage = {
         sender: r.sender || null,
         confidence: r.confidence as 'HIGH' | 'MEDIUM' | 'LOW',
         createdAt: r.createdAt,
+        receivedAt: r.receivedAt !== undefined && r.receivedAt !== null ? Number(r.receivedAt) : null,
       }));
     } catch (err) {
       console.error('[offlineStorage] Failed to retrieve unconfirmed SMS transactions:', err);

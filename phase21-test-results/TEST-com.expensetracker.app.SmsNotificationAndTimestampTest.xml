@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.expensetracker.app.SmsNotificationAndTimestampTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:59:35.437Z" hostname="kali" time="0.05">
+  <properties/>
+  <testcase name="rejects OTP, failed, promotional, and balance-only SMS" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.011"/>
+  <testcase name="multipart credit SMS collapses to one dedupe key and detection-disabled suppresses notification" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.019"/>
+  <testcase name="notification channel and navigation intent constants match expected contract" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.0"/>
+  <testcase name="builds privacy-safe incoming money notification payload without exposing account numbers" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.012"/>
+  <testcase name="selectEarliestValidTimestamp preserves valid SMS timestamp and guards invalid zero or negative values" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.0"/>
+  <testcase name="detects valid bank debit and credit transaction SMS" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.002"/>
+  <testcase name="rejects credit-themed OTP, promotional, failed, credit-card-limit, balance-only Cr, and ambiguous SMS" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.0"/>
+  <testcase name="credit SMS patterns across bank, UPI, NEFT, IMPS, and bare amounts are recognized by native filter" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.002"/>
+  <testcase name="falls back to generic privacy copy when merchant contains sensitive digits or VPA" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.0"/>
+  <testcase name="dedupe key and notification ID are deterministic for same transaction and distinct for different refs" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.002"/>
+  <testcase name="builds privacy-safe notification payload without leaking account numbers or VPAs" classname="com.expensetracker.app.SmsNotificationAndTimestampTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

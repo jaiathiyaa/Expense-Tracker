@@ -9,6 +9,7 @@ const state = {
   },
   appStateListeners: new Set(),
   smsListeners: new Set(),
+  smsNotificationTapListeners: new Set(),
   appearanceScheme: 'light',
   appearanceListeners: new Set(),
   secureStoreMap: new Map(),
@@ -25,6 +26,7 @@ globalThis.__resetTestMocks__ = () => {
   state.nativeModules.SmsDetectionModule = null;
   state.nativeModules.FileExportModule = null;
   state.smsListeners.clear();
+  state.smsNotificationTapListeners.clear();
   state.appearanceScheme = 'light';
   state.appearanceListeners.clear();
   state.secureStoreMap.clear();
@@ -65,6 +67,12 @@ const mockReactNative = {
         state.smsListeners.add(cb);
         return {
           remove: () => state.smsListeners.delete(cb),
+        };
+      }
+      if (eventName === 'onSmsNotificationTap') {
+        state.smsNotificationTapListeners.add(cb);
+        return {
+          remove: () => state.smsNotificationTapListeners.delete(cb),
         };
       }
       return { remove: () => {} };

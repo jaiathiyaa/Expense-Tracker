@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-12-04T12:59:43.153Z",
+  "summary": {
+    "tests": 4,
+    "failed": 0,
+    "passed": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 278.886634
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 3250,
+      "totalBranchCount": 302,
+      "totalFunctionCount": 189,
+      "coveredLineCount": 2132,
+      "coveredBranchCount": 199,
+      "coveredFunctionCount": 106,
+      "coveredLinePercent": 65.60000000000001,
+      "coveredBranchPercent": 65.89403973509934,
+      "coveredFunctionPercent": 56.08465608465608
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/config.ts",
+        "totalLineCount": 42,
+        "coveredLineCount": 37,
+        "coveredLinePercent": 88.09523809523809,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 90,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/types.ts",
+        "totalLineCount": 77,
+        "coveredLineCount": 71,
+        "coveredLinePercent": 92.20779220779221,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 70,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 60
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
+        "totalLineCount": 290,
+        "coveredLineCount": 237,
+        "coveredLinePercent": 81.72413793103448,
+        "totalBranchCount": 53,
+        "coveredBranchCount": 24,
+        "coveredBranchPercent": 45.28301886792453,
+        "totalFunctionCount": 26,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 73.07692307692307
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 199,
+        "coveredLinePercent": 58.875739644970416,
+        "totalBranchCount": 23,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 52.17391304347826,
+        "totalFunctionCount": 28,
+        "coveredFunctionCount": 11,
+        "coveredFunctionPercent": 39.285714285714285
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
+        "totalLineCount": 755,
+        "coveredLineCount": 357,
+        "coveredLinePercent": 47.28476821192053,
+        "totalBranchCount": 48,
+        "coveredBranchCount": 23,
+        "coveredBranchPercent": 47.91666666666667,
+        "totalFunctionCount": 35,
+        "coveredFunctionCount": 18,
+        "coveredFunctionPercent": 51.42857142857142
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
+        "totalLineCount": 342,
+        "coveredLineCount": 128,
+        "coveredLinePercent": 37.42690058479532,
+        "totalBranchCount": 9,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 77.77777777777779,
+        "totalFunctionCount": 11,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 54.54545454545454
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
+        "totalLineCount": 800,
+        "coveredLineCount": 721,
+        "coveredLinePercent": 90.125,
+        "totalBranchCount": 106,
+        "coveredBranchCount": 83,
+        "coveredBranchPercent": 78.30188679245283,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 72.72727272727273
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
+        "totalLineCount": 270,
+        "coveredLineCount": 141,
+        "coveredLinePercent": 52.22222222222223,
+        "totalBranchCount": 22,
+        "coveredBranchCount": 16,
+        "coveredBranchPercent": 72.72727272727273,
+        "totalFunctionCount": 24,
+        "coveredFunctionCount": 12,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/transactionService.ts",
+        "totalLineCount": 177,
+        "coveredLineCount": 95,
+        "coveredLinePercent": 53.672316384180796,
+        "totalBranchCount": 8,
+        "coveredBranchCount": 6,
+        "coveredBranchPercent": 75,
+        "totalFunctionCount": 13,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 38.46153846153847
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/categories.ts",
+        "totalLineCount": 159,
+        "coveredLineCount": 146,
+        "coveredLinePercent": 91.82389937106919,
+        "totalBranchCount": 13,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 92.3076923076923,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 8,
+        "coveredFunctionPercent": 80
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "UT-P20-001: Recognizes standard credit SMS patterns (bank, UPI, NEFT, IMPS, generic) as INCOME",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 5.249141,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P20-002: Supports Indian currency formats (Rs.1,000, Rs 1000, INR 1,000.00, ₹1,000, and bare 1,000.00) while excluding balance",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.075227,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P20-003: Preserves debit EXPENSE behavior and handles refunds, credit card limit/payment, balance-only Cr, OTP, promo, failed, and ambiguous messages safely",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.841388,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P20-004: autoSmsService drains incoming credit SMS, preserves receivedAt & ISO timestamp, and confirms as INCOME",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.621008,
+      "nesting": 1
+    }
+  ]
+}

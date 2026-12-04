@@ -14,8 +14,28 @@ import { theme } from '../../theme';
 import { useSettings } from '../../context/SettingsContext';
 import { FormInput } from '../FormInput';
 import { PrimaryButton } from '../PrimaryButton';
-import { ParsedSmsTransaction } from '../../services/smsParserService';
+import { ParsedSmsTransaction, formatLocalDateYYYYMMDD } from '../../services/smsParserService';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../utils/categories';
+import { DatePickerField } from '../addTransaction/DatePickerField';
+import { TimePickerField } from '../addTransaction/TimePickerField';
+import { isValidDateTime, toIsoTimestamp, updateDatePreservingTime } from '../../utils/dateTimeHelpers';
+
+function resolveInitialTransactionDate(tx: ParsedSmsTransaction): Date {
+  if (tx.dateTime && isValidDateTime(tx.dateTime)) {
+    return new Date(tx.dateTime);
+  }
+  if (typeof tx.receivedAt === 'number' && Number.isFinite(tx.receivedAt) && tx.receivedAt > 0) {
+    return new Date(tx.receivedAt);
+  }
+  if (tx.date && /^\d{4}-\d{2}-\d{2}$/.test(tx.date.trim())) {
+    const [y, m, d] = tx.date.trim().split('-').map((n) => parseInt(n, 10));
+    return updateDatePreservingTime(new Date(), y, m - 1, d);
+  }
+  if (tx.date && isValidDateTime(tx.date)) {
+    return new Date(tx.date);
+  }
+  return new Date();
+}
 
 interface EditParsedTransactionModalProps {
   visible: boolean;
@@ -36,7 +56,7 @@ export const EditParsedTransactionModal: React.FC<EditParsedTransactionModalProp
   const [amountStr, setAmountStr] = useState('');
   const [type, setType] = useState<'EXPENSE' | 'INCOME'>('EXPENSE');
   const [category, setCategory] = useState('');
-  const [dateStr, setDateStr] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -45,7 +65,7 @@ export const EditParsedTransactionModal: React.FC<EditParsedTransactionModalProp
       setAmountStr(transaction.amount ? transaction.amount.toString() : '');
       setType(transaction.type);
       setCategory(transaction.category || (transaction.type === 'INCOME' ? 'Salary' : 'Food & Dining'));
-      setDateStr(transaction.date || new Date().toISOString().split('T')[0]);
+      setSelectedDate(resolveInitialTransactionDate(transaction));
       setError(null);
     }
   }, [transaction]);
@@ -64,8 +84,8 @@ export const EditParsedTransactionModal: React.FC<EditParsedTransactionModalProp
       return;
     }
 
-    if (!dateStr.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim())) {
-      setError('Date must be in YYYY-MM-DD format');
+    if (!isValidDateTime(selectedDate)) {
+      setError('Please select a valid date and time');
       return;
     }
 
@@ -77,7 +97,9 @@ export const EditParsedTransactionModal: React.FC<EditParsedTransactionModalProp
       amount: parsedAmount,
       type,
       category,
-      date: dateStr.trim(),
+      date: formatLocalDateYYYYMMDD(selectedDate),
+      dateTime: toIsoTimestamp(selectedDate),
+      receivedAt: selectedDate.getTime(),
       isValid: true,
       parseError: undefined,
     };
@@ -208,16 +230,20 @@ export const EditParsedTransactionModal: React.FC<EditParsedTransactionModalProp
               leftIcon={<Ionicons name="cash-outline" size={18} color={theme.colors.textSecondary} />}
             />
 
-            {/* Date */}
-            <FormInput
-              label="Date (YYYY-MM-DD)"
-              value={dateStr}
-              onChangeText={(text: string) => {
-                setDateStr(text);
+            {/* Date & Time */}
+            <DatePickerField
+              selectedDate={selectedDate}
+              onSelectDate={(nextDate) => {
+                setSelectedDate(nextDate);
                 if (error) setError(null);
               }}
-              placeholder="2026-10-23"
-              leftIcon={<Ionicons name="calendar-outline" size={18} color={theme.colors.textSecondary} />}
+            />
+            <TimePickerField
+              selectedDate={selectedDate}
+              onSelectTime={(nextTime) => {
+                setSelectedDate(nextTime);
+                if (error) setError(null);
+              }}
             />
 
             {/* Category Selector */}

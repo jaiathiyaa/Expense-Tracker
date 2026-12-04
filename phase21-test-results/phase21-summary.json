@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-04T12:59:54.823Z",
+  "phase21FrontendUnit": {
+    "tests": 2,
+    "failed": 0,
+    "passed": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 588.408571
+  },
+  "phase21Integration": {
+    "tests": 1,
+    "failed": 0,
+    "passed": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 1244.06701
+  },
+  "totalExecuted": 3,
+  "totalPassed": 3,
+  "totalFailed": 0
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
 import { theme } from '../theme';
@@ -30,6 +30,10 @@ import { EditParsedTransactionModal } from '../components/smart/EditParsedTransa
 import { getCategoryDefinition } from '../utils/categories';
 import { autoSmsService } from '../services/autoSmsService';
 import { UnconfirmedSmsRecord } from '../services/offlineStorage';
+import { formatTransactionDate } from '../utils/formatters';
+import { formatLocalDateYYYYMMDD } from '../services/smsParserService';
+import { isValidDateTime } from '../utils/dateTimeHelpers';
+import { nativeSmsModule } from '../services/nativeSmsModule';
 
 const SAMPLE_TEMPLATES = [
   {
@@ -52,6 +56,7 @@ const SAMPLE_TEMPLATES = [
 
 export const SmsImportScreen: React.FC = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const route = useRoute<RouteProp<RootStackParamList, 'SmsImport'>>();
   const { token, user } = useAuth();
   const { isDark, currencyInfo, autoSmsDetectionEnabled, smsPermissionStatus } = useSettings();
 
@@ -65,6 +70,7 @@ export const SmsImportScreen: React.FC = () => {
   const [importProgress, setImportProgress] = useState<{ current: number; total: number } | null>(null);
   const [importSuccessCount, setImportSuccessCount] = useState<number | null>(null);
   const [unconfirmedList, setUnconfirmedList] = useState<UnconfirmedSmsRecord[]>([]);
+  const autoOpenedFromNotifRef = useRef(false);
 
   // Load auto-detected unconfirmed transactions from SQLite
   useEffect(() => {
@@ -84,23 +90,54 @@ export const SmsImportScreen: React.FC = () => {
     return () => unsubscribe();
   }, [user?.id]);
 
-  const handleReviewAutoDetected = async () => {
+  // Reset notification auto-open guard when route param signals a fresh notification tap
+  useEffect(() => {
+    if (route.params?.fromNotification) {
+      autoOpenedFromNotifRef.current = false;
+      nativeSmsModule.cancelSmsNotifications().catch(() => {});
+      autoSmsService.drainPendingNativeSms().catch(() => {});
+    }
+  }, [route.params?.fromNotification, route.params?.smsId]);
+
+  const handleReviewAutoDetected = useCallback(async () => {
     if (unconfirmedList.length === 0) return;
 
-    const converted: ParsedSmsTransaction[] = unconfirmedList.map((item) => ({
-      id: item.id,
-      rawText: item.rawText,
-      title: item.title,
-      amount: item.amount,
-      type: item.type,
-      category: item.category || (item.type === 'INCOME' ? 'Salary' : 'Food & Dining'),
-      date: item.date,
-      accountHint: item.accountHint || undefined,
-      referenceNumber: item.referenceNumber || undefined,
-      sender: item.sender || undefined,
-      confidence: item.confidence,
-      isValid: true,
-    }));
+    const converted: ParsedSmsTransaction[] = unconfirmedList.map((item) => {
+      const hasFullInstant = isValidDateTime(item.date);
+      const localDate = hasFullInstant
+        ? formatLocalDateYYYYMMDD(new Date(item.date))
+        : typeof item.receivedAt === 'number' && item.receivedAt > 0
+        ? formatLocalDateYYYYMMDD(new Date(item.receivedAt))
+        : item.date.slice(0, 10);
+      const dateTime = hasFullInstant
+        ? new Date(item.date).toISOString()
+        : typeof item.receivedAt === 'number' && item.receivedAt > 0
+        ? new Date(item.receivedAt).toISOString()
+        : undefined;
+      const receivedAt =
+        typeof item.receivedAt === 'number' && item.receivedAt > 0
+          ? item.receivedAt
+          : dateTime
+          ? new Date(dateTime).getTime()
+          : undefined;
+
+      return {
+        id: item.id,
+        rawText: item.rawText,
+        title: item.title,
+        amount: item.amount,
+        type: item.type,
+        category: item.category || (item.type === 'INCOME' ? 'Salary' : 'Food & Dining'),
+        date: localDate,
+        dateTime,
+        receivedAt,
+        accountHint: item.accountHint || undefined,
+        referenceNumber: item.referenceNumber || undefined,
+        sender: item.sender || undefined,
+        confidence: item.confidence,
+        isValid: true,
+      };
+    });
 
     let flaggedResults = converted;
     if (token) {
@@ -119,7 +156,19 @@ export const SmsImportScreen: React.FC = () => {
         .map((item) => item.id)
     );
     setSelectedIds(validIds);
-  };
+  }, [unconfirmedList, token]);
+
+  useEffect(() => {
+    if (
+      route.params?.fromNotification &&
+      !autoOpenedFromNotifRef.current &&
+      unconfirmedList.length > 0 &&
+      parsedItems.length === 0
+    ) {
+      autoOpenedFromNotifRef.current = true;
+      handleReviewAutoDetected();
+    }
+  }, [route.params?.fromNotification, unconfirmedList, parsedItems.length, handleReviewAutoDetected]);
 
   // Handle parsing user input or pasted SMS
   const handleParse = async () => {
@@ -241,7 +290,7 @@ export const SmsImportScreen: React.FC = () => {
           amount: item.amount,
           type: item.type,
           category: item.category,
-          date: item.date,
+          date: item.dateTime || item.date,
           description: `Imported via SMS [${item.accountHint || 'Bank'}] ${item.referenceNumber ? `Ref: ${item.referenceNumber}` : ''}`.trim(),
         });
 
@@ -364,18 +413,25 @@ export const SmsImportScreen: React.FC = () => {
             ) : null}
 
             {/* Auto Detection Status Banner */}
-            <View style={[styles.statusBanner, isDark && styles.statusBannerDark]}>
+            <TouchableOpacity
+              style={[styles.statusBanner, isDark && styles.statusBannerDark]}
+              onPress={() => navigation.navigate('SmsReliability')}
+              activeOpacity={0.75}
+              accessibilityRole="button"
+              accessibilityLabel="Check background SMS reliability and MIUI settings"
+            >
               <Ionicons
                 name={autoSmsDetectionEnabled && smsPermissionStatus === 'granted' ? 'radio-button-on' : 'radio-button-off'}
                 size={14}
                 color={autoSmsDetectionEnabled && smsPermissionStatus === 'granted' ? '#10B981' : theme.colors.textMuted}
               />
-              <Text style={[styles.statusBannerText, isDark && styles.textMutedDark]}>
+              <Text style={[styles.statusBannerText, isDark && styles.textMutedDark, { flex: 1 }]}>
                 {autoSmsDetectionEnabled && smsPermissionStatus === 'granted'
-                  ? 'Auto-Detection Active: Listening for new bank SMS'
-                  : 'Auto-Detection Disabled: Tap Settings to enable zero-upload SMS monitoring'}
+                  ? 'Auto-Detection Active: Tap for MIUI / Battery Reliability Guide'
+                  : 'Auto-Detection Disabled: Tap for Setup & Battery Reliability Guide'}
               </Text>
-            </View>
+              <Ionicons name="chevron-forward" size={14} color={isDark ? '#94A3B8' : theme.colors.textMuted} />
+            </TouchableOpacity>
 
             <View style={[styles.card, isDark && styles.cardDark, theme.shadows.soft]}>
               <View style={styles.cardHeaderRow}>
@@ -564,7 +620,7 @@ export const SmsImportScreen: React.FC = () => {
                       </View>
                       <View style={styles.subMetaRow}>
                         <Text style={[styles.parsedDate, isDark && styles.textMutedDark]}>
-                          {item.date}
+                          {formatTransactionDate(item.dateTime || item.date)}
                         </Text>
                         {item.accountHint ? (
                           <>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:56:03.480Z",
+  "generatedAt": "2026-12-04T12:58:58.401Z",
   "summary": {
     "tests": 6,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 3540.112512
+    "duration_ms": 3535.48094
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 5357,
-      "totalBranchCount": 615,
-      "totalFunctionCount": 373,
-      "coveredLineCount": 4010,
-      "coveredBranchCount": 378,
-      "coveredFunctionCount": 267,
-      "coveredLinePercent": 74.85532947545268,
-      "coveredBranchPercent": 61.46341463414634,
-      "coveredFunctionPercent": 71.58176943699732
+      "totalLineCount": 5737,
+      "totalBranchCount": 639,
+      "totalFunctionCount": 393,
+      "coveredLineCount": 4229,
+      "coveredBranchCount": 391,
+      "coveredFunctionCount": 273,
+      "coveredLinePercent": 73.71448492243333,
+      "coveredBranchPercent": 61.18935837245696,
+      "coveredFunctionPercent": 69.46564885496184
     },
     "files": [
       {
@@ -86,15 +86,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
-        "totalLineCount": 263,
-        "coveredLineCount": 217,
-        "coveredLinePercent": 82.50950570342205,
-        "totalBranchCount": 52,
-        "coveredBranchCount": 26,
-        "coveredBranchPercent": 50,
-        "totalFunctionCount": 23,
-        "coveredFunctionCount": 18,
-        "coveredFunctionPercent": 78.26086956521739
+        "totalLineCount": 290,
+        "coveredLineCount": 239,
+        "coveredLinePercent": 82.41379310344827,
+        "totalBranchCount": 60,
+        "coveredBranchCount": 32,
+        "coveredBranchPercent": 53.333333333333336,
+        "totalFunctionCount": 26,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 73.07692307692307
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/dashboardService.ts",
@@ -134,24 +134,24 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
-        "totalLineCount": 142,
-        "coveredLineCount": 85,
-        "coveredLinePercent": 59.859154929577464,
-        "totalBranchCount": 11,
-        "coveredBranchCount": 7,
-        "coveredBranchPercent": 63.63636363636363,
-        "totalFunctionCount": 15,
-        "coveredFunctionCount": 6,
-        "coveredFunctionPercent": 40
+        "totalLineCount": 338,
+        "coveredLineCount": 185,
+        "coveredLinePercent": 54.73372781065089,
+        "totalBranchCount": 15,
+        "coveredBranchCount": 10,
+        "coveredBranchPercent": 66.66666666666666,
+        "totalFunctionCount": 28,
+        "coveredFunctionCount": 9,
+        "coveredFunctionPercent": 32.142857142857146
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 746,
-        "coveredLineCount": 428,
-        "coveredLinePercent": 57.37265415549599,
-        "totalBranchCount": 81,
+        "totalLineCount": 755,
+        "coveredLineCount": 427,
+        "coveredLinePercent": 56.556291390728475,
+        "totalBranchCount": 82,
         "coveredBranchCount": 38,
-        "coveredBranchPercent": 46.913580246913575,
+        "coveredBranchPercent": 46.34146341463415,
         "totalFunctionCount": 45,
         "coveredFunctionCount": 31,
         "coveredFunctionPercent": 68.88888888888889
@@ -182,15 +182,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
-        "totalLineCount": 653,
-        "coveredLineCount": 532,
-        "coveredLinePercent": 81.47013782542113,
-        "totalBranchCount": 62,
-        "coveredBranchCount": 37,
-        "coveredBranchPercent": 59.67741935483871,
-        "totalFunctionCount": 18,
-        "coveredFunctionCount": 11,
-        "coveredFunctionPercent": 61.111111111111114
+        "totalLineCount": 800,
+        "coveredLineCount": 630,
+        "coveredLinePercent": 78.75,
+        "totalBranchCount": 73,
+        "coveredBranchCount": 41,
+        "coveredBranchPercent": 56.16438356164384,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 13,
+        "coveredFunctionPercent": 59.09090909090909
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
@@ -266,9 +266,9 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/dateTimeHelpers.ts",
-        "totalLineCount": 109,
+        "totalLineCount": 110,
         "coveredLineCount": 80,
-        "coveredLinePercent": 73.39449541284404,
+        "coveredLinePercent": 72.72727272727273,
         "totalBranchCount": 19,
         "coveredBranchCount": 14,
         "coveredBranchPercent": 73.68421052631578,
@@ -284,7 +284,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1445.292088,
+      "duration_ms": 1588.993481,
       "nesting": 1
     },
     {
@@ -292,7 +292,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 480.74183,
+      "duration_ms": 454.439159,
       "nesting": 1
     },
     {
@@ -300,7 +300,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 445.430501,
+      "duration_ms": 393.682841,
       "nesting": 1
     },
     {
@@ -308,7 +308,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 439.647896,
+      "duration_ms": 377.519179,
       "nesting": 1
     },
     {
@@ -316,7 +316,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 452.420183,
+      "duration_ms": 374.339175,
       "nesting": 1
     },
     {
@@ -324,7 +324,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/frontendBackendFlow.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 3.115551,
+      "duration_ms": 5.025911,
       "nesting": 1
     }
   ]

@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-04T12:59:37.738Z",
+  "summary": {
+    "tests": 6,
+    "failed": 0,
+    "passed": 6,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "topLevel": 1,
+    "suites": 1,
+    "duration_ms": 682.440336
+  },
+  "coverage": {
+    "totals": {
+      "totalLineCount": 3589,
+      "totalBranchCount": 367,
+      "totalFunctionCount": 248,
+      "coveredLineCount": 2353,
+      "coveredBranchCount": 232,
+      "coveredFunctionCount": 143,
+      "coveredLinePercent": 65.56143772638619,
+      "coveredBranchPercent": 63.21525885558583,
+      "coveredFunctionPercent": 57.66129032258065
+    },
+    "files": [
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/config.ts",
+        "totalLineCount": 42,
+        "coveredLineCount": 37,
+        "coveredLinePercent": 88.09523809523809,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 90,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/api/types.ts",
+        "totalLineCount": 77,
+        "coveredLineCount": 71,
+        "coveredLinePercent": 92.20779220779221,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 70,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 60
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/navigation/navigationRef.ts",
+        "totalLineCount": 5,
+        "coveredLineCount": 5,
+        "coveredLinePercent": 100,
+        "totalBranchCount": 7,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 100,
+        "totalFunctionCount": 6,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 100
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
+        "totalLineCount": 290,
+        "coveredLineCount": 237,
+        "coveredLinePercent": 81.72413793103448,
+        "totalBranchCount": 59,
+        "coveredBranchCount": 31,
+        "coveredBranchPercent": 52.54237288135594,
+        "totalFunctionCount": 26,
+        "coveredFunctionCount": 20,
+        "coveredFunctionPercent": 76.92307692307693
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
+        "totalLineCount": 338,
+        "coveredLineCount": 240,
+        "coveredLinePercent": 71.00591715976331,
+        "totalBranchCount": 40,
+        "coveredBranchCount": 19,
+        "coveredBranchPercent": 47.5,
+        "totalFunctionCount": 31,
+        "coveredFunctionCount": 18,
+        "coveredFunctionPercent": 58.06451612903226
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
+        "totalLineCount": 755,
+        "coveredLineCount": 358,
+        "coveredLinePercent": 47.41721854304636,
+        "totalBranchCount": 51,
+        "coveredBranchCount": 26,
+        "coveredBranchPercent": 50.98039215686274,
+        "totalFunctionCount": 35,
+        "coveredFunctionCount": 19,
+        "coveredFunctionPercent": 54.285714285714285
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
+        "totalLineCount": 342,
+        "coveredLineCount": 128,
+        "coveredLinePercent": 37.42690058479532,
+        "totalBranchCount": 9,
+        "coveredBranchCount": 7,
+        "coveredBranchPercent": 77.77777777777779,
+        "totalFunctionCount": 11,
+        "coveredFunctionCount": 6,
+        "coveredFunctionPercent": 54.54545454545454
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsNotificationNavService.ts",
+        "totalLineCount": 190,
+        "coveredLineCount": 162,
+        "coveredLinePercent": 85.26315789473684,
+        "totalBranchCount": 53,
+        "coveredBranchCount": 43,
+        "coveredBranchPercent": 81.13207547169812,
+        "totalFunctionCount": 29,
+        "coveredFunctionCount": 17,
+        "coveredFunctionPercent": 58.620689655172406
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/smsParserService.ts",
+        "totalLineCount": 800,
+        "coveredLineCount": 636,
+        "coveredLinePercent": 79.5,
+        "totalBranchCount": 69,
+        "coveredBranchCount": 41,
+        "coveredBranchPercent": 59.42028985507246,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 72.72727272727273
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/syncService.ts",
+        "totalLineCount": 270,
+        "coveredLineCount": 141,
+        "coveredLinePercent": 52.22222222222223,
+        "totalBranchCount": 22,
+        "coveredBranchCount": 16,
+        "coveredBranchPercent": 72.72727272727273,
+        "totalFunctionCount": 24,
+        "coveredFunctionCount": 12,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/transactionService.ts",
+        "totalLineCount": 177,
+        "coveredLineCount": 95,
+        "coveredLinePercent": 53.672316384180796,
+        "totalBranchCount": 8,
+        "coveredBranchCount": 6,
+        "coveredBranchPercent": 75,
+        "totalFunctionCount": 13,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 38.46153846153847
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/categories.ts",
+        "totalLineCount": 159,
+        "coveredLineCount": 145,
+        "coveredLinePercent": 91.19496855345912,
+        "totalBranchCount": 10,
+        "coveredBranchCount": 9,
+        "coveredBranchPercent": 90,
+        "totalFunctionCount": 10,
+        "coveredFunctionCount": 5,
+        "coveredFunctionPercent": 50
+      },
+      {
+        "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/formatters.ts",
+        "totalLineCount": 144,
+        "coveredLineCount": 98,
+        "coveredLinePercent": 68.05555555555556,
+        "totalBranchCount": 19,
+        "coveredBranchCount": 11,
+        "coveredBranchPercent": 57.89473684210527,
+        "totalFunctionCount": 21,
+        "coveredFunctionCount": 8,
+        "coveredFunctionPercent": 38.095238095238095
+      }
+    ]
+  },
+  "tests": [
+    {
+      "name": "UT-P19-001: Cold start notification tap defers until auth & nav ready and executes exactly once",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 1.713043,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P19-002: Foreground and Background notification taps route cleanly; updates params when already on SmsImport",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.314136,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P19-003: Notification tap before login waits cleanly and routes right after user logs in",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.244566,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P19-004: nativeSmsModule notification helpers and tap listener bridge work dynamically via NativeModules",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 0.556063,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P19-005: SMS parser & timestamp context preserve exact SMS received date/time instead of midnight UTC shift",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 5.319584,
+      "nesting": 1
+    },
+    {
+      "name": "UT-P19-006: autoSmsService drains native queue, preserves multiple pending timestamps, and cancels alerts once cleared",
+      "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase19SmsNotificationsAndTimestamp.test.ts",
+      "line": 2,
+      "status": "passed",
+      "duration_ms": 15.34726,
+      "nesting": 1
+    }
+  ]
+}

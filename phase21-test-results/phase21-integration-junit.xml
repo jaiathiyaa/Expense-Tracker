@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Phase 21 Integration Tests: Background SMS Survival -> Reboot/Cold Start -> Auth-Gated Tap -> Confirm -> PostgreSQL" time="0.572262" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-04T12:59:53.994Z" hostname="sandbox">
+		<testcase name="IT-P21-001: Native SQLite items captured while process killed &amp; locked survive until auth completes, route once via notification tap, and persist exact timestamps to PostgreSQL" time="0.570181" classname="Phase 21 Integration Tests: Background SMS Survival -> Reboot/Cold Start -> Auth-Gated Tap -> Confirm -> PostgreSQL" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase21BackgroundReliability.integration.test.ts"/>
+	</testsuite>
+	<!-- tests 1 -->
+	<!-- suites 1 -->
+	<!-- pass 1 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1244.06701 -->
+</testsuites>

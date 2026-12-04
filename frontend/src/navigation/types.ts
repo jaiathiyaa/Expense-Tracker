@@ -10,7 +10,8 @@ export type RootStackParamList = {
   AddTransaction: { initialType?: 'EXPENSE' | 'INCOME'; editTransaction?: TransactionItem } | undefined;
   Settings: undefined;
   SmartFeatures: undefined;
-  SmsImport: undefined;
+  SmsImport: { fromNotification?: boolean; smsId?: string } | undefined;
+  SmsReliability: undefined;
   VoiceEntry: undefined;
   AiAssistant: undefined;
 };

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:54:06.689Z",
+  "generatedAt": "2026-12-04T12:59:36.825Z",
   "frontendBugFixUnit": {
     "tests": 27,
     "failed": 0,
@@ -9,7 +9,7 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 4,
-    "duration_ms": 625.466205
+    "duration_ms": 685.008272
   },
   "backendBugFixUnit": {
     "tests": 3,
@@ -20,7 +20,7 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 5348.381673
+    "duration_ms": 6825.976035
   },
   "phase18Integration": {
     "tests": 3,
@@ -31,7 +31,7 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 2593.852073
+    "duration_ms": 2414.722171
   },
   "totalExecuted": 33,
   "totalPassed": 33,

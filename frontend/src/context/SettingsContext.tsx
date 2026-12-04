@@ -120,6 +120,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         setSmsPermissionStatus(permStatus);
 
         // Sync with native layer
+        await nativeSmsModule.setNotificationsEnabled(storedNotifications);
         await nativeSmsModule.setDetectionEnabled(storedAutoSms && permStatus === 'granted');
       } catch (err) {
         console.warn('Failed to load initial settings:', err);
@@ -145,6 +146,10 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
   const setNotificationsEnabled = async (enabled: boolean) => {
     setNotificationsEnabledState(enabled);
     await settingsStorage.saveNotificationsEnabled(enabled);
+    await nativeSmsModule.setNotificationsEnabled(enabled);
+    if (enabled) {
+      await nativeSmsModule.requestNotificationPermission();
+    }
   };
 
   const toggleAutoSmsDetection = async (enable: boolean): Promise<boolean> => {
@@ -160,7 +165,11 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
       if (permStatus === 'granted') {
         setAutoSmsDetectionEnabledState(true);
         await settingsStorage.saveAutoSmsDetectionEnabled(true);
+        await nativeSmsModule.setNotificationsEnabled(notificationsEnabled);
         await nativeSmsModule.setDetectionEnabled(true);
+        if (notificationsEnabled) {
+          await nativeSmsModule.requestNotificationPermission();
+        }
         // Opportunistically drain any pending messages
         await autoSmsService.drainPendingNativeSms();
         return true;

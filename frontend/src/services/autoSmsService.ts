@@ -1,20 +1,35 @@
 import { AppState, AppStateStatus } from 'react-native';
 import { nativeSmsModule, RawIncomingSmsItem } from './nativeSmsModule';
-import { parseSingleSms } from './smsParserService';
+import { formatLocalDateYYYYMMDD, parseSingleSms } from './smsParserService';
 import { offlineStorage, UnconfirmedSmsRecord } from './offlineStorage';
 import { offlineTransactionService } from './offlineTransactionService';
 
 type AutoSmsListener = () => void;
+
+export function resolveValidSmsTimestamp(
+  item: Pick<RawIncomingSmsItem, 'receivedAt' | 'timestamp'>,
+  fallbackNow: number = Date.now()
+): number {
+  const candidates = [item?.receivedAt, item?.timestamp];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'number' && Number.isFinite(candidate) && candidate > 0) {
+      return Math.floor(candidate);
+    }
+  }
+  return fallbackNow;
+}
 
 function generateDedupeKey(userId: string, refNumber?: string, sender?: string, amount?: number, date?: string): string {
   if (refNumber && refNumber.trim().length >= 4) {
     const cleanRef = refNumber.replace(/[^a-zA-Z0-9]/g, '_');
     return `sms_${userId}_${cleanRef}`;
   }
-  // Fallback hash when refNumber is absent: sender + amount + date
+  // Fallback hash when refNumber is absent: sender + amount + local calendar date
   const cleanSender = (sender || 'bank').replace(/[^a-zA-Z0-9]/g, '');
   const cleanAmount = (amount || 0).toFixed(2).replace('.', '_');
-  const cleanDate = (date || new Date().toISOString().split('T')[0]).replace(/-/g, '');
+  const fallbackDate = formatLocalDateYYYYMMDD(new Date());
+  const datePrefix = date && /^\d{4}-\d{2}-\d{2}/.test(date) ? date.slice(0, 10) : fallbackDate;
+  const cleanDate = datePrefix.replace(/-/g, '');
   return `sms_${userId}_${cleanSender}_${cleanAmount}_${cleanDate}`;
 }
 
@@ -140,14 +155,15 @@ class AutoSmsService {
     }
 
     try {
-      const parsed = parseSingleSms(item.body, item.sender);
+      const receivedAt = resolveValidSmsTimestamp(item);
+      const parsed = parseSingleSms(item.body, item.sender, receivedAt);
       if (!parsed.isValid) {
         // Redacted debug log
         console.log(`[AutoSmsService] SMS ignored: ${parsed.parseError || 'Invalid transaction'}`);
         return false;
       }
 
-      // Generate stable deduplication key
+      // Generate stable deduplication key using calendar date + ref
       const clientTxId = generateDedupeKey(
         userId,
         parsed.referenceNumber,
@@ -163,6 +179,7 @@ class AutoSmsService {
         return false;
       }
 
+      const fullIsoTimestamp = parsed.dateTime || new Date(receivedAt).toISOString();
       const unconfirmedRecord: UnconfirmedSmsRecord = {
         id: `unconf_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         clientTxId,
@@ -172,12 +189,13 @@ class AutoSmsService {
         amount: parsed.amount,
         type: parsed.type,
         category: parsed.category,
-        date: parsed.date,
+        date: fullIsoTimestamp,
         accountHint: parsed.accountHint || null,
         referenceNumber: parsed.referenceNumber || null,
         sender: item.sender || null,
         confidence: parsed.confidence,
-        createdAt: new Date().toISOString(),
+        createdAt: new Date(receivedAt).toISOString(),
+        receivedAt,
       };
 
       await offlineStorage.saveUnconfirmedSmsTransaction(unconfirmedRecord);
@@ -234,6 +252,10 @@ class AutoSmsService {
 
       // Remove from unconfirmed review list
       await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId);
+      const remaining = await this.getUnconfirmedTransactions();
+      if (remaining.length === 0) {
+        nativeSmsModule.cancelSmsNotifications().catch(() => {});
+      }
       this.notify();
       return true;
     } catch (err) {
@@ -247,6 +269,10 @@ class AutoSmsService {
    */
   async discardTransaction(unconfirmedId: string): Promise<void> {
     await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId);
+    const remaining = await this.getUnconfirmedTransactions();
+    if (remaining.length === 0) {
+      nativeSmsModule.cancelSmsNotifications().catch(() => {});
+    }
     this.notify();
   }
 
@@ -256,6 +282,7 @@ class AutoSmsService {
   async clearAll(): Promise<void> {
     if (!this.activeUserId) return;
     await offlineStorage.clearAllUnconfirmedSms(this.activeUserId);
+    nativeSmsModule.cancelSmsNotifications().catch(() => {});
     this.notify();
   }
 }

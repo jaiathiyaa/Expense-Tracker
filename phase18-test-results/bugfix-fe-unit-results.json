@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:53:52.618Z",
+  "generatedAt": "2026-12-04T12:59:22.704Z",
   "summary": {
     "tests": 27,
     "failed": 0,
@@ -9,18 +9,18 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 4,
-    "duration_ms": 625.466205
+    "duration_ms": 685.008272
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3558,
-      "totalBranchCount": 422,
+      "totalLineCount": 3569,
+      "totalBranchCount": 423,
       "totalFunctionCount": 244,
-      "coveredLineCount": 2479,
+      "coveredLineCount": 2480,
       "coveredBranchCount": 283,
       "coveredFunctionCount": 176,
-      "coveredLinePercent": 69.67397414277684,
-      "coveredBranchPercent": 67.06161137440758,
+      "coveredLinePercent": 69.48725133090502,
+      "coveredBranchPercent": 66.903073286052,
       "coveredFunctionPercent": 72.1311475409836
     },
     "files": [
@@ -50,9 +50,9 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 746,
-        "coveredLineCount": 367,
-        "coveredLinePercent": 49.19571045576407,
+        "totalLineCount": 755,
+        "coveredLineCount": 366,
+        "coveredLinePercent": 48.47682119205298,
         "totalBranchCount": 58,
         "coveredBranchCount": 29,
         "coveredBranchPercent": 50,
@@ -134,9 +134,9 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/dateTimeHelpers.ts",
-        "totalLineCount": 109,
-        "coveredLineCount": 108,
-        "coveredLinePercent": 99.08256880733946,
+        "totalLineCount": 110,
+        "coveredLineCount": 109,
+        "coveredLinePercent": 99.0909090909091,
         "totalBranchCount": 41,
         "coveredBranchCount": 34,
         "coveredBranchPercent": 82.92682926829268,
@@ -149,18 +149,18 @@
         "totalLineCount": 144,
         "coveredLineCount": 95,
         "coveredLinePercent": 65.97222222222221,
-        "totalBranchCount": 16,
+        "totalBranchCount": 17,
         "coveredBranchCount": 11,
-        "coveredBranchPercent": 68.75,
+        "coveredBranchPercent": 64.70588235294117,
         "totalFunctionCount": 21,
         "coveredFunctionCount": 8,
         "coveredFunctionPercent": 38.095238095238095
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/utils/spendingOverviewHelpers.ts",
-        "totalLineCount": 214,
-        "coveredLineCount": 173,
-        "coveredLinePercent": 80.8411214953271,
+        "totalLineCount": 215,
+        "coveredLineCount": 174,
+        "coveredLinePercent": 80.93023255813954,
         "totalBranchCount": 49,
         "coveredBranchCount": 37,
         "coveredBranchPercent": 75.51020408163265,
@@ -188,7 +188,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 3.726373,
+      "duration_ms": 5.476107,
       "nesting": 2
     },
     {
@@ -196,7 +196,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.034198,
+      "duration_ms": 3.618002,
       "nesting": 2
     },
     {
@@ -204,7 +204,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 4.406418,
+      "duration_ms": 9.973908,
       "nesting": 2
     },
     {
@@ -212,7 +212,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.13363,
+      "duration_ms": 2.987848,
       "nesting": 2
     },
     {
@@ -220,7 +220,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.829582,
+      "duration_ms": 2.696211,
       "nesting": 2
     },
     {
@@ -228,7 +228,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 46.31403,
+      "duration_ms": 14.170396,
       "nesting": 2
     },
     {
@@ -236,7 +236,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 36.254058,
+      "duration_ms": 35.611054,
       "nesting": 2
     },
     {
@@ -244,7 +244,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 2.716882,
+      "duration_ms": 1.565334,
       "nesting": 2
     },
     {
@@ -252,7 +252,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.834627,
+      "duration_ms": 0.641405,
       "nesting": 2
     },
     {
@@ -260,7 +260,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.612381,
+      "duration_ms": 0.421779,
       "nesting": 2
     },
     {
@@ -268,7 +268,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.609505,
+      "duration_ms": 0.420555,
       "nesting": 2
     },
     {
@@ -276,7 +276,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.70991,
+      "duration_ms": 0.487364,
       "nesting": 2
     },
     {
@@ -284,7 +284,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.782978,
+      "duration_ms": 0.482425,
       "nesting": 2
     },
     {
@@ -292,7 +292,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.538223,
+      "duration_ms": 0.362158,
       "nesting": 2
     },
     {
@@ -300,7 +300,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.070222,
+      "duration_ms": 0.449809,
       "nesting": 2
     },
     {
@@ -308,7 +308,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.413171,
+      "duration_ms": 0.589794,
       "nesting": 2
     },
     {
@@ -316,7 +316,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.029772,
+      "duration_ms": 0.61468,
       "nesting": 2
     },
     {
@@ -324,7 +324,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.567647,
+      "duration_ms": 0.488388,
       "nesting": 2
     },
     {
@@ -332,7 +332,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 2.74711,
+      "duration_ms": 2.103024,
       "nesting": 2
     },
     {
@@ -340,7 +340,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1.70119,
+      "duration_ms": 0.967759,
       "nesting": 2
     },
     {
@@ -348,7 +348,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.426378,
+      "duration_ms": 0.238065,
       "nesting": 2
     },
     {
@@ -356,7 +356,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.395689,
+      "duration_ms": 0.208796,
       "nesting": 2
     },
     {
@@ -364,7 +364,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.884361,
+      "duration_ms": 0.534461,
       "nesting": 2
     },
     {
@@ -372,7 +372,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.699454,
+      "duration_ms": 0.475948,
       "nesting": 2
     },
     {
@@ -380,7 +380,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.87343,
+      "duration_ms": 0.972633,
       "nesting": 2
     },
     {
@@ -388,7 +388,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.374854,
+      "duration_ms": 0.418246,
       "nesting": 2
     },
     {
@@ -396,7 +396,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase18BugFixes.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 0.963718,
+      "duration_ms": 1.008624,
       "nesting": 2
     }
   ]

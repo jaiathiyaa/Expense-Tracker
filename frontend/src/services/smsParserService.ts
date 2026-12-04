@@ -7,7 +7,9 @@ export interface ParsedSmsTransaction {
   amount: number;
   type: 'EXPENSE' | 'INCOME';
   category: string;
-  date: string; // ISO string format YYYY-MM-DD
+  date: string; // YYYY-MM-DD local calendar date (backwards compatible)
+  dateTime?: string; // Full ISO-8601 instant preserving received SMS date & time
+  receivedAt?: number; // Original SMS timestampMillis (Unix ms)
   accountHint?: string;
   referenceNumber?: string;
   sender?: string;
@@ -15,6 +17,70 @@ export interface ParsedSmsTransaction {
   isValid: boolean;
   parseError?: string;
   isLikelyDuplicate?: boolean;
+}
+
+export function formatLocalDateYYYYMMDD(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function resolveSmsTimestampContext(
+  text: string,
+  receivedAtMs?: number
+): { date: string; dateTime: string; receivedAt?: number } {
+  const hasValidReceived =
+    typeof receivedAtMs === 'number' && Number.isFinite(receivedAtMs) && receivedAtMs > 0;
+  const safeReceivedMs = hasValidReceived ? Math.floor(receivedAtMs!) : undefined;
+  const baseClock = new Date(safeReceivedMs ?? Date.now());
+  const baseLocalDate = formatLocalDateYYYYMMDD(baseClock);
+
+  let dateStr = baseLocalDate;
+  let resolvedInstant = baseClock;
+
+  const dateMatch = text.match(
+    /\b(\d{1,2})[-/ ]([A-Za-z]{3}|\d{1,2})[-/ ](\d{2,4})\b/i
+  );
+
+  if (dateMatch) {
+    const day = parseInt(dateMatch[1], 10);
+    const monthRaw = dateMatch[2];
+    let year = parseInt(dateMatch[3], 10);
+    if (year < 100) year += 2000;
+
+    let month = -1;
+    if (/^\d+$/.test(monthRaw)) {
+      month = parseInt(monthRaw, 10) - 1;
+    } else {
+      const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      month = months.indexOf(monthRaw.toLowerCase().slice(0, 3));
+    }
+
+    if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
+      const parsedD = new Date(year, month, day);
+      if (!isNaN(parsedD.getTime())) {
+        dateStr = formatLocalDateYYYYMMDD(parsedD);
+        if (dateStr !== baseLocalDate) {
+          resolvedInstant = new Date(
+            parsedD.getFullYear(),
+            parsedD.getMonth(),
+            parsedD.getDate(),
+            baseClock.getHours(),
+            baseClock.getMinutes(),
+            baseClock.getSeconds(),
+            baseClock.getMilliseconds()
+          );
+        }
+      }
+    }
+  }
+
+  return {
+    date: dateStr,
+    dateTime: resolvedInstant.toISOString(),
+    ...(safeReceivedMs !== undefined ? { receivedAt: safeReceivedMs } : {}),
+  };
 }
 
 // Category keyword dictionary for smart auto-categorization
@@ -260,12 +326,17 @@ function cleanMerchantName(raw: string): string {
 /**
  * Parses an individual SMS message
  */
-export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransaction {
+export function parseSingleSms(
+  sms: string,
+  sender?: string,
+  receivedAtMs?: number
+): ParsedSmsTransaction {
   const id = `sms_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
   // Normalize unicode non-breaking spaces and whitespace
   const text = (sms || '')
     .replace(/[\u00A0\u200B\uFEFF]/g, ' ')
     .trim();
+  const timeCtx = resolveSmsTimestampContext(text, receivedAtMs);
 
   if (!text) {
     return {
@@ -275,7 +346,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -284,7 +357,11 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
   }
 
   // 1. Guard against OTPs and Security alerts
-  if (/\b(otp|one time password|verification code|secret code|login code|security code|auth code|password reset)\b/i.test(text)) {
+  if (
+    /\b(otp|one time password|verification code|secret code|login code|security code|auth code|password reset|do not share|valid for \d+\s*(?:min|mins|minute|minutes|sec|secs))\b/i.test(
+      text
+    )
+  ) {
     return {
       id,
       rawText: text,
@@ -292,7 +369,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type: 'EXPENSE',
       category: 'Bills & Utilities',
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -301,7 +380,11 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
   }
 
   // 2. Guard against Failed / Declined / Cancelled transactions
-  if (/\b(failed|declined|unsuccessful|cancelled|canceled|rejected|txn declined|payment failed|request failed)\b/i.test(text)) {
+  if (
+    /\b(failed|declined|unsuccessful|cancelled|canceled|rejected|txn declined|payment failed|request failed|has failed|could not be processed)\b/i.test(
+      text
+    )
+  ) {
     return {
       id,
       rawText: text,
@@ -309,7 +392,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -329,7 +414,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -337,13 +424,65 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
     };
   }
 
-  // 4. Guard against Balance-Only inquiries (no debit or credit action)
-  const textWithoutCardPhrases = text.replace(/\bcredit\s+(?:card|limit|line|score)\b/gi, '');
-  const hasDebit = /\b(debited|debit|spent|paid|sent|withdrawn|purchase|charged|deducted|txn of)\b/i.test(text);
-  const hasCredit = /\b(credited|credit|received|deposited|refund|refunded|cashback|added to)\b/i.test(textWithoutCardPhrases) && !/\bdebited\b/i.test(text);
+  // 4. Guard against Balance-Only inquiries, Payment Requests & Ambiguous debit/credit collisions
+  const textWithoutBalance = text.replace(
+    /(?:avl|avail|available|total|net|clear|closing|current|updated|a\/c|acct|account)?\s*bal(?:ance)?\s*(?:is|as\s+on|of)?\s*[:\-]?\s*(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?(?:\s*(?:cr|dr)\.?)?/gi,
+    ' '
+  );
+  const textWithoutCardPhrases = textWithoutBalance.replace(
+    /\b(?:credit|debit)\s+(?:card|limit|line|score)\b|\bcr\.?\s*card\b/gi,
+    ' '
+  );
+
+  if (/\b(?:payment\s+request|collect\s+request)\b/i.test(textWithoutCardPhrases) && !/\b(debited|credited)\b/i.test(textWithoutCardPhrases)) {
+    return {
+      id,
+      rawText: text,
+      title: 'Payment Request',
+      amount: 0,
+      type: 'EXPENSE',
+      category: EXPENSE_CATEGORIES[0].name,
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
+      sender,
+      confidence: 'LOW',
+      isValid: false,
+      parseError: 'Ignored collect/payment request without completed transaction.',
+    };
+  }
+
+  const isCreditCardPayment = /\bcredit\s+card\s+(?:bill\s+)?payment\b/i.test(textWithoutBalance);
+  const hasRefundSignal = /\b(refund|refunded|cashback|reversal|reversed)\b/i.test(textWithoutCardPhrases);
+  const hasPrimaryCreditAcct =
+    /\b(?:a\/c|acct|account)[^.\n]{0,40}\b(?:is\s+|has\s+been\s+)?(?:credited|deposited|cr)\b|\b(?:credited|deposited)\s+(?:to|in|into|with|by)\b/i.test(
+      textWithoutCardPhrases
+    );
+  const hasPrimaryDebitAcct =
+    /\b(?:a\/c|acct|account|card)[^.\n]{0,40}\b(?:is\s+|has\s+been\s+)?(?:debited|deducted|spent|charged)\b|\b(?:debited|deducted)\s+(?:from|by|with|for)\b/i.test(
+      textWithoutCardPhrases
+    );
+
+  const hasDebit =
+    /\b(debited|debit|spent|withdrawn|purchase|charged|deducted|txn of|payment successful)\b/i.test(textWithoutCardPhrases) ||
+    /\b(paid|sent)\b(?!\s+(?:to\s+you|you)\b)/i.test(textWithoutCardPhrases) ||
+    /\btransferred\b(?!\s+(?:to|in|into)\s+(?:your\s+)?(?:a\/c|acct|account|bank|you)\b)/i.test(textWithoutCardPhrases) ||
+    (isCreditCardPayment && !hasRefundSignal && !hasPrimaryCreditAcct);
+
+  const hasCredit =
+    !(isCreditCardPayment && !hasRefundSignal && !hasPrimaryCreditAcct) &&
+    (/\b(credited|deposited|refund|refunded|cashback|added to|added in|money received|amount received|payment received|refund received|credited to|credited in|credited into|transferred to your|transferred into your|remitted to your|deposited in|deposited into)\b/i.test(
+      textWithoutCardPhrases
+    ) ||
+      /\bcredit\s+(?:of|to|in|into|for|alert|notice)\b/i.test(textWithoutCardPhrases) ||
+      /\breceived\b(?!\s+(?:request|otp|complaint))/i.test(textWithoutCardPhrases) ||
+      /\b(?:sent|paid)\s+(?:to\s+you|you)\b/i.test(textWithoutCardPhrases) ||
+      /\bcr\b(?=(?:\s*(?:to|in|into|by|from|for|amt|amount|rs|inr|₹|$|\.|,|\/|\d)))/i.test(
+        textWithoutCardPhrases
+      ));
 
   if (!hasDebit && !hasCredit) {
-    const isBalanceOnly = /\b(available balance|avail bal|avl bal|current balance|total balance|bal is|balance:)\b/i.test(text);
+    const isBalanceOnly = /\b(available balance|avail bal|avl bal|current balance|total balance|closing balance|updated balance|bal is|balance:)\b/i.test(text);
     return {
       id,
       rawText: text,
@@ -351,7 +490,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type: 'EXPENSE',
       category: EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -361,28 +502,52 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
     };
   }
 
-  const type: 'EXPENSE' | 'INCOME' = hasCredit ? 'INCOME' : 'EXPENSE';
+  let type: 'EXPENSE' | 'INCOME';
+  if (hasDebit && hasCredit) {
+    if (hasRefundSignal && !hasPrimaryDebitAcct) {
+      type = 'INCOME';
+    } else if (hasPrimaryCreditAcct && !hasPrimaryDebitAcct) {
+      type = 'INCOME';
+    } else if (hasPrimaryDebitAcct && !hasPrimaryCreditAcct) {
+      type = 'EXPENSE';
+    } else {
+      return {
+        id,
+        rawText: text,
+        title: 'Ambiguous Transaction',
+        amount: 0,
+        type: 'EXPENSE',
+        category: EXPENSE_CATEGORIES[0].name,
+        date: timeCtx.date,
+        dateTime: timeCtx.dateTime,
+        receivedAt: timeCtx.receivedAt,
+        sender,
+        confidence: 'LOW',
+        isValid: false,
+        parseError: 'Ambiguous message contains both debit and credit indicators.',
+      };
+    }
+  } else {
+    type = hasCredit ? 'INCOME' : 'EXPENSE';
+  }
 
   // 5. Amount Extraction:
-  // Strip out available balance clauses first so available balance isn't mistaken for transaction amount
-  const textWithoutBalance = text.replace(
-    /(?:avl|avail|available|total|net|clear)\s*bal(?:ance)?\s*[:\-]?\s*(?:rs\.?|inr|₹)?\s*[\d,]+(?:\.\d{1,2})?/gi,
-    ''
-  );
-
+  // Supports Rs.1,000 / Rs 1000 / INR 1,000.00 / ₹1,000 / 1,000.00 while excluding balance clauses & account digits
   let amount: number | null = null;
   const amountRegexes = [
-    // Direct action amounts: "debited by Rs 450", "credited with Rs 1,200", "spent Rs 200"
-    /(?:debited(?:\s+by|\s+for)?|credited(?:\s+with)?|spent|paid|purchase of|txn of|withdrawn)\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i,
-    // "Rs. 450.00 debited/spent"
-    /(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)\s*(?:debited|credited|spent|paid|towards|to|at)/i,
-    // Fallback on cleaned text without balance
+    // Direct action amounts: "debited by Rs 450", "credited with Rs.1,000.00", "credited by 1,000.00"
+    /(?:debited(?:\s+by|\s+for|\s+with)?|credited(?:\s+with|\s+by|\s+for)?|deposited(?:\s+with|\s+by)?|received|transferred|spent|paid|purchase of|txn of|withdrawn)\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i,
+    // "Rs. 450.00 debited/credited/spent"
+    /(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)\s*(?:debited|credited|received|deposited|transferred|spent|paid|cr|dr|towards|to|at)/i,
+    // Currency-prefixed or currency-suffixed on balance-stripped text
     /(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i,
     /([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹)/i,
+    // Formatted bare currency numbers without Rs/INR/₹ (e.g., "1,000.00" or "1,000" or "750.00")
+    /\b(\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?|\d+\.\d{2})\b/,
   ];
 
   for (const regex of amountRegexes) {
-    const match = textWithoutBalance.match(regex) || text.match(regex);
+    const match = textWithoutBalance.match(regex);
     if (match && match[1]) {
       const sanitized = match[1].replace(/,/g, '');
       const val = parseFloat(sanitized);
@@ -401,7 +566,9 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
       amount: 0,
       type,
       category: type === 'INCOME' ? INCOME_CATEGORIES[0].name : EXPENSE_CATEGORIES[0].name,
-      date: new Date().toISOString().split('T')[0],
+      date: timeCtx.date,
+      dateTime: timeCtx.dateTime,
+      receivedAt: timeCtx.receivedAt,
       sender,
       confidence: 'LOW',
       isValid: false,
@@ -439,18 +606,26 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
   let rawMerchant = '';
 
   if (type === 'INCOME') {
-    // Patterns for income: "by Salary", "from Zomato", "by XYZ", "refund from Amazon"
+    // Patterns for income: "from ABC via UPI", "by Salary", "paid by XYZ", "refund from Amazon"
     const creditMatches = [
-      /(?:by|from)\s+([A-Za-z0-9\s&'-]+?)(?:\s+(?:on|ref|avl|bal|info|\.))/i,
-      /refund\s+(?:of\s+[^\s]+\s+)?from\s+([A-Za-z0-9\s&'-]+)/i,
+      /(?:from|paid by|sent by|by)\s+(?!(?:rs\.?|inr|₹|\d{4,}|a\/c|acct|your\s+a\/c)\b)([A-Za-z][A-Za-z0-9\s&'.-]+?)(?:\s+(?:via|through|on|using|ref|utr|avl|avail|bal|info|for)\b|[.,;\n]|$)/i,
+      /refund\s+(?:of\s+[^\s]+\s+)?from\s+([A-Za-z][A-Za-z0-9\s&'.-]+?)(?:\s+(?:via|on|ref|avl|bal)\b|[.,;\n]|$)/i,
+      /([A-Za-z][A-Za-z0-9\s&'.-]+?)\s+has\s+(?:sent|paid)\b/i,
       /(?:salary|payroll|dividend|interest|cashback)/i,
     ];
 
     for (const rx of creditMatches) {
       const match = text.match(rx);
       if (match) {
-        rawMerchant = match[1] || match[0];
-        break;
+        const candidate = (match[1] || match[0] || '').trim();
+        if (
+          candidate &&
+          !/^(?:rs\.?|inr|₹|neft|imps|rtgs|upi|your|a\/c|acct|account)/i.test(candidate) &&
+          !/\d{4,}/.test(candidate)
+        ) {
+          rawMerchant = candidate;
+          break;
+        }
       }
     }
 
@@ -513,38 +688,8 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
 
   const title = cleanMerchantName(rawMerchant || (type === 'INCOME' ? 'Received Funds' : 'Expense'));
 
-  // 6. Date Extraction
-  let dateStr = new Date().toISOString().split('T')[0];
-
-  // Try extracting date formats like "23-OCT-26", "23/10/2026", "23-10-26", "23 Oct 2026"
-  const dateMatch = text.match(
-    /\b(\d{1,2})[-/ ]([A-Za-z]{3}|\d{1,2})[-/ ](\d{2,4})\b/i
-  );
-
-  if (dateMatch) {
-    const day = parseInt(dateMatch[1], 10);
-    const monthRaw = dateMatch[2];
-    let year = parseInt(dateMatch[3], 10);
-    if (year < 100) year += 2000;
-
-    let month = -1;
-    if (/^\d+$/.test(monthRaw)) {
-      month = parseInt(monthRaw, 10) - 1;
-    } else {
-      const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-      month = months.indexOf(monthRaw.toLowerCase().slice(0, 3));
-    }
-
-    if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
-      const parsedD = new Date(year, month, day);
-      if (!isNaN(parsedD.getTime())) {
-        const y = parsedD.getFullYear();
-        const m = String(parsedD.getMonth() + 1).padStart(2, '0');
-        const d = String(parsedD.getDate()).padStart(2, '0');
-        dateStr = `${y}-${m}-${d}`;
-      }
-    }
-  }
+  // 6. Date & Time Extraction (preserving actual received SMS timestamp when provided)
+  const dateStr = timeCtx.date;
 
   // 7. Auto Category Guess
   const category = guessCategory(`${title} ${text}`, type);
@@ -565,6 +710,8 @@ export function parseSingleSms(sms: string, sender?: string): ParsedSmsTransacti
     type,
     category,
     date: dateStr,
+    dateTime: timeCtx.dateTime,
+    receivedAt: timeCtx.receivedAt,
     accountHint,
     referenceNumber,
     sender,
