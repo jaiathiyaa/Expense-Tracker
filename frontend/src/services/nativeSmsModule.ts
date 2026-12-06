@@ -218,6 +218,23 @@ export const nativeSmsModule = {
   },
 
   /**
+   * Clears any native pending entry and cancels the tray notification matching a specific clientTxId.
+   */
+  async cancelSmsNotificationByClientTxId(clientTxId: string): Promise<boolean> {
+    if (!clientTxId) return false;
+    const mod = getSmsDetectionModule();
+    if (!mod || typeof mod.cancelSmsNotificationByClientTxId !== 'function') {
+      return false;
+    }
+    try {
+      return Boolean(await mod.cancelSmsNotificationByClientTxId(clientTxId));
+    } catch (err) {
+      console.warn('[nativeSmsModule] cancelSmsNotificationByClientTxId error:', err);
+      return false;
+    }
+  },
+
+  /**
    * Queries Android/MIUI background SMS reliability telemetry (read-only).
    */
   async getReliabilityDiagnostics(): Promise<SmsReliabilityDiagnostics | null> {
@@ -296,7 +313,7 @@ export const nativeSmsModule = {
    */
   async clearPendingIncomingSms(ids: string[]): Promise<void> {
     const mod = getSmsDetectionModule();
-    if (!mod || ids.length === 0) return;
+    if (!mod || typeof mod.clearPendingIncomingSms !== 'function' || ids.length === 0) return;
     try {
       await mod.clearPendingIncomingSms(ids);
     } catch (err) {

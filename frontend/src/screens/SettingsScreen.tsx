@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
 import { theme } from '../theme';
@@ -37,6 +37,7 @@ export const SettingsScreen: React.FC = () => {
     autoSmsDetectionEnabled,
     smsPermissionStatus,
     unconfirmedSmsCount,
+    refreshUnconfirmedCount,
     toggleAutoSmsDetection,
     openSmsAppSettings,
     exportTransactions,
@@ -53,6 +54,12 @@ export const SettingsScreen: React.FC = () => {
   // Export status feedback
   const [exportNotice, setExportNotice] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshUnconfirmedCount();
+    }, [refreshUnconfirmedCount])
+  );
 
   const handleExport = async () => {
     setExportNotice(null);

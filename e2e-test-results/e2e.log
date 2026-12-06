@@ -1,28 +1,28 @@
 === Phase 17 End-to-End (E2E) Test Orchestrator ===
-Timestamp: 2026-12-04T14:35:18.936Z
+Timestamp: 2026-12-06T09:04:09.866Z
 Target DB: 127.0.0.1:55432/expense_tracker_test (isolated test cluster)
 Isolated PostgreSQL 18 test instance started on 127.0.0.1:55432.
-Mock OpenAI server listening on http://127.0.0.1:35297/v1
+Mock OpenAI server listening on http://127.0.0.1:42407/v1
 Prisma migrations verified/applied on expense_tracker_test.
-Backend worker #1 running (PID=527, port=32917).
-E2E Proxy Server listening on http://127.0.0.1:41135/api
+Backend worker #1 running (PID=202, port=40995).
+E2E Proxy Server listening on http://127.0.0.1:37665/api
 
 --- Executing Phase 17 E2E Scenarios (E2E-001 to E2E-013) ---
 ▶ Phase 17 E2E User Journeys (E2E-001 through E2E-013)
-  ✔ E2E-001: Complete authentication flow (register, persist session, logout, invalid login, valid login, protected 401) (849.280191ms)
-  ✔ E2E-002: Expense creation updates list & dashboard and survives true backend OS process restart (2182.489654ms)
-  ✔ E2E-003: Income creation classification, income totals, and net balance calculation (420.742652ms)
-  ✔ E2E-004: Edit and delete transaction updates PostgreSQL and recalculates dashboard totals (416.359347ms)
-  ✔ E2E-005: Filtering by type & date range and multi-page pagination consistency (457.597113ms)
-  ✔ E2E-006: Insights analytics category percentages, time series, period comparison & empty state (415.054481ms)
-  ✔ E2E-007: Offline queue -> restart persistence -> reconnect auto-sync -> idempotency (2409.159183ms)
-  ✔ E2E-008: Automatic SMS detection filters OTP, classifies credit card debit as EXPENSE, dedupes & persists (427.210141ms)
-  ✔ E2E-009: Voice recognition transcript parsing (including day before yesterday fix) & PostgreSQL persistence (402.74877ms)
-  ✔ E2E-010: CSV export (Downloads save, Share sheet bridge, special character escaping & FileProvider config) (379.51643ms)
-  ✔ E2E-011: AI Assistant with mocked OpenAI + deterministic DB grounding + graceful outage fallback (1436.765854ms)
-  ✔ E2E-012: Dark mode persistence across app reload & complete component theme audit (BUG-IT-004) (11.681358ms)
-  ✔ E2E-013: Cross-user isolation and Android release manifest/FileProvider/SMS configuration checks (795.162287ms)
-✔ Phase 17 E2E User Journeys (E2E-001 through E2E-013) (10610.935043ms)
+  ✔ E2E-001: Complete authentication flow (register, persist session, logout, invalid login, valid login, protected 401) (1083.145696ms)
+  ✔ E2E-002: Expense creation updates list & dashboard and survives true backend OS process restart (3931.345847ms)
+  ✔ E2E-003: Income creation classification, income totals, and net balance calculation (501.095063ms)
+  ✔ E2E-004: Edit and delete transaction updates PostgreSQL and recalculates dashboard totals (502.899842ms)
+  ✔ E2E-005: Filtering by type & date range and multi-page pagination consistency (516.806424ms)
+  ✔ E2E-006: Insights analytics category percentages, time series, period comparison & empty state (471.560331ms)
+  ✔ E2E-007: Offline queue -> restart persistence -> reconnect auto-sync -> idempotency (3554.22158ms)
+  ✔ E2E-008: Automatic SMS detection filters OTP, classifies credit card debit as EXPENSE, dedupes & persists (528.117202ms)
+  ✔ E2E-009: Voice recognition transcript parsing (including day before yesterday fix) & PostgreSQL persistence (458.96569ms)
+  ✔ E2E-010: CSV export (Downloads save, Share sheet bridge, special character escaping & FileProvider config) (442.126719ms)
+  ✔ E2E-011: AI Assistant with mocked OpenAI + deterministic DB grounding + graceful outage fallback (1429.675345ms)
+  ✔ E2E-012: Dark mode persistence across app reload & complete component theme audit (BUG-IT-004) (14.802489ms)
+  ✔ E2E-013: Cross-user isolation and Android release manifest/FileProvider/SMS configuration checks (955.250936ms)
+✔ Phase 17 E2E User Journeys (E2E-001 through E2E-013) (14397.386609ms)
 ℹ tests 13
 ℹ suites 1
 ℹ pass 13
@@ -30,42 +30,44 @@ E2E Proxy Server listening on http://127.0.0.1:41135/api
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 10814.175987
+ℹ duration_ms 14736.913719
 ℹ start of coverage report
-ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ file                           | line % | branch % | funcs % | uncovered lines
-ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ src                            |        |          |         | 
-ℹ  api                           |        |          |         | 
-ℹ   config.ts                    |  92.86 |    92.31 |   70.00 | 40-42
-ℹ   types.ts                     |  96.10 |    84.62 |  100.00 | 37-39
-ℹ  services                      |        |          |         | 
-ℹ   assistantService.ts          |  71.00 |    57.14 |   77.78 | 61-62 64-66 69-76 78-92 94
-ℹ   authService.ts               |  79.31 |    76.19 |   73.33 | 68-70 76-84 108-114 116-121 123-126 128
-ℹ   authStorage.ts               |  86.21 |    77.27 |  100.00 | 18 50-52 55-58
-ℹ   autoSmsService.ts            |  83.10 |    54.69 |   73.08 | 67-83 93-94 97-101 122 149 164-166 202-204 206-214 216-221 224-225
-ℹ   dashboardService.ts          |  84.62 |    63.64 |   81.25 | 58-59 78-83 85-93 116-129 131-133
-ℹ   insightsService.ts           |  88.79 |    66.67 |   90.00 | 53 69-71 73-81
-ℹ   nativeExportModule.ts        |  68.90 |    56.67 |   73.68 | 24-26 36 50 58-62 72 76-77 84-97 110 112-113 118-124 135-147 150
-ℹ   nativeSmsModule.ts           |  54.73 |    66.67 |   32.14 | 47-55 58-61 63-73 75-81 83-89 91-95 97-103 105-111 113-123 125-136 138-147 152-157 159-164 166-174 176-182 184-191 193-198 200-206 208-212 214-222
-ℹ   offlineStorage.ts            |  51.86 |    51.43 |   67.50 | 72-79 81 89-181 183-210 212-213 215-222 224-264 271-284 290-291 300-315 333-347 350-360 373-392 394-406 408-432 452-465 482-504 509-514 516-529 547-555 557-561 563-566 569-572
-ℹ   offlineTransactionService.ts |  49.12 |    72.22 |   63.64 | 72-88 90-162 164-183 185-248
-ℹ   settingsStorage.ts           |  88.64 |    68.00 |   88.89 | 61-62 67-69 77-78 81-83
-ℹ   smsParserService.ts          |  83.25 |    69.47 |   68.18 | 64-66 233-236 247-250 267-270 282-293 314-322 335-342 362-372 430-442 445-456 471-473 483-484 491 509-513 536-538 547-567 569-585 588-589
-ℹ   syncService.ts               |  82.96 |    78.00 |   85.19 | 65 70-73 126-132 134-140 144 183-200 205-206 211-216
-ℹ   transactionService.ts        |  92.66 |    80.65 |   85.71 | 70 76-80 108-109 123-126 132
-ℹ   voiceParserService.ts        |  78.45 |    51.11 |   64.00 | 49 183-188 196-232 259-260 286-308 315-324 327-345 372-374 388-397 411 433-434 444-445 455-459 465-474
-ℹ   voiceRecognitionService.ts   |  59.41 |    46.51 |   58.62 | 44-46 48 56-66 79-80 82-112 116-117 119-144 153-162 168-171 177-180 213-238 245 253-256 258-363 365-378 381
-ℹ  theme                         |        |          |         | 
-ℹ   index.ts                     |  91.88 |    86.36 |   86.67 | 221-237 266-270
-ℹ  utils                         |        |          |         | 
-ℹ   categories.ts                |  91.19 |    90.00 |   50.00 | 51 147-159
-ℹ   dateTimeHelpers.ts           |  72.73 |    73.68 |   55.00 | 34-38 62-68 91-103 106-110
-ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                      |  72.77 |    65.60 |   70.57 | 
-ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file                              | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src                               |        |          |         | 
+ℹ  api                              |        |          |         | 
+ℹ   config.ts                       |  92.86 |    92.31 |   70.00 | 40-42
+ℹ   types.ts                        |  96.10 |    84.62 |  100.00 | 37-39
+ℹ  services                         |        |          |         | 
+ℹ   assistantService.ts             |  71.00 |    57.14 |   77.78 | 61-62 64-66 69-76 78-92 94
+ℹ   authService.ts                  |  79.31 |    76.19 |   73.33 | 68-70 76-84 108-114 116-121 123-126 128
+ℹ   authStorage.ts                  |  86.21 |    77.27 |  100.00 | 18 50-52 55-58
+ℹ   autoSmsService.ts               |  76.65 |    54.69 |   67.86 | 67-88 98 101-105 127 154 169-171 217-218 220-243 245-259 261-263 265
+ℹ   dashboardService.ts             |  84.62 |    63.64 |   81.25 | 58-59 78-83 85-93 116-129 131-133
+ℹ   insightsService.ts              |  88.79 |    66.67 |   90.00 | 53 69-71 73-81
+ℹ   nativeExportModule.ts           |  68.90 |    56.67 |   73.68 | 24-26 36 50 58-62 72 76-77 84-97 110 112-113 118-124 135-147 150
+ℹ   nativeSmsModule.ts              |  55.49 |    57.89 |   34.48 | 47-55 58-61 63-73 75-81 83-89 91-95 97-103 105-111 113-123 125-136 138-147 152-157 162-165 167-175 177-187 189-195 197-204 206-211 213-220 222-225 227-231
+ℹ   notificationCenterRepository.ts |  44.97 |    64.29 |   42.11 | 42-50 52-103 105-124 126-144 146-159 165-166 169-170 172-189 191-206 208-223 225-232 234-251 254-256
+ℹ   notificationCenterService.ts    |  45.66 |    82.35 |   44.00 | 56 58-83 85-98 100-179 181-185 187-194 196-197 199-201 203-206 217-226 228-229 231-239 241-244 249
+ℹ   offlineStorage.ts               |  49.64 |    49.35 |   68.29 | 72-80 90-187 189-218 220-221 223-230 232-271 279-292 298-299 305 307-323 334-335 338-355 357-367 377-399 401-414 416-439 459-473 478 480 490-511 520-525 528-530 532-546 548-563 585-589 591-598 600-605 607-609 611-613 615
+ℹ   offlineTransactionService.ts    |  49.12 |    72.22 |   63.64 | 72-88 90-162 164-183 185-248
+ℹ   settingsStorage.ts              |  88.64 |    68.00 |   88.89 | 61-62 67-69 77-78 81-83
+ℹ   smsParserService.ts             |  83.25 |    69.47 |   68.18 | 64-66 233-236 247-250 267-270 282-293 314-322 335-342 362-372 430-442 445-456 471-473 483-484 491 509-513 536-538 547-567 569-585 588-589
+ℹ   syncService.ts                  |  82.96 |    78.00 |   85.19 | 65 70-73 126-132 134-140 144 183-200 205-206 211-216
+ℹ   transactionService.ts           |  92.66 |    80.65 |   85.71 | 70 76-80 108-109 123-126 132
+ℹ   voiceParserService.ts           |  78.45 |    51.11 |   64.00 | 49 183-188 196-232 259-260 286-308 315-324 327-345 372-374 388-397 411 433-434 444-445 455-459 465-474
+ℹ   voiceRecognitionService.ts      |  59.41 |    46.51 |   58.62 | 44-46 48 56-66 79-80 82-112 116-117 119-144 153-162 168-171 177-180 213-238 245 253-256 258-363 365-378 381
+ℹ  theme                            |        |          |         | 
+ℹ   index.ts                        |  91.88 |    86.36 |   86.67 | 221-237 266-270
+ℹ  utils                            |        |          |         | 
+ℹ   categories.ts                   |  91.19 |    90.00 |   50.00 | 51 147-159
+ℹ   dateTimeHelpers.ts              |  72.73 |    73.68 |   55.00 | 34-38 62-68 91-103 106-110
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                         |  69.26 |    65.38 |   67.59 | 
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:564) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:240) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 

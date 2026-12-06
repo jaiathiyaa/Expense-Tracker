@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:29:56.133Z",
+  "generatedAt": "2026-12-06T09:05:14.152Z",
   "summary": {
     "tests": 1,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 630.632451
+    "duration_ms": 966.492852
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 4285,
-      "totalBranchCount": 426,
-      "totalFunctionCount": 272,
-      "coveredLineCount": 2853,
-      "coveredBranchCount": 242,
-      "coveredFunctionCount": 172,
-      "coveredLinePercent": 66.5810968494749,
-      "coveredBranchPercent": 56.8075117370892,
-      "coveredFunctionPercent": 63.23529411764706
+      "totalLineCount": 4421,
+      "totalBranchCount": 441,
+      "totalFunctionCount": 278,
+      "coveredLineCount": 2919,
+      "coveredBranchCount": 248,
+      "coveredFunctionCount": 175,
+      "coveredLinePercent": 66.02578602126215,
+      "coveredBranchPercent": 56.235827664399096,
+      "coveredFunctionPercent": 62.94964028776978
     },
     "files": [
       {
@@ -62,15 +62,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/autoSmsService.ts",
-        "totalLineCount": 290,
-        "coveredLineCount": 234,
-        "coveredLinePercent": 80.6896551724138,
+        "totalLineCount": 334,
+        "coveredLineCount": 247,
+        "coveredLinePercent": 73.95209580838323,
         "totalBranchCount": 55,
         "coveredBranchCount": 25,
         "coveredBranchPercent": 45.45454545454545,
-        "totalFunctionCount": 26,
+        "totalFunctionCount": 28,
         "coveredFunctionCount": 19,
-        "coveredFunctionPercent": 73.07692307692307
+        "coveredFunctionPercent": 67.85714285714286
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/dashboardService.ts",
@@ -86,51 +86,51 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/nativeSmsModule.ts",
-        "totalLineCount": 338,
-        "coveredLineCount": 191,
-        "coveredLinePercent": 56.50887573964497,
-        "totalBranchCount": 20,
-        "coveredBranchCount": 11,
-        "coveredBranchPercent": 55.00000000000001,
-        "totalFunctionCount": 28,
-        "coveredFunctionCount": 10,
-        "coveredFunctionPercent": 35.714285714285715
+        "totalLineCount": 355,
+        "coveredLineCount": 204,
+        "coveredLinePercent": 57.46478873239437,
+        "totalBranchCount": 23,
+        "coveredBranchCount": 12,
+        "coveredBranchPercent": 52.17391304347826,
+        "totalFunctionCount": 29,
+        "coveredFunctionCount": 11,
+        "coveredFunctionPercent": 37.93103448275862
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterRepository.ts",
-        "totalLineCount": 338,
-        "coveredLineCount": 213,
-        "coveredLinePercent": 63.01775147928994,
-        "totalBranchCount": 41,
-        "coveredBranchCount": 22,
-        "coveredBranchPercent": 53.65853658536586,
-        "totalFunctionCount": 21,
-        "coveredFunctionCount": 15,
-        "coveredFunctionPercent": 71.42857142857143
+        "totalLineCount": 358,
+        "coveredLineCount": 228,
+        "coveredLinePercent": 63.687150837988824,
+        "totalBranchCount": 46,
+        "coveredBranchCount": 25,
+        "coveredBranchPercent": 54.347826086956516,
+        "totalFunctionCount": 22,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 72.72727272727273
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/notificationCenterService.ts",
-        "totalLineCount": 305,
-        "coveredLineCount": 182,
-        "coveredLinePercent": 59.67213114754099,
-        "totalBranchCount": 35,
-        "coveredBranchCount": 25,
-        "coveredBranchPercent": 71.42857142857143,
-        "totalFunctionCount": 24,
-        "coveredFunctionCount": 15,
-        "coveredFunctionPercent": 62.5
+        "totalLineCount": 311,
+        "coveredLineCount": 190,
+        "coveredLinePercent": 61.09324758842444,
+        "totalBranchCount": 36,
+        "coveredBranchCount": 26,
+        "coveredBranchPercent": 72.22222222222221,
+        "totalFunctionCount": 25,
+        "coveredFunctionCount": 16,
+        "coveredFunctionPercent": 64
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 781,
-        "coveredLineCount": 385,
-        "coveredLinePercent": 49.29577464788733,
-        "totalBranchCount": 63,
-        "coveredBranchCount": 30,
-        "coveredBranchPercent": 47.61904761904761,
-        "totalFunctionCount": 40,
+        "totalLineCount": 830,
+        "coveredLineCount": 402,
+        "coveredLinePercent": 48.433734939759034,
+        "totalBranchCount": 69,
+        "coveredBranchCount": 31,
+        "coveredBranchPercent": 44.927536231884055,
+        "totalFunctionCount": 41,
         "coveredFunctionCount": 23,
-        "coveredFunctionPercent": 57.49999999999999
+        "coveredFunctionPercent": 56.09756097560976
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -200,7 +200,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase22NotificationCenter.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 471.316062,
+      "duration_ms": 670.733866,
       "nesting": 1
     }
   ]

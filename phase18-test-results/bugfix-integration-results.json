@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:35:43.580Z",
+  "generatedAt": "2026-12-06T09:04:45.961Z",
   "summary": {
     "tests": 3,
     "failed": 0,
@@ -9,19 +9,19 @@
     "todo": 0,
     "topLevel": 1,
     "suites": 1,
-    "duration_ms": 1820.520838
+    "duration_ms": 2410.402652
   },
   "coverage": {
     "totals": {
-      "totalLineCount": 3263,
+      "totalLineCount": 3312,
       "totalBranchCount": 349,
-      "totalFunctionCount": 227,
-      "coveredLineCount": 2260,
+      "totalFunctionCount": 228,
+      "coveredLineCount": 2268,
       "coveredBranchCount": 215,
       "coveredFunctionCount": 162,
-      "coveredLinePercent": 69.2614158749617,
+      "coveredLinePercent": 68.47826086956522,
       "coveredBranchPercent": 61.60458452722063,
-      "coveredFunctionPercent": 71.36563876651982
+      "coveredFunctionPercent": 71.05263157894737
     },
     "files": [
       {
@@ -86,15 +86,15 @@
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineStorage.ts",
-        "totalLineCount": 781,
-        "coveredLineCount": 354,
-        "coveredLinePercent": 45.32650448143406,
+        "totalLineCount": 830,
+        "coveredLineCount": 362,
+        "coveredLinePercent": 43.6144578313253,
         "totalBranchCount": 56,
         "coveredBranchCount": 27,
         "coveredBranchPercent": 48.214285714285715,
-        "totalFunctionCount": 42,
+        "totalFunctionCount": 43,
         "coveredFunctionCount": 22,
-        "coveredFunctionPercent": 52.38095238095239
+        "coveredFunctionPercent": 51.162790697674424
       },
       {
         "path": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/src/services/offlineTransactionService.ts",
@@ -188,7 +188,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 876.819783,
+      "duration_ms": 1049.388653,
       "nesting": 1
     },
     {
@@ -196,7 +196,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 397.242618,
+      "duration_ms": 511.978652,
       "nesting": 1
     },
     {
@@ -204,7 +204,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/integration/phase18BugFixes.integration.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 382.290177,
+      "duration_ms": 498.382618,
       "nesting": 1
     }
   ]

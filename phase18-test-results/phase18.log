@@ -1,42 +1,42 @@
 === Phase 18 Bug Fix Test Orchestrator ===
-Timestamp: 2026-12-04T14:35:33.217Z
+Timestamp: 2026-12-06T09:04:30.734Z
 
 --- Running Phase 18 Frontend Unit Tests (BUG-001, BUG-002, BUG-003) ---
 ▶ Phase 18 Bug Fix Regression Suite (Frontend Unit)
   ▶ BUG-001: Transaction Detail Modal Edit Flow & Data Integrity
-    ✔ BUG-001-UT-001: Edit action is visible and wired in TransactionDetailModal and TransactionsScreen (1.538836ms)
-    ✔ BUG-001-UT-002: AddTransactionScreen prepopulates existing fields for edit mode including Date and Time (0.402105ms)
-    ✔ BUG-001-UT-003: Update preserves transaction ID and createdAt for both synced and offline pending items (2.464509ms)
-    ✔ BUG-001-UT-004: Successful update refreshes local cache and triggers sync/dashboard subscribers (0.945787ms)
-    ✔ BUG-001-UT-005: Failed update surfaces meaningful ApiError and preserves existing cache state (1.949201ms)
-    ✔ BUG-001-UT-006: Type conversion EXPENSE <-> INCOME updates weekly spending chart calculation accurately (10.452657ms)
-    ✔ BUG-001-UT-007: transactionService.updateTransaction transmits PUT method, auth token, and rejects 403/404 ownership errors (17.613629ms)
-  ✔ BUG-001: Transaction Detail Modal Edit Flow & Data Integrity (36.667422ms)
+    ✔ BUG-001-UT-001: Edit action is visible and wired in TransactionDetailModal and TransactionsScreen (3.314863ms)
+    ✔ BUG-001-UT-002: AddTransactionScreen prepopulates existing fields for edit mode including Date and Time (1.629546ms)
+    ✔ BUG-001-UT-003: Update preserves transaction ID and createdAt for both synced and offline pending items (3.81862ms)
+    ✔ BUG-001-UT-004: Successful update refreshes local cache and triggers sync/dashboard subscribers (2.099428ms)
+    ✔ BUG-001-UT-005: Failed update surfaces meaningful ApiError and preserves existing cache state (2.33306ms)
+    ✔ BUG-001-UT-006: Type conversion EXPENSE <-> INCOME updates weekly spending chart calculation accurately (21.161766ms)
+    ✔ BUG-001-UT-007: transactionService.updateTransaction transmits PUT method, auth token, and rejects 403/404 ownership errors (46.242317ms)
+  ✔ BUG-001: Transaction Detail Modal Edit Flow & Data Integrity (82.837099ms)
   ▶ BUG-002: Weekly Spending Overview Chart Accuracy & Cache Integrity
-    ✔ BUG-002-UT-001: Screenshot reproduction — single Thursday ₹50 expense creates ONLY one non-zero daily bucket (1.112454ms)
-    ✔ BUG-002-UT-002: Multiple transactions on the same date aggregate cleanly into one daily bucket (0.348379ms)
-    ✔ BUG-002-UT-003: Empty dates remain zero when dataset is empty or sparse (0.301319ms)
-    ✔ BUG-002-UT-004: INCOME transactions are excluded from spending overview points and totals (0.271385ms)
-    ✔ BUG-002-UT-005: Transactions outside the selected Mon-Sun week are excluded (0.486251ms)
-    ✔ BUG-002-UT-006: Local midnight and Sunday->Monday boundaries bucket accurately by local calendar day (0.411179ms)
-    ✔ BUG-002-UT-007: Duplicate IDs and matching clientTxId entries never generate duplicate points or double-count (0.266826ms)
-    ✔ BUG-002-UT-008: Editing a transaction updates chart data accurately across days and amounts (0.352437ms)
-    ✔ BUG-002-UT-009: Deleting a transaction removes it from cache and resets chart point to zero (0.564504ms)
-    ✔ BUG-002-UT-010: Weekly chart total reconciles identically with active week transaction list sum (0.64683ms)
-  ✔ BUG-002: Weekly Spending Overview Chart Accuracy & Cache Integrity (5.110036ms)
+    ✔ BUG-002-UT-001: Screenshot reproduction — single Thursday ₹50 expense creates ONLY one non-zero daily bucket (2.067314ms)
+    ✔ BUG-002-UT-002: Multiple transactions on the same date aggregate cleanly into one daily bucket (1.130506ms)
+    ✔ BUG-002-UT-003: Empty dates remain zero when dataset is empty or sparse (0.658494ms)
+    ✔ BUG-002-UT-004: INCOME transactions are excluded from spending overview points and totals (0.910235ms)
+    ✔ BUG-002-UT-005: Transactions outside the selected Mon-Sun week are excluded (0.793422ms)
+    ✔ BUG-002-UT-006: Local midnight and Sunday->Monday boundaries bucket accurately by local calendar day (1.247682ms)
+    ✔ BUG-002-UT-007: Duplicate IDs and matching clientTxId entries never generate duplicate points or double-count (0.891568ms)
+    ✔ BUG-002-UT-008: Editing a transaction updates chart data accurately across days and amounts (1.192308ms)
+    ✔ BUG-002-UT-009: Deleting a transaction removes it from cache and resets chart point to zero (6.250691ms)
+    ✔ BUG-002-UT-010: Weekly chart total reconciles identically with active week transaction list sum (1.453098ms)
+  ✔ BUG-002: Weekly Spending Overview Chart Accuracy & Cache Integrity (17.459413ms)
   ▶ BUG-003: Voice Timestamp Capture & Editable Date/Time Pickers
-    ✔ BUG-003-UT-001: captureRecordingTimestamp captures current real device instant without randomness (0.246396ms)
-    ✔ BUG-003-UT-002: Recording timestamp is preserved identically during parseVoiceTranscript (1.302063ms)
-    ✔ BUG-003-UT-003: Incomplete transcript and repeated parses never overwrite timestamp with random or 00:00Z values (0.556081ms)
-    ✔ BUG-003-UT-004: Date editing updates calendar day while preserving recorded time (0.151361ms)
-    ✔ BUG-003-UT-005: Time editing updates hour and minute independently while preserving calendar date (0.139905ms)
-    ✔ BUG-003-UT-006: Saved voice transaction retains user-selected timestamp without modifying amount, title, category, or type (0.427639ms)
-    ✔ BUG-003-UT-007: Invalid date and time inputs are rejected across validation and helper utilities (0.31773ms)
-    ✔ BUG-003-UT-008: Timezone display and ISO serialization represent the exact same instant cleanly (0.442873ms)
-    ✔ BUG-003-UT-009: Explicitly spoken relative date and time adjust target timestamp deterministically (0.17786ms)
-    ✔ BUG-003-UT-010: Failed voice recognition reports error and does not invoke createTransaction (0.419127ms)
-  ✔ BUG-003: Voice Timestamp Capture & Editable Date/Time Pickers (4.448996ms)
-✔ Phase 18 Bug Fix Regression Suite (Frontend Unit) (46.686504ms)
+    ✔ BUG-003-UT-001: captureRecordingTimestamp captures current real device instant without randomness (0.546516ms)
+    ✔ BUG-003-UT-002: Recording timestamp is preserved identically during parseVoiceTranscript (3.38839ms)
+    ✔ BUG-003-UT-003: Incomplete transcript and repeated parses never overwrite timestamp with random or 00:00Z values (1.255765ms)
+    ✔ BUG-003-UT-004: Date editing updates calendar day while preserving recorded time (0.293615ms)
+    ✔ BUG-003-UT-005: Time editing updates hour and minute independently while preserving calendar date (0.344506ms)
+    ✔ BUG-003-UT-006: Saved voice transaction retains user-selected timestamp without modifying amount, title, category, or type (0.805316ms)
+    ✔ BUG-003-UT-007: Invalid date and time inputs are rejected across validation and helper utilities (0.666829ms)
+    ✔ BUG-003-UT-008: Timezone display and ISO serialization represent the exact same instant cleanly (1.756174ms)
+    ✔ BUG-003-UT-009: Explicitly spoken relative date and time adjust target timestamp deterministically (0.481398ms)
+    ✔ BUG-003-UT-010: Failed voice recognition reports error and does not invoke createTransaction (1.001479ms)
+  ✔ BUG-003: Voice Timestamp Capture & Editable Date/Time Pickers (11.288113ms)
+✔ Phase 18 Bug Fix Regression Suite (Frontend Unit) (112.555262ms)
 ℹ tests 27
 ℹ suites 4
 ℹ pass 27
@@ -44,7 +44,7 @@ Timestamp: 2026-12-04T14:35:33.217Z
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 423.255445
+ℹ duration_ms 585.548481
 ℹ start of coverage report
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                           | line % | branch % | funcs % | uncovered lines
@@ -54,7 +54,7 @@ Timestamp: 2026-12-04T14:35:33.217Z
 ℹ   config.ts                    |  92.86 |    91.67 |   70.00 | 40-42
 ℹ   types.ts                     |  96.10 |    84.62 |  100.00 | 37-39
 ℹ  services                      |        |          |         | 
-ℹ   offlineStorage.ts            |  47.12 |    50.00 |   57.14 | 72-79 81 89-181 190-210 217-222 230-232 235-238 240 243-246 248-264 271-284 290-291 300-315 317-348 350-360 373-392 394-406 408-432 446-473 475-504 506-514 516-529 531-567 569-572
+ℹ   offlineStorage.ts            |  45.06 |    50.00 |   55.81 | 72-80 82 90-187 197-218 225-230 237-239 243 248-249 251-271 279-292 298-299 305 307-323 325-355 357-367 377-399 401-414 416-439 454-480 482-511 513-530 532-546 548-563 565-613 615
 ℹ   offlineTransactionService.ts |  68.42 |    55.56 |   83.33 | 72-88 93-95 122-136 167-174 176 185-248
 ℹ   syncService.ts               |  58.89 |    72.50 |   84.62 | 72-73 78-92 99-100 119-121 126-132 134-209 211-216
 ℹ   transactionService.ts        |  73.45 |    62.50 |   64.29 | 70 76-80 85-104 106 112-130 132
@@ -63,24 +63,24 @@ Timestamp: 2026-12-04T14:35:33.217Z
 ℹ  utils                         |        |          |         | 
 ℹ   categories.ts                |  91.19 |    91.67 |   70.00 | 51 147-159
 ℹ   dateTimeHelpers.ts           |  99.09 |    82.93 |  100.00 | 107
-ℹ   formatters.ts                |  65.97 |    64.71 |   38.10 | 24 64 68-90 95-105 114-115 130-135 137-141
+ℹ   formatters.ts                |  68.06 |    57.89 |   38.10 | 24 64 68-90 95-105 114-115 128 134-135 137-141
 ℹ   spendingOverviewHelpers.ts   |  80.93 |    75.51 |   88.89 | 127-163 166-169
 ℹ   transactionValidation.ts     |  92.19 |    60.00 |  100.00 | 56-58 63-64
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                      |  69.04 |    66.90 |   71.84 | 
+ℹ all files                      |  68.36 |    66.59 |   71.54 | 
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:690) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:370) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
 --- Running Phase 18 Backend Unit Tests ---
 ▶ Phase 18 Bug Fix Regression Suite (Backend Unit)
-  ✔ BUG-003-BE-UT-001: createTransaction and updateTransactionById reject invalid date strings with 400 instead of 500 (1.155397ms)
-  ✔ BUG-001-BE-UT-001: updateTransactionById scopes Prisma updateMany strictly to authenticated userId and preserves ID (1.244197ms)
-  ✔ BUG-002-BE-UT-001: getAnalytics fixes calendarDays off-by-one and shifts buckets accurately when tzOffset is provided (0.857576ms)
-✔ Phase 18 Bug Fix Regression Suite (Backend Unit) (4.143804ms)
+  ✔ BUG-003-BE-UT-001: createTransaction and updateTransactionById reject invalid date strings with 400 instead of 500 (2.848683ms)
+  ✔ BUG-001-BE-UT-001: updateTransactionById scopes Prisma updateMany strictly to authenticated userId and preserves ID (3.20132ms)
+  ✔ BUG-002-BE-UT-001: getAnalytics fixes calendarDays off-by-one and shifts buckets accurately when tzOffset is provided (2.107186ms)
+✔ Phase 18 Bug Fix Regression Suite (Backend Unit) (10.522099ms)
 ℹ tests 3
 ℹ suites 1
 ℹ pass 3
@@ -88,7 +88,7 @@ Timestamp: 2026-12-04T14:35:33.217Z
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4352.986051
+ℹ duration_ms 6933.898503
 ℹ start of coverage report
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                        | line % | branch % | funcs % | uncovered lines
@@ -104,17 +104,17 @@ Timestamp: 2026-12-04T14:35:33.217Z
 ℹ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:740) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:420) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 
 --- Starting Isolated PostgreSQL 18 + Express for Phase 18 Integration Tests ---
-Live Express test server listening on http://127.0.0.1:40607/api
+Live Express test server listening on http://127.0.0.1:41149/api
 ▶ Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL)
-  ✔ BUG-001-IT-001: End-to-end edit preserves ID & createdAt, supports EXPENSE <-> INCOME conversion, enforces user ownership, and updates PostgreSQL + dashboard + weekly chart (876.819783ms)
-  ✔ BUG-002-IT-001: Persisted single Thursday expense -> edit -> delete reconciles Weekly Spending Overview & Insights analytics with PostgreSQL (397.242618ms)
-  ✔ BUG-003-IT-001: Voice recorded timestamp survives parsing, custom Date/Time edit, PostgreSQL persistence, and rejects invalid dates (382.290177ms)
-✔ Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL) (1658.30815ms)
+  ✔ BUG-001-IT-001: End-to-end edit preserves ID & createdAt, supports EXPENSE <-> INCOME conversion, enforces user ownership, and updates PostgreSQL + dashboard + weekly chart (1049.388653ms)
+  ✔ BUG-002-IT-001: Persisted single Thursday expense -> edit -> delete reconciles Weekly Spending Overview & Insights analytics with PostgreSQL (511.978652ms)
+  ✔ BUG-003-IT-001: Voice recorded timestamp survives parsing, custom Date/Time edit, PostgreSQL persistence, and rejects invalid dates (498.382618ms)
+✔ Phase 18 Integration Tests: BUG-001, BUG-002, BUG-003 (Live Express + PostgreSQL) (2062.555528ms)
 ℹ tests 3
 ℹ suites 1
 ℹ pass 3
@@ -122,11 +122,11 @@ Live Express test server listening on http://127.0.0.1:40607/api
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1820.520838
+ℹ duration_ms 2410.402652
 ℹ start of coverage report
-ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ file                           | line % | branch % | funcs % | uncovered lines
-ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ src                            |        |          |         | 
 ℹ  api                           |        |          |         | 
 ℹ   config.ts                    |  92.86 |    92.31 |   70.00 | 40-42
@@ -135,7 +135,7 @@ Live Express test server listening on http://127.0.0.1:40607/api
 ℹ   authService.ts               |  72.41 |    68.75 |   66.67 | 68-73 75-84 101-106 108-114 116-121 123-126 128
 ℹ   dashboardService.ts          |  90.95 |    65.22 |   87.50 | 58-59 78-83 85-93 131-133
 ℹ   insightsService.ts           |  88.79 |    66.67 |   90.00 | 53 69-71 73-81
-ℹ   offlineStorage.ts            |  45.33 |    48.21 |   52.38 | 72-79 81 89-181 190-210 217-222 230-232 235-238 240 243-246 248-264 271-284 290-291 295-297 300-315 317-348 350-360 373-392 394-406 408-432 434-444 446-473 475-504 506-514 516-529 531-567 569-572
+ℹ   offlineStorage.ts            |  43.61 |    48.21 |   51.16 | 72-80 82 90-187 197-218 225-230 237-239 243 248-249 251-271 279-292 298-299 305 307-323 325-355 357-367 377-399 401-414 416-439 441-452 454-480 482-511 513-530 532-546 548-563 565-613 615
 ℹ   offlineTransactionService.ts |  58.48 |    47.83 |   75.00 | 53-59 72-88 93-95 106-142 146-150 167-174 176 185-248
 ℹ   syncService.ts               |  57.41 |    67.65 |   76.00 | 65 70-73 78-92 99-100 117 119-121 126-132 134-209 211-216
 ℹ   transactionService.ts        |  81.92 |    55.17 |   85.71 | 70 76-80 88 91-92 97 100-101 112-130 132
@@ -144,11 +144,11 @@ Live Express test server listening on http://127.0.0.1:40607/api
 ℹ   categories.ts                |  91.19 |    90.00 |   50.00 | 51 147-159
 ℹ   dateTimeHelpers.ts           |  70.00 |    73.08 |   70.00 | 34-38 40 72-89 96 99-101 106-110
 ℹ   spendingOverviewHelpers.ts   |  80.93 |    64.29 |   83.33 | 127-163 166-169
-ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-ℹ all files                      |  69.26 |    61.60 |   71.37 | 
-ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files                      |  68.48 |    61.60 |   71.05 | 
+ℹ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ℹ end of coverage report
 
-(node:894) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:575) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
 (Use `node --trace-warnings ...` to show where the warning was created)
 

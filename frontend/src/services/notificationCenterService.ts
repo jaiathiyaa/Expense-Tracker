@@ -279,6 +279,11 @@ class NotificationCenterService {
     this.emitChange();
   }
 
+  async removeSmsNotification(userId: string, relatedSmsId: string): Promise<void> {
+    await notificationCenterRepository.deleteByRelatedSmsId(userId, relatedSmsId);
+    this.emitChange();
+  }
+
   async markAllAsRead(
     userId: string,
     category: NotificationFilterCategory = 'ALL'

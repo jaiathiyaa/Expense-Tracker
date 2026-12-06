@@ -51,6 +51,7 @@ class MemoryStore {
   cachedTransactions: Map<string, TransactionItem> = new Map();
   pendingTransactions: Map<string, PendingTransactionRecord> = new Map();
   unconfirmedSmsTransactions: Map<string, UnconfirmedSmsRecord> = new Map();
+  dismissedSmsKeys: Set<string> = new Set();
   cachedProfiles: Map<string, User> = new Map();
   lastActiveUserId: string | null = null;
 }
@@ -160,6 +161,13 @@ export const offlineStorage = {
         );
 
         CREATE INDEX IF NOT EXISTS idx_unconfirmed_sms_user ON unconfirmed_sms_transactions(userId, createdAt DESC);
+
+        CREATE TABLE IF NOT EXISTS dismissed_sms_transactions (
+          userId TEXT NOT NULL,
+          clientTxId TEXT NOT NULL,
+          dismissedAt TEXT NOT NULL,
+          PRIMARY KEY (userId, clientTxId)
+        );
 
         CREATE TABLE IF NOT EXISTS app_notifications (
           id TEXT PRIMARY KEY,
@@ -694,23 +702,56 @@ export const offlineStorage = {
   },
 
   /**
-   * Deletes a specific unconfirmed SMS transaction (e.g. after user confirms or discards).
+   * Deletes a specific unconfirmed SMS transaction (e.g. after user confirms or discards),
+   * scoped by userId when provided to preserve strict account isolation.
    */
-  async deleteUnconfirmedSmsTransaction(id: string): Promise<void> {
+  async deleteUnconfirmedSmsTransaction(id: string, userId?: string): Promise<boolean> {
+    if (!id) return false;
     await this.init();
     const db = await getDb();
     if (!db) {
+      let deleted = false;
       for (const [key, val] of memoryStore.unconfirmedSmsTransactions.entries()) {
-        if (val.id === id) {
+        if (val.id === id && (!userId || val.userId === userId)) {
           memoryStore.unconfirmedSmsTransactions.delete(key);
+          deleted = true;
         }
       }
+      return deleted;
+    }
+    try {
+      const result = userId
+        ? await db.runAsync(
+            `DELETE FROM unconfirmed_sms_transactions WHERE id = ? AND userId = ?;`,
+            [id, userId]
+          )
+        : await db.runAsync(`DELETE FROM unconfirmed_sms_transactions WHERE id = ?;`, [id]);
+      return typeof (result as any)?.changes === 'number' ? (result as any).changes > 0 : true;
+    } catch (err) {
+      console.error('[offlineStorage] Failed to delete unconfirmed SMS transaction:', err);
+      return false;
+    }
+  },
+
+  /**
+   * Records a dismissed SMS clientTxId so deleted review items cannot be re-imported automatically.
+   */
+  async markSmsClientTxDismissed(userId: string, clientTxId: string): Promise<void> {
+    if (!userId || !clientTxId) return;
+    await this.init();
+    const db = await getDb();
+    if (!db) {
+      memoryStore.dismissedSmsKeys.add(`${userId}:${clientTxId}`);
       return;
     }
     try {
-      await db.runAsync(`DELETE FROM unconfirmed_sms_transactions WHERE id = ?;`, [id]);
+      await db.runAsync(
+        `INSERT OR REPLACE INTO dismissed_sms_transactions (userId, clientTxId, dismissedAt)
+         VALUES (?, ?, ?);`,
+        [userId, clientTxId, new Date().toISOString()]
+      );
     } catch (err) {
-      console.error('[offlineStorage] Failed to delete unconfirmed SMS transaction:', err);
+      console.error('[offlineStorage] Failed to record dismissed SMS key:', err);
     }
   },
 
@@ -741,6 +782,7 @@ export const offlineStorage = {
    * 1. unconfirmed_sms_transactions
    * 2. pending_transactions
    * 3. cached_transactions
+   * 4. dismissed_sms_transactions
    */
   async isTransactionRecorded(userId: string, clientTxId: string): Promise<boolean> {
     if (!userId || !clientTxId) return false;
@@ -748,12 +790,13 @@ export const offlineStorage = {
     const db = await getDb();
     if (!db) {
       const inUnconfirmed = memoryStore.unconfirmedSmsTransactions.has(`${userId}:${clientTxId}`);
+      const inDismissed = memoryStore.dismissedSmsKeys.has(`${userId}:${clientTxId}`);
       const pendingRec = memoryStore.pendingTransactions.get(clientTxId);
       const inPending = Boolean(pendingRec && pendingRec.userId === userId);
       const inCached = Array.from(memoryStore.cachedTransactions.values()).some(
         (t) => t.userId === userId && t.clientTxId === clientTxId
       );
-      return inUnconfirmed || inPending || inCached;
+      return inUnconfirmed || inDismissed || inPending || inCached;
     }
     try {
       const row1 = await db.getFirstAsync<{ count: number }>(
@@ -772,7 +815,13 @@ export const offlineStorage = {
         `SELECT COUNT(*) as count FROM cached_transactions WHERE userId = ? AND clientTxId = ?;`,
         [userId, clientTxId]
       );
-      return Boolean(row3 && row3.count > 0);
+      if (row3 && row3.count > 0) return true;
+
+      const row4 = await db.getFirstAsync<{ count: number }>(
+        `SELECT COUNT(*) as count FROM dismissed_sms_transactions WHERE userId = ? AND clientTxId = ?;`,
+        [userId, clientTxId]
+      );
+      return Boolean(row4 && row4.count > 0);
     } catch (err) {
       console.warn('[offlineStorage] Error in isTransactionRecorded check:', err);
       return false;

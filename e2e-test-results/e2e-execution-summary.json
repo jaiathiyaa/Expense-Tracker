@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:35:32.936Z",
+  "generatedAt": "2026-12-06T09:04:30.459Z",
   "environment": {
     "database": "PostgreSQL 18 (127.0.0.1:55432/expense_tracker_test)",
     "backendRestartVerified": true,
@@ -11,15 +11,15 @@
   "failed": 0,
   "skipped": 0,
   "coverage": {
-    "totalLineCount": 5763,
-    "totalBranchCount": 657,
-    "totalFunctionCount": 384,
-    "coveredLineCount": 4194,
-    "coveredBranchCount": 431,
-    "coveredFunctionCount": 271,
-    "coveredLinePercent": 72.77459656428942,
-    "coveredBranchPercent": 65.60121765601218,
-    "coveredFunctionPercent": 70.57291666666666
+    "totalLineCount": 6542,
+    "totalBranchCount": 699,
+    "totalFunctionCount": 432,
+    "coveredLineCount": 4531,
+    "coveredBranchCount": 457,
+    "coveredFunctionCount": 292,
+    "coveredLinePercent": 69.26016508712932,
+    "coveredBranchPercent": 65.379113018598,
+    "coveredFunctionPercent": 67.5925925925926
   },
   "scenarios": [
     {
@@ -27,7 +27,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 849.280191,
+      "duration_ms": 1083.145696,
       "nesting": 1
     },
     {
@@ -35,7 +35,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 2182.489654,
+      "duration_ms": 3931.345847,
       "nesting": 1
     },
     {
@@ -43,7 +43,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 420.742652,
+      "duration_ms": 501.095063,
       "nesting": 1
     },
     {
@@ -51,7 +51,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 416.359347,
+      "duration_ms": 502.899842,
       "nesting": 1
     },
     {
@@ -59,7 +59,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 457.597113,
+      "duration_ms": 516.806424,
       "nesting": 1
     },
     {
@@ -67,7 +67,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 415.054481,
+      "duration_ms": 471.560331,
       "nesting": 1
     },
     {
@@ -75,7 +75,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 2409.159183,
+      "duration_ms": 3554.22158,
       "nesting": 1
     },
     {
@@ -83,7 +83,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 427.210141,
+      "duration_ms": 528.117202,
       "nesting": 1
     },
     {
@@ -91,7 +91,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 402.74877,
+      "duration_ms": 458.96569,
       "nesting": 1
     },
     {
@@ -99,7 +99,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 379.51643,
+      "duration_ms": 442.126719,
       "nesting": 1
     },
     {
@@ -107,7 +107,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 1436.765854,
+      "duration_ms": 1429.675345,
       "nesting": 1
     },
     {
@@ -115,7 +115,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 11.681358,
+      "duration_ms": 14.802489,
       "nesting": 1
     },
     {
@@ -123,7 +123,7 @@
       "file": "/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/e2e/e2eFlows.test.ts",
       "line": 2,
       "status": "passed",
-      "duration_ms": 795.162287,
+      "duration_ms": 955.250936,
       "nesting": 1
     }
   ]

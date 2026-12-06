@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" time="0.024298" disabled="0" errors="0" tests="5" failures="0" skipped="0" timestamp="2026-12-04T14:29:52.494Z" hostname="sandbox">
-		<testcase name="UT-P22-001: HomeScreen removes Smart Tools &amp; SMS Import card and DashboardHeader exposes Notification Bell with 1-99 / 99+ unread badge rules" time="0.001194" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
-		<testcase name="UT-P22-003: Syncs both Debit and Credit SMS alerts into Notification Center, handles mark-read/mark-all/delete/clear-all, and keeps SMS drafts independent" time="0.019852" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
-		<testcase name="UT-P22-004: Permission summary accurately reflects restricted MIUI/battery state and resolves stale PERMISSION alerts once fixed" time="0.000668" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
-		<testcase name="UT-P22-002: Persists notifications in SQLite across simulated restarts and enforces dedupeKey uniqueness" time="0.000617" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
-		<testcase name="UT-P22-005: Cold-start &amp; warm-start notification tap routing remains intact alongside Notification Center" time="0.001042" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
+	<testsuite name="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" time="0.047359" disabled="0" errors="0" tests="5" failures="0" skipped="0" timestamp="2026-12-06T09:05:07.975Z" hostname="sandbox">
+		<testcase name="UT-P22-001: HomeScreen removes Smart Tools &amp; SMS Import card and DashboardHeader exposes Notification Bell with 1-99 / 99+ unread badge rules" time="0.004136" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
+		<testcase name="UT-P22-003: Syncs both Debit and Credit SMS alerts into Notification Center, handles mark-read/mark-all/delete/clear-all, and keeps SMS drafts independent" time="0.035450" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
+		<testcase name="UT-P22-004: Permission summary accurately reflects restricted MIUI/battery state and resolves stale PERMISSION alerts once fixed" time="0.001563" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
+		<testcase name="UT-P22-002: Persists notifications in SQLite across simulated restarts and enforces dedupeKey uniqueness" time="0.001529" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
+		<testcase name="UT-P22-005: Cold-start &amp; warm-start notification tap routing remains intact alongside Notification Center" time="0.002500" classname="Phase 22 Unit Tests: Notification Center &amp; Home UI Cleanup" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase22NotificationCenter.test.ts"/>
 	</testsuite>
 	<!-- tests 5 -->
 	<!-- suites 1 -->
@@ -14,5 +14,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 395.639648 -->
+	<!-- duration_ms 730.619237 -->
 </testsuites>

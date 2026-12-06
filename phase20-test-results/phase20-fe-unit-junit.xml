@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testsuite name="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" time="0.009039" disabled="0" errors="0" tests="4" failures="0" skipped="0" timestamp="2026-12-04T14:35:48.574Z" hostname="sandbox">
-		<testcase name="UT-P20-001: Recognizes standard credit SMS patterns (bank, UPI, NEFT, IMPS, generic) as INCOME" time="0.004927" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
-		<testcase name="UT-P20-002: Supports Indian currency formats (Rs.1,000, Rs 1000, INR 1,000.00, ₹1,000, and bare 1,000.00) while excluding balance" time="0.001099" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
-		<testcase name="UT-P20-003: Preserves debit EXPENSE behavior and handles refunds, credit card limit/payment, balance-only Cr, OTP, promo, failed, and ambiguous messages safely" time="0.000758" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
-		<testcase name="UT-P20-004: autoSmsService drains incoming credit SMS, preserves receivedAt &amp; ISO timestamp, and confirms as INCOME" time="0.001324" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
+	<testsuite name="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" time="0.020867" disabled="0" errors="0" tests="4" failures="0" skipped="0" timestamp="2026-12-06T09:04:53.733Z" hostname="sandbox">
+		<testcase name="UT-P20-001: Recognizes standard credit SMS patterns (bank, UPI, NEFT, IMPS, generic) as INCOME" time="0.010331" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
+		<testcase name="UT-P20-002: Supports Indian currency formats (Rs.1,000, Rs 1000, INR 1,000.00, ₹1,000, and bare 1,000.00) while excluding balance" time="0.002439" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
+		<testcase name="UT-P20-003: Preserves debit EXPENSE behavior and handles refunds, credit card limit/payment, balance-only Cr, OTP, promo, failed, and ambiguous messages safely" time="0.001482" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
+		<testcase name="UT-P20-004: autoSmsService drains incoming credit SMS, preserves receivedAt &amp; ISO timestamp, and confirms as INCOME" time="0.004369" classname="Phase 20 Unit Tests: Incoming Credit SMS Detection &amp; Parser" file="/home/jaiathiyaa/Desktop/Expense Tracker/frontend/tests/unit/phase20CreditSms.test.ts"/>
 	</testsuite>
 	<!-- tests 4 -->
 	<!-- suites 1 -->
@@ -13,5 +13,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 237.38442 -->
+	<!-- duration_ms 443.65642 -->
 </testsuites>

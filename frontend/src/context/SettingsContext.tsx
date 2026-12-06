@@ -28,6 +28,7 @@ interface SettingsContextType {
   smsPermissionStatus: SmsPermissionStatus;
   unconfirmedSmsCount: number;
   unreadNotificationCount: number;
+  refreshUnconfirmedCount: () => Promise<void>;
   refreshNotifications: () => Promise<void>;
   toggleAutoSmsDetection: (enable: boolean) => Promise<boolean>;
   refreshSmsPermissionStatus: () => Promise<void>;
@@ -128,6 +129,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
     });
     const appStateSub = AppState.addEventListener('change', (state) => {
       if (state === 'active' && user?.id) {
+        refreshUnconfirmedCount();
         refreshNotifications();
       }
     });
@@ -289,6 +291,7 @@ export const SettingsProvider: React.FC<{ children: ReactNode }> = ({ children }
         smsPermissionStatus,
         unconfirmedSmsCount,
         unreadNotificationCount,
+        refreshUnconfirmedCount,
         refreshNotifications,
         toggleAutoSmsDetection,
         refreshSmsPermissionStatus,

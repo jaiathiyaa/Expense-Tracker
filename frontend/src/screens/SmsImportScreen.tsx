@@ -34,7 +34,6 @@ import { formatTransactionDate } from '../utils/formatters';
 import { formatLocalDateYYYYMMDD } from '../services/smsParserService';
 import { isValidDateTime } from '../utils/dateTimeHelpers';
 import { nativeSmsModule } from '../services/nativeSmsModule';
-import { notificationCenterService } from '../services/notificationCenterService';
 
 const SAMPLE_TEMPLATES = [
   {
@@ -72,6 +71,8 @@ export const SmsImportScreen: React.FC = () => {
   const [importSuccessCount, setImportSuccessCount] = useState<number | null>(null);
   const [unconfirmedList, setUnconfirmedList] = useState<UnconfirmedSmsRecord[]>([]);
   const autoOpenedFromNotifRef = useRef(false);
+  const unconfirmedReviewIdsRef = useRef<Set<string>>(new Set());
+  const deletingIdsRef = useRef<Set<string>>(new Set());
 
   // Load auto-detected unconfirmed transactions from SQLite
   useEffect(() => {
@@ -151,6 +152,7 @@ export const SmsImportScreen: React.FC = () => {
     }
 
     setParsedItems(flaggedResults);
+    unconfirmedReviewIdsRef.current = new Set(flaggedResults.map((item) => item.id));
     const validIds = new Set(
       flaggedResults
         .filter((item) => item.isValid && !item.isLikelyDuplicate)
@@ -202,6 +204,7 @@ export const SmsImportScreen: React.FC = () => {
       }
 
       setParsedItems(flaggedResults);
+      unconfirmedReviewIdsRef.current = new Set();
 
       // Select valid items by default (excluding likely duplicates)
       const validIds = new Set(
@@ -244,13 +247,34 @@ export const SmsImportScreen: React.FC = () => {
     }
   };
 
-  const handleRemoveItem = (id: string) => {
+  const handleRemoveItem = async (id: string) => {
+    if (deletingIdsRef.current.has(id)) return;
+    const isUnconfirmedDraft =
+      unconfirmedReviewIdsRef.current.has(id) ||
+      unconfirmedList.some((u) => u.id === id);
+
     setParsedItems((prev) => prev.filter((item) => item.id !== id));
     setSelectedIds((prev) => {
       const next = new Set(prev);
       next.delete(id);
       return next;
     });
+
+    if (!isUnconfirmedDraft) {
+      return;
+    }
+
+    deletingIdsRef.current.add(id);
+    try {
+      await autoSmsService.discardTransaction(id);
+      unconfirmedReviewIdsRef.current.delete(id);
+    } catch (err) {
+      console.warn('Failed to persist deleted SMS transaction:', err);
+      const latest = await autoSmsService.getUnconfirmedTransactions().catch(() => []);
+      setUnconfirmedList(latest);
+    } finally {
+      deletingIdsRef.current.delete(id);
+    }
   };
 
   // Perform import
@@ -296,10 +320,8 @@ export const SmsImportScreen: React.FC = () => {
         });
 
         // If this item was in the unconfirmed detected list, clear it from SQLite and mark notification read
-        await autoSmsService.discardTransaction(item.id);
-        if (activeUserId) {
-          await notificationCenterService.markSmsNotificationRead(activeUserId, item.id);
-        }
+        await autoSmsService.completeImportedTransaction(item.id);
+        unconfirmedReviewIdsRef.current.delete(item.id);
         successCount++;
       } catch (err: any) {
         console.error(`Failed to import transaction "${item.title}":`, err);

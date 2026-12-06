@@ -3,6 +3,7 @@ import { nativeSmsModule, RawIncomingSmsItem } from './nativeSmsModule';
 import { formatLocalDateYYYYMMDD, parseSingleSms } from './smsParserService';
 import { offlineStorage, UnconfirmedSmsRecord } from './offlineStorage';
 import { offlineTransactionService } from './offlineTransactionService';
+import { notificationCenterService } from './notificationCenterService';
 
 type AutoSmsListener = () => void;
 
@@ -60,7 +61,11 @@ class AutoSmsService {
 
     // 1. Subscribe to real-time events when app is active
     this.smsEventUnsubscribe = nativeSmsModule.subscribeToIncomingSms(async (item) => {
+      if (!this.activeUserId) return;
       await this.processRawIncomingSms(item);
+      if (item?.id) {
+        await nativeSmsModule.clearPendingIncomingSms([item.id]);
+      }
     });
 
     // 2. Subscribe to AppState changes (when returning from background or unlocked)
@@ -250,8 +255,12 @@ class AutoSmsService {
         description,
       });
 
-      // Remove from unconfirmed review list
-      await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId);
+      // Remove from unconfirmed review list (scoped to activeUserId)
+      await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId, this.activeUserId);
+      await notificationCenterService.markSmsNotificationRead(this.activeUserId, unconfirmedId);
+      if (target.clientTxId) {
+        nativeSmsModule.cancelSmsNotificationByClientTxId(target.clientTxId).catch(() => {});
+      }
       const remaining = await this.getUnconfirmedTransactions();
       if (remaining.length === 0) {
         nativeSmsModule.cancelSmsNotifications().catch(() => {});
@@ -265,10 +274,45 @@ class AutoSmsService {
   }
 
   /**
-   * Discards an unconfirmed detected transaction without importing.
+   * Removes an already-imported unconfirmed SMS draft from the review queue
+   * without marking its clientTxId as dismissed.
+   */
+  async completeImportedTransaction(unconfirmedId: string): Promise<void> {
+    const userId = this.activeUserId;
+    if (!userId || !unconfirmedId) return;
+    const items = await this.getUnconfirmedTransactions();
+    const target = items.find((i) => i.id === unconfirmedId);
+
+    await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId, userId);
+    await notificationCenterService.markSmsNotificationRead(userId, unconfirmedId);
+    if (target?.clientTxId) {
+      nativeSmsModule.cancelSmsNotificationByClientTxId(target.clientTxId).catch(() => {});
+    }
+    const remaining = await this.getUnconfirmedTransactions();
+    if (remaining.length === 0) {
+      nativeSmsModule.cancelSmsNotifications().catch(() => {});
+    }
+    this.notify();
+  }
+
+  /**
+   * Permanently discards an unconfirmed detected transaction without importing,
+   * records a per-user dismissal tombstone so it cannot be re-imported,
+   * and clears stale Notification Center / Android tray notifications.
    */
   async discardTransaction(unconfirmedId: string): Promise<void> {
-    await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId);
+    const userId = this.activeUserId;
+    if (!userId || !unconfirmedId) return;
+
+    const items = await this.getUnconfirmedTransactions();
+    const target = items.find((i) => i.id === unconfirmedId);
+
+    await offlineStorage.deleteUnconfirmedSmsTransaction(unconfirmedId, userId);
+    if (target?.clientTxId) {
+      await offlineStorage.markSmsClientTxDismissed(userId, target.clientTxId);
+      nativeSmsModule.cancelSmsNotificationByClientTxId(target.clientTxId).catch(() => {});
+    }
+    await notificationCenterService.removeSmsNotification(userId, unconfirmedId);
     const remaining = await this.getUnconfirmedTransactions();
     if (remaining.length === 0) {
       nativeSmsModule.cancelSmsNotifications().catch(() => {});

@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-04T14:35:52.732Z",
+  "generatedAt": "2026-12-06T09:04:59.863Z",
   "phase20FrontendUnitCoverage": {
-    "totalLineCount": 3276,
-    "totalBranchCount": 302,
-    "totalFunctionCount": 190,
-    "coveredLineCount": 2132,
-    "coveredBranchCount": 199,
-    "coveredFunctionCount": 106,
-    "coveredLinePercent": 65.07936507936508,
-    "coveredBranchPercent": 65.89403973509934,
-    "coveredFunctionPercent": 55.78947368421052
+    "totalLineCount": 4055,
+    "totalBranchCount": 342,
+    "totalFunctionCount": 238,
+    "coveredLineCount": 2483,
+    "coveredBranchCount": 224,
+    "coveredFunctionCount": 127,
+    "coveredLinePercent": 61.233045622688046,
+    "coveredBranchPercent": 65.49707602339181,
+    "coveredFunctionPercent": 53.36134453781513
   },
   "phase20IntegrationCoverage": {
-    "totalLineCount": 3837,
-    "totalBranchCount": 401,
-    "totalFunctionCount": 260,
-    "coveredLineCount": 2647,
-    "coveredBranchCount": 226,
-    "coveredFunctionCount": 162,
-    "coveredLinePercent": 68.98618712535836,
-    "coveredBranchPercent": 56.35910224438903,
-    "coveredFunctionPercent": 62.30769230769231
+    "totalLineCount": 4616,
+    "totalBranchCount": 442,
+    "totalFunctionCount": 308,
+    "coveredLineCount": 2996,
+    "coveredBranchCount": 252,
+    "coveredFunctionCount": 183,
+    "coveredLinePercent": 64.90467937608318,
+    "coveredBranchPercent": 57.01357466063348,
+    "coveredFunctionPercent": 59.41558441558441
   }
 }

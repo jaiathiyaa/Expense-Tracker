@@ -235,6 +235,25 @@ export const notificationCenterRepository = {
     );
   },
 
+  async deleteByRelatedSmsId(userId: string, relatedSmsId: string): Promise<void> {
+    if (!userId || !relatedSmsId) return;
+    const db = await offlineStorage.getDatabase();
+
+    if (!db) {
+      for (const [key, item] of memoryNotifications.entries()) {
+        if (item.userId === userId && item.relatedSmsId === relatedSmsId) {
+          memoryNotifications.set(key, { ...item, isDeleted: true, isRead: true });
+        }
+      }
+      return;
+    }
+
+    await db.runAsync(
+      `UPDATE app_notifications SET isDeleted = 1, isRead = 1 WHERE userId = ? AND relatedSmsId = ?;`,
+      [userId, relatedSmsId]
+    );
+  },
+
   async markAllAsRead(
     userId: string,
     category: NotificationFilterCategory = 'ALL'
